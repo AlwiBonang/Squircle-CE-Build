@@ -1,0 +1,725 @@
+# Completion data for PHP. Format: see CompletionData in SuggestModel.kt
+[global]
+K|abstract
+K|and
+K|array
+K|as
+K|break
+K|callable
+K|case
+K|catch
+K|class
+K|clone
+K|const
+K|continue
+K|declare
+K|default
+K|do
+K|echo
+K|else
+K|elseif
+K|empty
+K|enddeclare
+K|endfor
+K|endforeach
+K|endif
+K|endswitch
+K|endwhile
+K|enum
+K|extends
+K|final
+K|finally
+K|fn
+K|for
+K|foreach
+K|function
+K|global
+K|goto
+K|if
+K|implements
+K|include
+K|include_once
+K|instanceof
+K|insteadof
+K|interface
+K|isset
+K|list
+K|match
+K|namespace
+K|new
+K|or
+K|print
+K|private
+K|protected
+K|public
+K|readonly
+K|require
+K|require_once
+K|return
+K|static
+K|switch
+K|throw
+K|trait
+K|try
+K|unset
+K|use
+K|var
+K|while
+K|xor
+K|yield
+K|self
+K|parent
+c|true|bool|Boolean true.
+c|false|bool|Boolean false.
+c|null|null|The null value.
+c|PHP_EOL|string|The correct end of line sequence for the platform.
+c|PHP_INT_MAX|int|The largest integer supported.
+c|PHP_INT_MIN|int|The smallest integer supported.
+c|PHP_INT_SIZE|int|The size of an integer in bytes.
+c|PHP_FLOAT_EPSILON|float|The smallest representable positive number x, so that x + 1.0 != 1.0.
+c|PHP_FLOAT_MAX|float|The largest representable floating point number.
+c|PHP_VERSION|string|The current PHP version.
+c|PHP_OS|string|The operating system PHP was built for.
+c|PHP_OS_FAMILY|string|The operating system family PHP was built for.
+c|DIRECTORY_SEPARATOR|string|The directory separator of the platform.
+c|PATH_SEPARATOR|string|The path separator of the platform.
+c|M_PI|float|The constant pi.
+c|M_E|float|The constant e.
+c|E_ALL|int|All errors and warnings.
+c|E_ERROR|int|Fatal run-time errors.
+c|E_WARNING|int|Run-time warnings.
+c|E_NOTICE|int|Run-time notices.
+c|E_STRICT|int|Suggestions for forward compatibility.
+c|E_DEPRECATED|int|Run-time deprecation notices.
+c|JSON_PRETTY_PRINT|int|Use whitespace in returned data to format it.
+c|JSON_UNESCAPED_UNICODE|int|Encode multibyte Unicode characters literally.
+c|JSON_UNESCAPED_SLASHES|int|Do not escape slashes.
+c|JSON_THROW_ON_ERROR|int|Throw a JsonException on error.
+c|JSON_ERROR_NONE|int|No error has occurred.
+c|SORT_REGULAR|int|Compare items normally.
+c|SORT_NUMERIC|int|Compare items numerically.
+c|SORT_STRING|int|Compare items as strings.
+c|COUNT_RECURSIVE|int|Count recursively.
+c|ARRAY_FILTER_USE_KEY|int|Pass the key to the callback.
+c|ARRAY_FILTER_USE_BOTH|int|Pass both key and value to the callback.
+c|LOCK_EX|int|Acquire an exclusive lock.
+c|FILE_APPEND|int|Append to the end of the file.
+c|FILE_IGNORE_NEW_LINES|int|Omit newline at the end of each array element.
+c|FILE_SKIP_EMPTY_LINES|int|Skip empty lines.
+c|ENT_QUOTES|int|Convert both double and single quotes.
+c|PREG_SPLIT_NO_EMPTY|int|Return only non-empty pieces.
+c|PREG_SET_ORDER|int|Order results so that each element is a set of matches.
+c|__LINE__|int|The current line number of the file.
+c|__FILE__|string|The full path and filename of the file.
+c|__DIR__|string|The directory of the file.
+c|__FUNCTION__|string|The function name.
+c|__CLASS__|string|The class name.
+c|__TRAIT__|string|The trait name.
+c|__METHOD__|string|The class method name.
+c|__NAMESPACE__|string|The name of the current namespace.
+V|$GLOBALS|array|References all variables available in global scope.
+V|$_SERVER|array|Information such as headers, paths, and script locations.
+V|$_GET|array|HTTP GET variables.
+V|$_POST|array|HTTP POST variables.
+V|$_FILES|array|HTTP File Upload variables.
+V|$_COOKIE|array|HTTP Cookies.
+V|$_SESSION|array|Session variables.
+V|$_REQUEST|array|HTTP Request variables.
+V|$_ENV|array|Environment variables.
+F|strlen|(string $string): int|Get string length.
+F|mb_strlen|(string $string, ?string $encoding = null): int|Get string length in characters.
+F|strtolower|(string $string): string|Make a string lowercase.
+F|strtoupper|(string $string): string|Make a string uppercase.
+F|mb_strtolower|(string $string, ?string $encoding = null): string|Make a string lowercase (multibyte).
+F|mb_strtoupper|(string $string, ?string $encoding = null): string|Make a string uppercase (multibyte).
+F|ucfirst|(string $string): string|Make a string's first character uppercase.
+F|ucwords|(string $string, string $separators = " \t\r\n\f\v"): string|Uppercase the first character of each word.
+F|lcfirst|(string $string): string|Make a string's first character lowercase.
+F|trim|(string $string, string $characters = " \n\r\t\v\x00"): string|Strip whitespace from the beginning and end of a string.
+F|ltrim|(string $string, string $characters = " \n\r\t\v\x00"): string|Strip whitespace from the beginning of a string.
+F|rtrim|(string $string, string $characters = " \n\r\t\v\x00"): string|Strip whitespace from the end of a string.
+F|str_replace|(array | string $search, array | string $replace, array | string $subject, int &$count = null): string|Replace all occurrences of the search string with the replacement string.
+F|str_ireplace|(array | string $search, array | string $replace, array | string $subject, int &$count = null): string|Case-insensitive version of str_replace.
+F|str_contains|(string $haystack, string $needle): bool|Determine if a string contains a given substring.
+F|str_starts_with|(string $haystack, string $needle): bool|Checks if a string starts with a given substring.
+F|str_ends_with|(string $haystack, string $needle): bool|Checks if a string ends with a given substring.
+F|str_pad|(string $string, int $length, string $pad_string = " ", int $pad_type = STR_PAD_RIGHT): string|Pad a string to a certain length with another string.
+F|str_repeat|(string $string, int $times): string|Repeat a string.
+F|str_split|(string $string, int $length = 1): array|Convert a string to an array.
+F|str_word_count|(string $string, int $format = 0): int|Return information about words used in a string.
+F|strpos|(string $haystack, string $needle, int $offset = 0): int | false|Find the position of the first occurrence of a substring in a string.
+F|stripos|(string $haystack, string $needle, int $offset = 0): int | false|Case-insensitive strpos.
+F|strrpos|(string $haystack, string $needle, int $offset = 0): int | false|Find the position of the last occurrence of a substring in a string.
+F|mb_strpos|(string $haystack, string $needle, int $offset = 0, ?string $encoding = null): int | false|Find position of first occurrence of string in a string.
+F|strstr|(string $haystack, string $needle, bool $before_needle = false): string | false|Find the first occurrence of a string.
+F|strrchr|(string $haystack, string $needle): string | false|Find the last occurrence of a character in a string.
+F|substr|(string $string, int $offset, ?int $length = null): string|Return part of a string.
+F|mb_substr|(string $string, int $start, ?int $length = null, ?string $encoding = null): string|Get part of string.
+F|substr_count|(string $haystack, string $needle, int $offset = 0, ?int $length = null): int|Count the number of substring occurrences.
+F|strcmp|(string $string1, string $string2): int|Binary safe string comparison.
+F|strcasecmp|(string $string1, string $string2): int|Binary safe case-insensitive string comparison.
+F|strrev|(string $string): string|Reverse a string.
+F|sprintf|(string $format, mixed ...$values): string|Return a formatted string.
+F|printf|(string $format, mixed ...$values): int|Output a formatted string.
+F|vsprintf|(string $format, array $values): string|Return a formatted string.
+F|number_format|(float $num, int $decimals = 0, ?string $decimal_separator = ".", ?string $thousands_separator = ","): string|Format a number with grouped thousands.
+F|nl2br|(string $string, bool $use_xhtml = true): string|Inserts HTML line breaks before all newlines in a string.
+F|htmlspecialchars|(string $string, int $flags = ENT_QUOTES, ?string $encoding = null, bool $double_encode = true): string|Convert special characters to HTML entities.
+F|htmlspecialchars_decode|(string $string, int $flags = ENT_QUOTES): string|Convert special HTML entities back to characters.
+F|html_entity_decode|(string $string, int $flags = ENT_QUOTES, ?string $encoding = null): string|Convert HTML entities to their corresponding characters.
+F|strip_tags|(string $string, array | string | null $allowed_tags = null): string|Strip HTML and PHP tags from a string.
+F|addslashes|(string $string): string|Quote string with slashes.
+F|explode|(string $separator, string $string, int $limit = PHP_INT_MAX): array|Split a string by a string.
+F|implode|(array | string $separator, ?array $array = null): string|Join array elements with a string.
+F|join|(array | string $separator, ?array $array = null): string|Alias of implode.
+F|wordwrap|(string $string, int $width = 75, string $break = "\n", bool $cut_long_words = false): string|Wraps a string to a given number of characters.
+F|md5|(string $string, bool $binary = false): string|Calculate the md5 hash of a string.
+F|sha1|(string $string, bool $binary = false): string|Calculate the sha1 hash of a string.
+F|hash|(string $algo, string $data, bool $binary = false): string|Generate a hash value.
+F|crc32|(string $string): int|Calculates the crc32 polynomial of a string.
+F|base64_encode|(string $string): string|Encodes data with MIME base64.
+F|base64_decode|(string $string, bool $strict = false): string | false|Decodes data encoded with MIME base64.
+F|bin2hex|(string $string): string|Convert binary data into hexadecimal representation.
+F|urlencode|(string $string): string|URL-encodes string.
+F|urldecode|(string $string): string|Decodes URL-encoded string.
+F|rawurlencode|(string $string): string|URL-encode according to RFC 3986.
+F|http_build_query|(array | object $data, string $numeric_prefix = "", ?string $arg_separator = null, int $encoding_type = PHP_QUERY_RFC1738): string|Generate URL-encoded query string.
+F|parse_url|(string $url, int $component = -1): array | string | int | null | false|Parse a URL and return its components.
+F|parse_str|(string $string, array &$result): void|Parses the string into variables.
+F|uniqid|(string $prefix = "", bool $more_entropy = false): string|Generate a unique ID.
+F|password_hash|(string $password, string | int | null $algo, array $options = []): string|Creates a password hash.
+F|password_verify|(string $password, string $hash): bool|Verifies that a password matches a hash.
+F|random_bytes|(int $length): string|Get cryptographically secure random bytes.
+F|random_int|(int $min, int $max): int|Get a cryptographically secure, uniformly selected integer.
+F|count|(Countable | array $value, int $mode = COUNT_NORMAL): int|Counts all elements in an array or in a Countable object.
+F|sizeof|(Countable | array $value, int $mode = COUNT_NORMAL): int|Alias of count.
+F|in_array|(mixed $needle, array $haystack, bool $strict = false): bool|Checks if a value exists in an array.
+F|array_key_exists|(string | int $key, array $array): bool|Checks if the given key or index exists in the array.
+F|array_keys|(array $array, mixed $filter_value, bool $strict = false): array|Return all the keys or a subset of the keys of an array.
+F|array_values|(array $array): array|Return all the values of an array.
+F|array_merge|(array ...$arrays): array|Merge one or more arrays.
+F|array_merge_recursive|(array ...$arrays): array|Merge one or more arrays recursively.
+F|array_replace|(array $array, array ...$replacements): array|Replaces elements from passed arrays into the first array.
+F|array_combine|(array $keys, array $values): array|Creates an array by using one array for keys and another for its values.
+F|array_map|(?callable $callback, array $array, array ...$arrays): array|Applies the callback to the elements of the given arrays.
+F|array_filter|(array $array, ?callable $callback = null, int $mode = 0): array|Filters elements of an array using a callback function.
+F|array_reduce|(array $array, callable $callback, mixed $initial = null): mixed|Iteratively reduce the array to a single value.
+F|array_walk|(array | object &$array, callable $callback, mixed $arg): bool|Apply a user supplied function to every member of an array.
+F|array_slice|(array $array, int $offset, ?int $length = null, bool $preserve_keys = false): array|Extract a slice of the array.
+F|array_splice|(array &$array, int $offset, ?int $length = null, mixed $replacement = []): array|Remove a portion of the array and replace it with something else.
+F|array_push|(array &$array, mixed ...$values): int|Push one or more elements onto the end of array.
+F|array_pop|(array &$array): mixed|Pop the element off the end of array.
+F|array_shift|(array &$array): mixed|Shift an element off the beginning of array.
+F|array_unshift|(array &$array, mixed ...$values): int|Prepend one or more elements to the beginning of an array.
+F|array_unique|(array $array, int $flags = SORT_STRING): array|Removes duplicate values from an array.
+F|array_reverse|(array $array, bool $preserve_keys = false): array|Return an array with elements in reverse order.
+F|array_search|(mixed $needle, array $haystack, bool $strict = false): int | string | false|Searches the array for a given value and returns the first corresponding key.
+F|array_sum|(array $array): int | float|Calculate the sum of values in an array.
+F|array_product|(array $array): int | float|Calculate the product of values in an array.
+F|array_column|(array $array, int | string | null $column_key, int | string | null $index_key = null): array|Return the values from a single column in the input array.
+F|array_chunk|(array $array, int $length, bool $preserve_keys = false): array|Split an array into chunks.
+F|array_diff|(array $array, array ...$arrays): array|Computes the difference of arrays.
+F|array_intersect|(array $array, array ...$arrays): array|Computes the intersection of arrays.
+F|array_diff_key|(array $array, array ...$arrays): array|Computes the difference of arrays using keys for comparison.
+F|array_intersect_key|(array $array, array ...$arrays): array|Computes the intersection of arrays using keys for comparison.
+F|array_flip|(array $array): array|Exchanges all keys with their associated values in an array.
+F|array_fill|(int $start_index, int $count, mixed $value): array|Fill an array with values.
+F|array_fill_keys|(array $keys, mixed $value): array|Fill an array with values, specifying keys.
+F|array_pad|(array $array, int $length, mixed $value): array|Pad array to the specified length with a value.
+F|array_key_first|(array $array): int | string | null|Gets the first key of an array.
+F|array_key_last|(array $array): int | string | null|Gets the last key of an array.
+F|array_is_list|(array $array): bool|Checks whether a given array is a list.
+F|array_rand|(array $array, int $num = 1): int | string | array|Pick one or more random keys out of an array.
+F|array_count_values|(array $array): array|Counts all the values of an array.
+F|range|(string | int | float $start, string | int | float $end, int | float $step = 1): array|Create an array containing a range of elements.
+F|compact|(array | string $var_name, array | string ...$var_names): array|Create array containing variables and their values.
+F|extract|(array &$array, int $flags = EXTR_OVERWRITE, string $prefix = ""): int|Import variables into the current symbol table from an array.
+F|sort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array in ascending order.
+F|rsort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array in descending order.
+F|usort|(array &$array, callable $callback): bool|Sort an array by values using a user-defined comparison function.
+F|uasort|(array &$array, callable $callback): bool|Sort an array with a user-defined comparison function and maintain index association.
+F|uksort|(array &$array, callable $callback): bool|Sort an array by keys using a user-defined comparison function.
+F|asort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array in ascending order and maintain index association.
+F|arsort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array in descending order and maintain index association.
+F|ksort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array by key in ascending order.
+F|krsort|(array &$array, int $flags = SORT_REGULAR): bool|Sort an array by key in descending order.
+F|shuffle|(array &$array): bool|Shuffle an array.
+F|current|(array | object $array): mixed|Return the current element in an array.
+F|reset|(array | object &$array): mixed|Set the internal pointer of an array to its first element.
+F|end|(array | object &$array): mixed|Set the internal pointer of an array to its last element.
+F|abs|(int | float $num): int | float|Absolute value.
+F|ceil|(int | float $num): float|Round fractions up.
+F|floor|(int | float $num): float|Round fractions down.
+F|round|(int | float $num, int $precision = 0, int $mode = PHP_ROUND_HALF_UP): float|Rounds a float.
+F|max|(mixed $value, mixed ...$values): mixed|Find highest value.
+F|min|(mixed $value, mixed ...$values): mixed|Find lowest value.
+F|pow|(mixed $num, mixed $exponent): int | float|Exponential expression.
+F|sqrt|(float $num): float|Square root.
+F|intdiv|(int $num1, int $num2): int|Integer division.
+F|fmod|(float $num1, float $num2): float|Returns the floating point remainder (modulo) of the division of the arguments.
+F|rand|(int $min, int $max): int|Generate a random integer.
+F|mt_rand|(int $min, int $max): int|Generate a better random value.
+F|mt_srand|(int $seed = 0, int $mode = MT_RAND_MT19937): void|Seeds the Mersenne Twister Random Number Generator.
+F|pi|(): float|Get value of pi.
+F|log|(float $num, float $base = M_E): float|Natural logarithm.
+F|exp|(float $num): float|Calculates the exponent of e.
+F|sin|(float $num): float|Sine.
+F|cos|(float $num): float|Cosine.
+F|tan|(float $num): float|Tangent.
+F|is_nan|(float $num): bool|Finds whether a value is not a number.
+F|base_convert|(string $num, int $from_base, int $to_base): string|Convert a number between arbitrary bases.
+F|dechex|(int $num): string|Decimal to hexadecimal.
+F|hexdec|(string $hex_string): int | float|Hexadecimal to decimal.
+F|bindec|(string $binary_string): int | float|Binary to decimal.
+F|decbin|(int $num): string|Decimal to binary.
+F|json_encode|(mixed $value, int $flags = 0, int $depth = 512): string | false|Returns the JSON representation of a value.
+F|json_decode|(string $json, ?bool $associative = null, int $depth = 512, int $flags = 0): mixed|Decodes a JSON string.
+F|json_last_error|(): int|Returns the last error occurred.
+F|json_last_error_msg|(): string|Returns the error string of the last json_encode() or json_decode() call.
+F|preg_match|(string $pattern, string $subject, array &$matches = null, int $flags = 0, int $offset = 0): int | false|Perform a regular expression match.
+F|preg_match_all|(string $pattern, string $subject, array &$matches = null, int $flags = 0, int $offset = 0): int | false|Perform a global regular expression match.
+F|preg_replace|(array | string $pattern, array | string $replacement, array | string $subject, int $limit = -1, int &$count = null): array | string | null|Perform a regular expression search and replace.
+F|preg_replace_callback|(array | string $pattern, callable $callback, array | string $subject, int $limit = -1, int &$count = null, int $flags = 0): array | string | null|Perform a regular expression search and replace using a callback.
+F|preg_split|(string $pattern, string $subject, int $limit = -1, int $flags = 0): array | false|Split string by a regular expression.
+F|preg_quote|(string $str, ?string $delimiter = null): string|Quote regular expression characters.
+F|date|(string $format, ?int $timestamp = null): string|Format a Unix timestamp.
+F|time|(): int|Return current Unix timestamp.
+F|microtime|(bool $as_float = false): string | float|Return current Unix timestamp with microseconds.
+F|mktime|(int $hour, ?int $minute = null, ?int $second = null, ?int $month = null, ?int $day = null, ?int $year = null): int | false|Get Unix timestamp for a date.
+F|strtotime|(string $datetime, ?int $baseTimestamp = null): int | false|Parse about any English textual datetime description into a Unix timestamp.
+F|checkdate|(int $month, int $day, int $year): bool|Validate a Gregorian date.
+F|date_default_timezone_set|(string $timezoneId): bool|Sets the default timezone used by all date/time functions.
+F|date_default_timezone_get|(): string|Gets the default timezone used by all date/time functions.
+F|sleep|(int $seconds): int|Delay execution.
+F|usleep|(int $microseconds): void|Delay execution in microseconds.
+F|file_get_contents|(string $filename, bool $use_include_path = false, ?resource $context = null, int $offset = 0, ?int $length = null): string | false|Reads entire file into a string.
+F|file_put_contents|(string $filename, mixed $data, int $flags = 0, ?resource $context = null): int | false|Write data to a file.
+F|file|(string $filename, int $flags = 0, ?resource $context = null): array | false|Reads entire file into an array.
+F|file_exists|(string $filename): bool|Checks whether a file or directory exists.
+F|is_file|(string $filename): bool|Tells whether the filename is a regular file.
+F|is_dir|(string $filename): bool|Tells whether the filename is a directory.
+F|is_readable|(string $filename): bool|Tells whether a file exists and is readable.
+F|is_writable|(string $filename): bool|Tells whether the filename is writable.
+F|mkdir|(string $directory, int $permissions = 0777, bool $recursive = false): bool|Makes directory.
+F|rmdir|(string $directory): bool|Removes directory.
+F|unlink|(string $filename): bool|Deletes a file.
+F|rename|(string $from, string $to): bool|Renames a file or directory.
+F|copy|(string $from, string $to): bool|Copies file.
+F|touch|(string $filename, ?int $mtime = null): bool|Sets access and modification time of file.
+F|filesize|(string $filename): int | false|Gets file size.
+F|filemtime|(string $filename): int | false|Gets file modification time.
+F|scandir|(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING): array | false|List files and directories inside the specified path.
+F|glob|(string $pattern, int $flags = 0): array | false|Find pathnames matching a pattern.
+F|basename|(string $path, string $suffix = ""): string|Returns trailing name component of path.
+F|dirname|(string $path, int $levels = 1): string|Returns a parent directory's path.
+F|pathinfo|(string $path, int $flags = PATHINFO_ALL): array | string|Returns information about a file path.
+F|realpath|(string $path): string | false|Returns canonicalized absolute pathname.
+F|tempnam|(string $directory, string $prefix): string | false|Create file with unique file name.
+F|sys_get_temp_dir|(): string|Returns directory path used for temporary files.
+F|fopen|(string $filename, string $mode, bool $use_include_path = false, ?resource $context = null): resource | false|Opens file or URL.
+F|fclose|(resource $stream): bool|Closes an open file pointer.
+F|fgets|(resource $stream, ?int $length = null): string | false|Gets line from file pointer.
+F|fread|(resource $stream, int $length): string | false|Binary-safe file read.
+F|fwrite|(resource $stream, string $data, ?int $length = null): int | false|Binary-safe file write.
+F|feof|(resource $stream): bool|Tests for end-of-file on a file pointer.
+F|fputcsv|(resource $stream, array $fields, string $separator = ",", string $enclosure = "\"", string $escape = "\\", string $eol = "\n"): int | false|Format line as CSV and write to file pointer.
+F|fgetcsv|(resource $stream, ?int $length = null, string $separator = ",", string $enclosure = "\"", string $escape = "\\"): array | false|Gets line from file pointer and parse for CSV fields.
+F|var_dump|(mixed $value, mixed ...$values): void|Dumps information about a variable.
+F|var_export|(mixed $value, bool $return = false): ?string|Outputs or returns a parsable string representation of a variable.
+F|print_r|(mixed $value, bool $return = false): string | bool|Prints human-readable information about a variable.
+F|serialize|(mixed $value): string|Generates a storable representation of a value.
+F|unserialize|(string $data, array $options = []): mixed|Creates a PHP value from a stored representation.
+F|gettype|(mixed $value): string|Get the type of a variable.
+F|get_debug_type|(mixed $value): string|Gets the type name of a variable in a way that is suitable for debugging.
+F|settype|(mixed &$var, string $type): bool|Set the type of a variable.
+F|intval|(mixed $value, int $base = 10): int|Get the integer value of a variable.
+F|floatval|(mixed $value): float|Get float value of a variable.
+F|strval|(mixed $value): string|Get string value of a variable.
+F|boolval|(mixed $value): bool|Get the boolean value of a variable.
+F|is_int|(mixed $value): bool|Find whether the type of a variable is integer.
+F|is_float|(mixed $value): bool|Finds whether the type of a variable is float.
+F|is_string|(mixed $value): bool|Find whether the type of a variable is string.
+F|is_bool|(mixed $value): bool|Finds out whether a variable is a boolean.
+F|is_array|(mixed $value): bool|Finds whether a variable is an array.
+F|is_object|(mixed $value): bool|Finds whether a variable is an object.
+F|is_null|(mixed $value): bool|Finds whether a variable is null.
+F|is_numeric|(mixed $value): bool|Finds whether a variable is a number or a numeric string.
+F|is_callable|(mixed $value, bool $syntax_only = false, string &$callable_name = null): bool|Verify that a value can be called as a function.
+F|is_iterable|(mixed $value): bool|Verify that a value is iterable.
+F|is_countable|(mixed $value): bool|Verify that a value is countable.
+F|isset|(mixed $var, mixed ...$vars): bool|Determine if a variable is declared and is different than null.
+F|function_exists|(string $function): bool|Return true if the given function has been defined.
+F|class_exists|(string $class, bool $autoload = true): bool|Checks if the class has been defined.
+F|method_exists|(object | string $object_or_class, string $method): bool|Checks if the class method exists.
+F|property_exists|(object | string $object_or_class, string $property): bool|Checks if the object or class has a property.
+F|get_class|(object $object): string|Returns the name of the class of an object.
+F|get_object_vars|(object $object): array|Gets the properties of the given object.
+F|call_user_func|(callable $callback, mixed ...$args): mixed|Call the callback given by the first parameter.
+F|call_user_func_array|(callable $callback, array $args): mixed|Call a callback with an array of parameters.
+F|func_get_args|(): array|Returns an array comprising a function's argument list.
+F|define|(string $constant_name, mixed $value, bool $case_insensitive = false): bool|Defines a named constant.
+F|defined|(string $constant_name): bool|Checks whether a given named constant exists.
+F|constant|(string $name): mixed|Returns the value of a constant.
+F|header|(string $header, bool $replace = true, int $response_code = 0): void|Send a raw HTTP header.
+F|http_response_code|(int $response_code = 0): int | bool|Get or Set the HTTP response code.
+F|setcookie|(string $name, string $value = "", array | int $expires_or_options = 0, string $path = "", string $domain = "", bool $secure = false, bool $httponly = false): bool|Send a cookie.
+F|session_start|(array $options = []): bool|Start new or resume existing session.
+F|session_destroy|(): bool|Destroys all data registered to a session.
+F|session_id|(?string $id = null): string | false|Get and/or set the current session id.
+F|filter_var|(mixed $value, int $filter = FILTER_DEFAULT, array | int $options = 0): mixed|Filters a variable with a specified filter.
+F|filter_input|(int $type, string $var_name, int $filter = FILTER_DEFAULT, array | int $options = 0): mixed|Gets a specific external variable by name and optionally filters it.
+F|error_log|(string $message, int $message_type = 0, ?string $destination = null): bool|Send an error message to the defined error handling routines.
+F|error_reporting|(?int $error_level = null): int|Sets which PHP errors are reported.
+F|ini_set|(string $option, string | int | float | bool | null $value): string | false|Sets the value of a configuration option.
+F|set_error_handler|(?callable $callback, int $error_levels = E_ALL): mixed|Sets a user-defined error handler function.
+F|set_exception_handler|(?callable $callback): mixed|Sets a user-defined exception handler function.
+F|trigger_error|(string $message, int $error_level = E_USER_NOTICE): bool|Generates a user-level error/warning/notice message.
+F|spl_autoload_register|(?callable $callback = null, bool $throw = true, bool $prepend = false): bool|Register given function as __autoload() implementation.
+F|exit|(string | int $status = 0): never|Output a message and terminate the current script.
+F|die|(string | int $status = 0): never|Equivalent to exit.
+F|ob_start|(callable $callback = null, int $chunk_size = 0, int $flags = PHP_OUTPUT_HANDLER_STDFLAGS): bool|Turn on output buffering.
+F|ob_get_clean|(): string | false|Get current buffer contents and delete current output buffer.
+F|memory_get_usage|(bool $real_usage = false): int|Returns the amount of memory allocated to PHP.
+F|php_sapi_name|(): string|Returns the type of interface between web server and PHP.
+F|phpversion|(?string $extension = null): string | false|Gets the current PHP version.
+F|getenv|(?string $name = null, bool $local_only = false): string | array | false|Gets the value of an environment variable.
+F|mail|(string $to, string $subject, string $message, array | string $additional_headers = [], string $additional_params = ""): bool|Send mail.
+F|curl_init|(?string $url = null): CurlHandle | false|Initialize a cURL session.
+F|curl_setopt|(CurlHandle $handle, int $option, mixed $value): bool|Set an option for a cURL transfer.
+F|curl_exec|(CurlHandle $handle): string | bool|Perform a cURL session.
+F|curl_close|(CurlHandle $handle): void|Close a cURL session.
+F|mysqli_connect|(?string $hostname = null, ?string $username = null, ?string $password = null, ?string $database = null, ?int $port = null, ?string $socket = null): mysqli | false|Open a new connection to the MySQL server.
+C|stdClass|()|Generic empty class.
+C|ArrayObject|(array | object $array = [])|Allows objects to work as arrays.
+C|ArrayIterator|(array | object $array = [])|Iterates over arrays and objects.
+C|SplStack|()|A doubly linked list used as a stack.
+C|SplQueue|()|A doubly linked list used as a queue.
+C|SplObjectStorage|()|Maps objects to data.
+C|Closure|()|Class used to represent anonymous functions.
+C|Generator|()|Objects returned from generator functions.
+C|DateTime|(string $datetime = "now", ?DateTimeZone $timezone = null)|Representation of date and time.
+C|DateTimeImmutable|(string $datetime = "now", ?DateTimeZone $timezone = null)|Representation of date and time (immutable).
+C|DateTimeZone|(string $timezone)|Representation of a timezone.
+C|DateInterval|(string $duration)|Representation of a date interval.
+C|DatePeriod|(DateTimeInterface $start, DateInterval $interval, int $recurrences)|Representation of a date period.
+C|PDO|(string $dsn, ?string $username = null, ?string $password = null, ?array $options = null)|PHP Data Objects interface.
+C|PDOStatement|()|Represents a prepared statement and, after the statement is executed, an associated result set.
+C|PDOException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Represents an error raised by PDO.
+C|mysqli|(?string $hostname = null, ?string $username = null, ?string $password = null, ?string $database = null, ?int $port = null, ?string $socket = null)|Represents a connection between PHP and a MySQL database.
+C|Exception|(string $message = "", int $code = 0, ?Throwable $previous = null)|Base class for all user exceptions.
+C|ErrorException|(string $message = "", int $code = 0, int $severity = E_ERROR)|An error exception.
+C|Error|(string $message = "", int $code = 0, ?Throwable $previous = null)|Base class for all internal PHP errors.
+C|TypeError|(string $message = "", int $code = 0, ?Throwable $previous = null)|A type mismatch.
+C|ValueError|(string $message = "", int $code = 0, ?Throwable $previous = null)|The value is of the right type but not acceptable.
+C|ArgumentCountError|(string $message = "", int $code = 0, ?Throwable $previous = null)|Too few arguments passed to a function.
+C|ArithmeticError|(string $message = "", int $code = 0, ?Throwable $previous = null)|Error occurring in a mathematical operation.
+C|DivisionByZeroError|(string $message = "", int $code = 0, ?Throwable $previous = null)|Modulo or division by zero.
+C|InvalidArgumentException|(string $message = "", int $code = 0, ?Throwable $previous = null)|An invalid argument was passed.
+C|RuntimeException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Error that can only be found on runtime.
+C|LogicException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Error in the program logic.
+C|DomainException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Value does not adhere to a defined valid data domain.
+C|LengthException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Length is invalid.
+C|OutOfBoundsException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Value is not a valid key.
+C|OutOfRangeException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Illegal index was requested.
+C|UnexpectedValueException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Value does not match a set of values.
+C|BadMethodCallException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Callback refers to an undefined method.
+C|JsonException|(string $message = "", int $code = 0, ?Throwable $previous = null)|Exception thrown if JSON_THROW_ON_ERROR is used.
+I|Throwable||Base interface for Error and Exception.
+I|Stringable||Objects that can be converted to string.
+I|Countable||Classes implementing count() can be used with count().
+I|ArrayAccess||Provides the ability to access objects as arrays.
+I|Iterator||Interface for external iterators.
+I|IteratorAggregate||Interface to create an external Iterator.
+I|Traversable||Interface to detect if a class is traversable using foreach.
+I|JsonSerializable||Objects implementing JsonSerializable can customize their JSON representation.
+I|DateTimeInterface||Interface implemented by DateTime and DateTimeImmutable.
+I|UnitEnum||Interface implemented by all enumerations.
+I|BackedEnum||Interface implemented by all backed enumerations.
+S|class|Class definition|class ${1:ClassName}\n{\n\t$0\n}
+S|abstractclass|Abstract class definition|abstract class ${1:ClassName}\n{\n\t$0\n}
+S|interface|Interface definition|interface ${1:Name}\n{\n\t$0\n}
+S|trait|Trait definition|trait ${1:Name}\n{\n\t$0\n}
+S|enum|Enum definition|enum ${1:Name}\n{\n\tcase ${2:Value};\n\t$0\n}
+S|function|Function definition|function ${1:name}(${2:\$params})\n{\n\t$0\n}
+S|fun|Function definition with return type|function ${1:name}(${2:\$params}): ${3:void}\n{\n\t$0\n}
+S|pubf|Public method|public function ${1:name}(${2:\$params}): ${3:void}\n{\n\t$0\n}
+S|prif|Private method|private function ${1:name}(${2:\$params}): ${3:void}\n{\n\t$0\n}
+S|prof|Protected method|protected function ${1:name}(${2:\$params}): ${3:void}\n{\n\t$0\n}
+S|pubsf|Public static method|public static function ${1:name}(${2:\$params}): ${3:void}\n{\n\t$0\n}
+S|construct|Constructor|public function __construct(${1:\$params})\n{\n\t$0\n}
+S|if|if statement|if (${1:condition}) {\n\t$0\n}
+S|ifelse|if/else statement|if (${1:condition}) {\n\t$2\n} else {\n\t$0\n}
+S|elseif|elseif block|elseif (${1:condition}) {\n\t$0\n}
+S|else|else block|else {\n\t$0\n}
+S|for|for loop|for (\$${1:i} = 0; \$${1:i} < ${2:count}; \$${1:i}++) {\n\t$0\n}
+S|foreach|foreach loop|foreach (\$${1:array} as \$${2:value}) {\n\t$0\n}
+S|foreachk|foreach with key|foreach (\$${1:array} as \$${2:key} => \$${3:value}) {\n\t$0\n}
+S|while|while loop|while (${1:condition}) {\n\t$0\n}
+S|do|do-while loop|do {\n\t$0\n} while (${1:condition});
+S|switch|switch statement|switch (\$${1:variable}) {\n\tcase ${2:value}:\n\t\t$0\n\t\tbreak;\n\n\tdefault:\n\t\tbreak;\n}
+S|match|match expression|match (\$${1:value}) {\n\t${2:pattern} => ${3:result},\n\tdefault => ${0:null},\n}
+S|try|try/catch block|try {\n\t$1\n} catch (${2:Exception} \$${3:e}) {\n\t$0\n}
+S|tryf|try/catch/finally block|try {\n\t$1\n} catch (${2:Exception} \$${3:e}) {\n\t$4\n} finally {\n\t$0\n}
+S|inc|include|include '${1:file}';$0
+S|inco|include_once|include_once '${1:file}';$0
+S|req|require|require '${1:file}';$0
+S|reqo|require_once|require_once '${1:file}';$0
+S|def|define|define('${1:NAME}', ${2:value});$0
+S|arr|Array|[\n\t$0\n]
+S|vd|var_dump|var_dump(${1:\$var});$0
+S|pr|print_r in <pre>|echo '<pre>';\nprint_r(${1:\$var});\necho '</pre>';$0
+S|doc_fun|Function docblock|/**\n * ${1:Description}\n *\n * @param ${2:type} \$${3:name}\n * @return ${4:void}\n */
+S|doc_class|Class docblock|/**\n * ${1:Description}\n *\n * @package ${2:Package}\n */
+S|doc_var|Variable docblock|/** @var ${1:type} \$${2:name} */
+S|php|PHP open tag|<?php\n\n$0
+S|echo|echo statement|echo ${1:\$var};$0
+
+[inst:Throwable]
+M|getMessage|(): string|Gets the message.
+M|getCode|(): int|Gets the exception code.
+M|getPrevious|(): Throwable|Returns the previous Throwable.
+M|getFile|(): string|Gets the file in which the object was created.
+M|getLine|(): int|Gets the line in which the object was created.
+M|getTrace|(): array|Gets the stack trace.
+M|getTraceAsString|(): string|Gets the stack trace as a string.
+
+[inst:Exception]
+@extends Throwable
+M|__construct|(string $message = "", int $code = 0, ?Throwable $previous = null): void|Constructs the Exception.
+M|__toString|(): string|String representation of the exception.
+
+[inst:Error]
+@extends Throwable
+M|__construct|(string $message = "", int $code = 0, ?Throwable $previous = null): void|Constructs the Error.
+
+[inst:ErrorException]
+@extends Exception
+M|getSeverity|(): int|Gets the exception severity.
+
+[inst:TypeError]
+@extends Error
+[inst:ValueError]
+@extends Error
+[inst:ArgumentCountError]
+@extends TypeError
+[inst:ArithmeticError]
+@extends Error
+[inst:DivisionByZeroError]
+@extends ArithmeticError
+[inst:RuntimeException]
+@extends Exception
+[inst:LogicException]
+@extends Exception
+[inst:InvalidArgumentException]
+@extends LogicException
+[inst:DomainException]
+@extends LogicException
+[inst:LengthException]
+@extends LogicException
+[inst:OutOfRangeException]
+@extends LogicException
+[inst:BadMethodCallException]
+@extends LogicException
+[inst:OutOfBoundsException]
+@extends RuntimeException
+[inst:UnexpectedValueException]
+@extends RuntimeException
+[inst:JsonException]
+@extends Exception
+
+[inst:PDOException]
+@extends RuntimeException
+P|errorInfo|array|Corresponds to PDO::errorInfo() or PDOStatement::errorInfo().
+
+[inst:DateTimeInterface]
+M|format|(string $format): string|Returns date formatted according to given format.
+M|getTimestamp|(): int|Gets the Unix timestamp.
+M|getTimezone|(): DateTimeZone|Return time zone relative to given DateTime.
+M|diff|(DateTimeInterface $targetObject, bool $absolute = false): DateInterval|Returns the difference between two DateTime objects.
+M|getOffset|(): int|Returns the timezone offset.
+
+[ns:DateTimeInterface]
+c|ATOM|string|Y-m-d\TH:i:sP
+c|ISO8601|string|Y-m-d\TH:i:sO
+c|RFC2822|string|D, d M Y H:i:s O
+c|COOKIE|string|l, d-M-Y H:i:s T
+
+[inst:DateTime]
+@extends DateTimeInterface
+M|modify|(string $modifier): DateTime | false|Alters the timestamp.
+M|add|(DateInterval $interval): DateTime|Adds an amount of days, months, years, hours, minutes and seconds.
+M|sub|(DateInterval $interval): DateTime|Subtracts an amount of days, months, years, hours, minutes and seconds.
+M|setDate|(int $year, int $month, int $day): DateTime|Sets the date.
+M|setTime|(int $hour, int $minute, int $second = 0, int $microsecond = 0): DateTime|Sets the time.
+M|setTimestamp|(int $timestamp): DateTime|Sets the date and time based on a Unix timestamp.
+M|setTimezone|(DateTimeZone $timezone): DateTime|Sets the time zone.
+
+[ns:DateTime]
+@extends DateTimeInterface
+M|createFromFormat|(string $format, string $datetime, ?DateTimeZone $timezone = null): DateTime | false|Parses a time string according to a specified format.
+M|createFromImmutable|(DateTimeImmutable $object): DateTime|Returns new DateTime object encapsulating the given DateTimeImmutable object.
+
+[inst:DateTimeImmutable]
+@extends DateTimeInterface
+M|modify|(string $modifier): DateTimeImmutable | false|Creates a new object with modified timestamp.
+M|add|(DateInterval $interval): DateTimeImmutable|Adds an amount of days, months, years, hours, minutes and seconds.
+M|sub|(DateInterval $interval): DateTimeImmutable|Subtracts an amount of days, months, years, hours, minutes and seconds.
+M|setDate|(int $year, int $month, int $day): DateTimeImmutable|Sets the date.
+M|setTime|(int $hour, int $minute, int $second = 0, int $microsecond = 0): DateTimeImmutable|Sets the time.
+M|setTimestamp|(int $timestamp): DateTimeImmutable|Sets the date and time based on a Unix timestamp.
+M|setTimezone|(DateTimeZone $timezone): DateTimeImmutable|Sets the time zone.
+
+[ns:DateTimeImmutable]
+@extends DateTimeInterface
+M|createFromFormat|(string $format, string $datetime, ?DateTimeZone $timezone = null): DateTimeImmutable | false|Parses a time string according to a specified format.
+M|createFromMutable|(DateTime $object): DateTimeImmutable|Returns new DateTimeImmutable object encapsulating the given DateTime object.
+
+[inst:DateTimeZone]
+M|getName|(): string|Returns the name of the timezone.
+M|getOffset|(DateTimeInterface $datetime): int|Returns the timezone offset from GMT.
+
+[inst:DateInterval]
+P|y|int|Number of years.
+P|m|int|Number of months.
+P|d|int|Number of days.
+P|h|int|Number of hours.
+P|i|int|Number of minutes.
+P|s|int|Number of seconds.
+P|days|int | false|Total number of days.
+P|invert|int|1 if the interval represents a negative time period.
+M|format|(string $format): string|Formats the interval.
+
+[inst:PDO]
+M|prepare|(string $query, array $options = []): PDOStatement | false|Prepares a statement for execution and returns a statement object.
+M|query|(string $query, ?int $fetchMode = null): PDOStatement | false|Prepares and executes an SQL statement without placeholders.
+M|exec|(string $statement): int | false|Execute an SQL statement and return the number of affected rows.
+M|beginTransaction|(): bool|Initiates a transaction.
+M|commit|(): bool|Commits a transaction.
+M|rollBack|(): bool|Rolls back a transaction.
+M|inTransaction|(): bool|Checks if inside a transaction.
+M|lastInsertId|(?string $name = null): string | false|Returns the ID of the last inserted row or sequence value.
+M|quote|(string $string, int $type = PDO::PARAM_STR): string | false|Quotes a string for use in a query.
+M|errorCode|(): ?string|Fetch the SQLSTATE associated with the last operation on the database handle.
+M|errorInfo|(): array|Fetch extended error information associated with the last operation on the database handle.
+M|setAttribute|(int $attribute, mixed $value): bool|Set an attribute.
+M|getAttribute|(int $attribute): mixed|Retrieve a database connection attribute.
+
+[ns:PDO]
+c|ATTR_ERRMODE|int|Error reporting.
+c|ATTR_DEFAULT_FETCH_MODE|int|Set the default fetch mode.
+c|ATTR_EMULATE_PREPARES|int|Enables or disables emulation of prepared statements.
+c|ERRMODE_EXCEPTION|int|Throw PDOExceptions.
+c|ERRMODE_WARNING|int|Raise E_WARNING.
+c|ERRMODE_SILENT|int|Just set error codes.
+c|FETCH_ASSOC|int|Return an array indexed by column name.
+c|FETCH_NUM|int|Return an array indexed by column number.
+c|FETCH_BOTH|int|Return an array indexed by both column name and number.
+c|FETCH_OBJ|int|Return an anonymous object.
+c|FETCH_CLASS|int|Return a new instance of the requested class.
+c|PARAM_INT|int|Represents the SQL INTEGER data type.
+c|PARAM_STR|int|Represents the SQL CHAR, VARCHAR, or other string data type.
+c|PARAM_BOOL|int|Represents a boolean data type.
+c|PARAM_NULL|int|Represents the SQL NULL data type.
+
+[inst:PDOStatement]
+P|queryString|string|The query string.
+M|bindParam|(string | int $param, mixed &$var, int $type = PDO::PARAM_STR): bool|Binds a parameter to the specified variable name.
+M|bindValue|(string | int $param, mixed $value, int $type = PDO::PARAM_STR): bool|Binds a value to a parameter.
+M|execute|(?array $params = null): bool|Executes a prepared statement.
+M|fetch|(int $mode = PDO::FETCH_DEFAULT): mixed|Fetches the next row from a result set.
+M|fetchAll|(int $mode = PDO::FETCH_DEFAULT): array|Fetches the remaining rows from a result set.
+M|fetchColumn|(int $column = 0): mixed|Returns a single column from the next row of a result set.
+M|fetchObject|(?string $class = "stdClass"): object | false|Fetches the next row and returns it as an object.
+M|rowCount|(): int|Returns the number of rows affected by the last SQL statement.
+M|columnCount|(): int|Returns the number of columns in the result set.
+M|closeCursor|(): bool|Closes the cursor, enabling the statement to be executed again.
+
+[inst:mysqli]
+P|insert_id|int|The auto generated id used in the last query.
+P|affected_rows|int|The number of affected rows.
+P|connect_error|string|The error description from the last connection error.
+P|error|string|The error description for the most recent function call.
+M|query|(string $query, int $result_mode = MYSQLI_STORE_RESULT): mysqli_result | bool|Performs a query on the database.
+M|prepare|(string $query): mysqli_stmt | false|Prepares an SQL statement for execution.
+M|real_escape_string|(string $string): string|Escapes special characters in a string for use in an SQL statement.
+M|close|(): bool|Closes a previously opened database connection.
+M|set_charset|(string $charset): bool|Sets the client character set.
+
+[inst:ArrayObject]
+M|append|(mixed $value): void|Appends the value.
+M|count|(): int|Get the number of public properties in the ArrayObject.
+M|getArrayCopy|(): array|Creates a copy of the ArrayObject.
+M|getIterator|(): ArrayIterator|Create a new iterator from an ArrayObject instance.
+M|offsetExists|(mixed $key): bool|Returns whether the requested index exists.
+M|offsetGet|(mixed $key): mixed|Returns the value at the specified index.
+M|offsetSet|(mixed $key, mixed $value): void|Sets the value at the specified index.
+M|offsetUnset|(mixed $key): void|Unsets the value at the specified index.
+
+[inst:ArrayIterator]
+M|count|(): int|Count elements.
+M|current|(): mixed|Return current array entry.
+M|key|(): string | int | null|Return current array key.
+M|next|(): void|Move to next entry.
+M|rewind|(): void|Rewind array back to the start.
+M|valid|(): bool|Check whether array contains more entries.
+
+[inst:SplStack]
+M|push|(mixed $value): void|Pushes an element to the end.
+M|pop|(): mixed|Pops a node from the end.
+M|top|(): mixed|Peeks at the node from the end.
+M|isEmpty|(): bool|Checks whether the doubly linked list is empty.
+M|count|(): int|Counts the number of elements.
+
+[inst:SplQueue]
+M|enqueue|(mixed $value): void|Adds an element to the queue.
+M|dequeue|(): mixed|Dequeues a node from the queue.
+M|isEmpty|(): bool|Checks whether the doubly linked list is empty.
+M|count|(): int|Counts the number of elements.
+
+[inst:SplObjectStorage]
+M|attach|(object $object, mixed $info = null): void|Adds an object in the storage.
+M|detach|(object $object): void|Removes an object from the storage.
+M|contains|(object $object): bool|Checks if the storage contains a specific object.
+M|count|(): int|Returns the number of objects in the storage.
+
+[inst:Closure]
+M|bindTo|(?object $newThis, object | string | null $newScope = "static"): Closure | null|Duplicates the closure with a new bound object and class scope.
+M|call|(object $newThis, mixed ...$args): mixed|Binds and calls the closure.
+M|__invoke|(mixed ...$args): mixed|Invokes the closure.
+
+[ns:Closure]
+M|fromCallable|(callable $callback): Closure|Converts a callable into a closure.
+M|bind|(Closure $closure, ?object $newThis, object | string | null $newScope = "static"): Closure | null|Duplicates a closure with a specific bound object and class scope.
+
+[inst:Generator]
+M|current|(): mixed|Get the yielded value.
+M|key|(): mixed|Get the yielded key.
+M|next|(): void|Resume execution of the generator.
+M|send|(mixed $value): mixed|Send a value to the generator.
+M|valid|(): bool|Check if the iterator has been closed.
+M|getReturn|(): mixed|Get the return value of a generator.
+
+[inst:Countable]
+M|count|(): int|Count elements of an object.
+
+[inst:JsonSerializable]
+M|jsonSerialize|(): mixed|Specify data which should be serialized to JSON.
+
+[inst:Stringable]
+M|__toString|(): string|Gets a string representation of the object.
+
+[inst:ArrayAccess]
+M|offsetExists|(mixed $offset): bool|Whether an offset exists.
+M|offsetGet|(mixed $offset): mixed|Offset to retrieve.
+M|offsetSet|(mixed $offset, mixed $value): void|Assign a value to the specified offset.
+M|offsetUnset|(mixed $offset): void|Unset an offset.
+
+[inst:Iterator]
+M|current|(): mixed|Return the current element.
+M|key|(): mixed|Return the key of the current element.
+M|next|(): void|Move forward to next element.
+M|rewind|(): void|Rewind the Iterator to the first element.
+M|valid|(): bool|Checks if current position is valid.
+
+[inst:IteratorAggregate]
+M|getIterator|(): Traversable|Retrieve an external iterator.

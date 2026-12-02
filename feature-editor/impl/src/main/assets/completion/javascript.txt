@@ -1,0 +1,968 @@
+# Completion data for JavaScript. Format: see CompletionData in SuggestModel.kt
+[global]
+K|break
+K|case
+K|catch
+K|class
+K|const
+K|continue
+K|debugger
+K|default
+K|delete
+K|do
+K|else
+K|export
+K|extends
+K|false
+K|finally
+K|for
+K|function
+K|if
+K|import
+K|in
+K|instanceof
+K|let
+K|new
+K|null
+K|of
+K|return
+K|static
+K|super
+K|switch
+K|this
+K|throw
+K|true
+K|try
+K|typeof
+K|var
+K|void
+K|while
+K|with
+K|yield
+K|async
+K|await
+K|get
+K|set
+K|undefined
+c|NaN|number|A value that is not a number.
+c|Infinity|number|A numeric value that represents positive infinity.
+V|globalThis|Window|The global object.
+V|window|Window|The browser window.
+V|self|Window|The current global scope.
+V|document|Document|The DOM document of the page.
+V|console|Console|Provides access to the debugging console.
+V|navigator|Navigator|Information about the user agent.
+V|location|Location|The current URL of the page.
+V|history|History|The session history of the browser window.
+V|localStorage|Storage|Persistent key/value storage for the origin.
+V|sessionStorage|Storage|Key/value storage that lasts for the page session.
+V|screen|Screen|Properties of the screen the window is rendered on.
+V|performance|Performance|Performance related information.
+V|crypto|Crypto|Cryptographic primitives.
+V|process|Process|Node.js: information about the current process.
+V|module|Module|Node.js: the current module.
+V|exports|Object|Node.js: shorthand for module.exports.
+V|__dirname|string|Node.js: directory name of the current module.
+V|__filename|string|Node.js: file name of the current module.
+V|global|Window|Node.js: the global object.
+F|require|(id: string): any|Node.js: loads a module.
+F|parseInt|(string: string, radix?: number): number|Parses a string and returns an integer.
+F|parseFloat|(string: string): number|Parses a string and returns a floating point number.
+F|isNaN|(number: number): boolean|Returns true if the value is NaN.
+F|isFinite|(number: number): boolean|Returns true if the value is a finite number.
+F|setTimeout|(handler: Function, timeout?: number, ...args: any[]): number|Calls a function once after a delay.
+F|setInterval|(handler: Function, timeout?: number, ...args: any[]): number|Calls a function repeatedly with a fixed delay.
+F|setImmediate|(handler: Function, ...args: any[]): any|Node.js: runs a function after I/O events.
+F|clearTimeout|(id?: number): void|Cancels a timeout created with setTimeout.
+F|clearInterval|(id?: number): void|Cancels an interval created with setInterval.
+F|queueMicrotask|(callback: Function): void|Queues a microtask.
+F|requestAnimationFrame|(callback: Function): number|Calls a function before the next repaint.
+F|cancelAnimationFrame|(handle: number): void|Cancels an animation frame request.
+F|fetch|(input: string | URL | Request, init?: object): Promise<Response>|Starts the process of fetching a resource from the network.
+F|alert|(message?: any): void|Displays an alert dialog.
+F|confirm|(message?: string): boolean|Displays a confirmation dialog.
+F|prompt|(message?: string, default?: string): string|Displays a dialog that asks the user for input.
+F|atob|(data: string): string|Decodes a base-64 encoded string.
+F|btoa|(data: string): string|Creates a base-64 encoded string.
+F|encodeURIComponent|(uriComponent: string): string|Encodes a URI component.
+F|decodeURIComponent|(encodedURIComponent: string): string|Decodes a URI component.
+F|encodeURI|(uri: string): string|Encodes a URI.
+F|decodeURI|(encodedURI: string): string|Decodes a URI.
+F|structuredClone|(value: any): any|Creates a deep copy of a value.
+F|eval|(x: string): any|Evaluates JavaScript code represented as a string.
+F|addEventListener|(type: string, listener: Function, options?: boolean | object): void|Registers an event handler on the global object.
+F|removeEventListener|(type: string, listener: Function): void|Removes an event handler from the global object.
+F|getComputedStyle|(elt: Element): CSSStyleDeclaration|Returns the computed style of an element.
+F|matchMedia|(query: string): MediaQueryList|Evaluates a media query.
+C|Object|(value?: any)|Provides functionality common to all JavaScript objects.
+C|Function|(...args: string[])|Creates a new function.
+C|Array|(arrayLength?: number)|Ordered lists of values.
+C|String|(value?: any)|Sequences of characters.
+C|Number|(value?: any)|Numeric values.
+C|Boolean|(value?: any)|Logical values.
+C|Symbol|(description?: string)|Unique and immutable primitive values.
+C|BigInt|(value: any)|Integers of arbitrary precision.
+C|Date|(value?: number | string | Date)|Represents a single moment in time.
+C|RegExp|(pattern: string | RegExp, flags?: string)|Regular expressions.
+C|Error|(message?: string)|Represents an error.
+C|TypeError|(message?: string)|A value is not of the expected type.
+C|RangeError|(message?: string)|A value is not in the allowed range.
+C|SyntaxError|(message?: string)|Invalid syntax.
+C|ReferenceError|(message?: string)|A non-existent variable was referenced.
+C|EvalError|(message?: string)|An error regarding the global eval function.
+C|URIError|(message?: string)|Invalid use of URI functions.
+C|AggregateError|(errors: any[], message?: string)|Several errors wrapped in a single error.
+C|Map|(iterable?: any)|Key/value pairs that remember the original insertion order.
+C|Set|(iterable?: any)|Collection of unique values.
+C|WeakMap|()|Collection of key/value pairs whose keys are objects.
+C|WeakSet|()|Collection of objects.
+C|WeakRef|(target: object)|Weak reference to an object.
+C|Promise|(executor: Function)|Represents the eventual completion of an asynchronous operation.
+C|Proxy|(target: object, handler: object)|Wraps an object to intercept operations.
+C|ArrayBuffer|(byteLength: number)|Fixed-length raw binary data buffer.
+C|DataView|(buffer: ArrayBuffer)|Read and write multiple number types in an ArrayBuffer.
+C|Uint8Array|(length: number)|Array of 8-bit unsigned integers.
+C|Int8Array|(length: number)|Array of 8-bit signed integers.
+C|Uint16Array|(length: number)|Array of 16-bit unsigned integers.
+C|Int16Array|(length: number)|Array of 16-bit signed integers.
+C|Uint32Array|(length: number)|Array of 32-bit unsigned integers.
+C|Int32Array|(length: number)|Array of 32-bit signed integers.
+C|Float32Array|(length: number)|Array of 32-bit floating point numbers.
+C|Float64Array|(length: number)|Array of 64-bit floating point numbers.
+N|Math|Math|Mathematical constants and functions.
+N|JSON|JSON|Parse and serialize JSON.
+N|Reflect|Reflect|Methods for interceptable JavaScript operations.
+N|Intl|Intl|Internationalization API.
+N|Atomics|Atomics|Atomic operations on shared memory.
+C|URL|(url: string, base?: string)|Parses and builds URLs.
+C|URLSearchParams|(init?: string | object)|Utilities for working with a URL query string.
+C|FormData|(form?: HTMLFormElement)|A set of key/value pairs for form fields.
+C|Headers|(init?: object)|HTTP request and response headers.
+C|Request|(input: string | Request, init?: object)|A resource request.
+C|Response|(body?: any, init?: object)|The response to a request.
+C|Blob|(parts?: any[], options?: object)|Immutable raw data.
+C|File|(parts: any[], name: string, options?: object)|A file.
+C|FileReader|()|Reads the contents of files.
+C|AbortController|()|Aborts one or more web requests.
+C|Event|(type: string, init?: object)|An event which takes place in the DOM.
+C|CustomEvent|(type: string, init?: object)|An event with custom data.
+C|EventTarget|()|An object that can receive events.
+C|XMLHttpRequest|()|Interacts with servers.
+C|WebSocket|(url: string, protocols?: string | string[])|A WebSocket connection.
+C|Worker|(scriptURL: string, options?: object)|A background script.
+C|TextEncoder|()|Encodes strings as UTF-8 bytes.
+C|TextDecoder|(label?: string)|Decodes bytes into strings.
+C|Image|(width?: number, height?: number)|An HTMLImageElement.
+C|Audio|(src?: string)|An HTMLAudioElement.
+C|Notification|(title: string, options?: object)|Displays desktop notifications.
+C|IntersectionObserver|(callback: Function, options?: object)|Observes intersection of an element with a viewport.
+C|MutationObserver|(callback: Function)|Observes changes to the DOM tree.
+C|ResizeObserver|(callback: Function)|Observes changes to the size of an element.
+C|Buffer|()|Node.js: raw binary data.
+C|HTMLElement|()|Base interface of all HTML elements.
+C|Element|()|Base interface of all DOM elements.
+C|Node|()|Base interface of all DOM nodes.
+C|Document|()|The DOM document.
+S|log|Log to the console|console.log($1);$0
+S|class|Define a class|class ${1:name} {\n\tconstructor(${2:parameters}) {\n\t\t$0\n\t}\n}
+S|for|for (let i = 0; ...) {}|for (let ${1:index} = 0; ${1:index} < ${2:array}.length; ${1:index}++) {\n\tconst ${3:element} = ${2:array}[${1:index}];\n\t$0\n}
+S|foreach|Iterate with forEach|${1:array}.forEach(${2:element} => {\n\t$0\n});
+S|forin|for (const key in object) {}|for (const ${1:key} in ${2:object}) {\n\tif (Object.prototype.hasOwnProperty.call(${2:object}, ${1:key})) {\n\t\tconst ${3:element} = ${2:object}[${1:key}];\n\t\t$0\n\t}\n}
+S|forof|for (const item of array) {}|for (const ${1:element} of ${2:array}) {\n\t$0\n}
+S|function|Define a function|function ${1:name}(${2:params}) {\n\t$0\n}
+S|if|if (condition) {}|if (${1:condition}) {\n\t$0\n}
+S|ifelse|if/else statement|if (${1:condition}) {\n\t$2\n} else {\n\t$0\n}
+S|switch|switch statement|switch (${1:key}) {\n\tcase ${2:value}:\n\t\t$0\n\t\tbreak;\n\n\tdefault:\n\t\tbreak;\n}
+S|while|while (condition) {}|while (${1:condition}) {\n\t$0\n}
+S|try|try/catch statement|try {\n\t$1\n} catch (${2:error}) {\n\t$0\n}
+S|tryfinally|try/catch/finally statement|try {\n\t$1\n} catch (${2:error}) {\n\t$3\n} finally {\n\t$0\n}
+S|promise|Create a new Promise|new Promise((resolve, reject) => {\n\t$0\n})
+S|settimeout|Set a timeout|setTimeout(() => {\n\t$0\n}, ${1:timeout});
+S|setinterval|Set an interval|setInterval(() => {\n\t$0\n}, ${1:interval});
+S|import|Import a module|import ${1:module} from '${2:path}';$0
+S|importnamed|Import named exports|import { $1 } from '${2:path}';$0
+S|export|Export a function|export function ${1:name}(${2:params}) {\n\t$0\n}
+S|exportdefault|Export default|export default ${1:value};$0
+S|afn|Arrow function|const ${1:name} = (${2:params}) => {\n\t$0\n};
+S|async|Async function|async function ${1:name}(${2:params}) {\n\t$0\n}
+S|asyncarrow|Async arrow function|const ${1:name} = async (${2:params}) => {\n\t$0\n};
+S|fetch|Fetch JSON|const ${1:response} = await fetch(${2:url});\nconst ${3:data} = await ${1:response}.json();$0
+S|addeventlistener|Add an event listener|${1:element}.addEventListener('${2:click}', (${3:event}) => {\n\t$0\n});
+S|qs|querySelector|document.querySelector('${1:selector}')$0
+S|qsa|querySelectorAll|document.querySelectorAll('${1:selector}')$0
+S|gid|getElementById|document.getElementById('${1:id}')$0
+S|region|Folding region start|//#region ${1:description}\n$0\n//#endregion
+S|iife|Immediately invoked function|(() => {\n\t$0\n})();
+S|req|require a module|const ${1:module} = require('${2:module}');$0
+
+[inst:Object]
+M|hasOwnProperty|(v: PropertyKey): boolean|Determines whether an object has a property with the specified name.
+M|isPrototypeOf|(v: Object): boolean|Determines whether an object exists in another object's prototype chain.
+M|propertyIsEnumerable|(v: PropertyKey): boolean|Determines whether a property is enumerable.
+M|toLocaleString|(): string|Returns a date converted to a string using the current locale.
+M|toString|(): string|Returns a string representation of an object.
+M|valueOf|(): Object|Returns the primitive value of the specified object.
+P|constructor|Function|The function that created the object.
+
+[ns:Object]
+M|assign|(target: object, ...sources: any[]): any|Copies the values of all enumerable own properties from one or more source objects to a target object.
+M|create|(o: object | null, properties?: object): any|Creates an object that has the specified prototype.
+M|defineProperty|(o: any, p: PropertyKey, attributes: object): any|Adds a property to an object, or modifies attributes of an existing property.
+M|defineProperties|(o: any, properties: object): any|Adds one or more properties to an object.
+M|entries|(o: object): any[][]|Returns an array of key/values of the enumerable properties of an object.
+M|freeze|(o: any): any|Prevents the modification of existing property attributes and values.
+M|fromEntries|(entries: Iterable): any|Returns an object created by key-value entries.
+M|getOwnPropertyDescriptor|(o: any, p: PropertyKey): object|Gets the own property descriptor of the specified object.
+M|getOwnPropertyNames|(o: any): string[]|Returns the names of the own properties of an object.
+M|getPrototypeOf|(o: any): any|Returns the prototype of an object.
+M|hasOwn|(o: object, v: PropertyKey): boolean|Determines whether an object has a property with the specified name.
+M|is|(value1: any, value2: any): boolean|Returns true if the values are the same value.
+M|isFrozen|(o: any): boolean|Returns true if the object is frozen.
+M|isSealed|(o: any): boolean|Returns true if the object is sealed.
+M|keys|(o: object): string[]|Returns the names of the enumerable string properties and methods of an object.
+M|preventExtensions|(o: any): any|Prevents the addition of new properties to an object.
+M|seal|(o: any): any|Prevents modification of attributes of existing properties.
+M|setPrototypeOf|(o: any, proto: object | null): any|Sets the prototype of a specified object.
+M|values|(o: object): any[]|Returns an array of values of the enumerable properties of an object.
+P|prototype|Object|The prototype of Object.
+
+[inst:Function]
+@extends Object
+M|apply|(thisArg: any, argArray?: any): any|Calls the function with a given this value and an array of arguments.
+M|bind|(thisArg: any, ...argArray: any[]): Function|Creates a bound function.
+M|call|(thisArg: any, ...argArray: any[]): any|Calls the function with a given this value and arguments.
+P|length|number|The number of declared parameters.
+P|name|string|The name of the function.
+P|prototype|Object|The prototype of instances created by the function.
+
+[inst:String]
+@extends Object
+P|length|number|The length of the string.
+M|at|(index: number): string|Returns the character at the given index; negative values count from the end.
+M|charAt|(pos: number): string|Returns the character at the specified index.
+M|charCodeAt|(index: number): number|Returns the Unicode value of the character at the specified location.
+M|codePointAt|(pos: number): number|Returns the code point at the given position.
+M|concat|(...strings: string[]): string|Returns a string that contains the concatenation of two or more strings.
+M|endsWith|(searchString: string, endPosition?: number): boolean|Returns true if the string ends with the search string.
+M|includes|(searchString: string, position?: number): boolean|Returns true if the search string is found.
+M|indexOf|(searchString: string, position?: number): number|Returns the position of the first occurrence of a substring.
+M|lastIndexOf|(searchString: string, position?: number): number|Returns the last occurrence of a substring.
+M|localeCompare|(that: string): number|Determines whether two strings are equivalent in the current locale.
+M|match|(regexp: string | RegExp): string[]|Matches a string with a regular expression.
+M|matchAll|(regexp: RegExp): Iterable|Returns an iterator of all regexp matches.
+M|normalize|(form?: string): string|Returns the normalized Unicode form of the string.
+M|padEnd|(maxLength: number, fillString?: string): string|Pads the string from the end.
+M|padStart|(maxLength: number, fillString?: string): string|Pads the string from the start.
+M|repeat|(count: number): string|Returns the string repeated the given number of times.
+M|replace|(searchValue: string | RegExp, replacer: string | Function): string|Replaces text in a string.
+M|replaceAll|(searchValue: string | RegExp, replacer: string | Function): string|Replaces all occurrences of a substring.
+M|search|(regexp: string | RegExp): number|Finds the first substring match in a regular expression search.
+M|slice|(start?: number, end?: number): string|Returns a section of a string.
+M|split|(separator: string | RegExp, limit?: number): string[]|Splits a string into substrings.
+M|startsWith|(searchString: string, position?: number): boolean|Returns true if the string starts with the search string.
+M|substring|(start: number, end?: number): string|Returns the substring at the specified location.
+M!|substr|(from: number, length?: number): string|Deprecated. Use substring or slice.
+M|toLocaleLowerCase|(locales?: string | string[]): string|Converts all characters to lowercase, taking into account the locale.
+M|toLocaleUpperCase|(locales?: string | string[]): string|Converts all characters to uppercase, taking into account the locale.
+M|toLowerCase|(): string|Converts all the alphabetic characters in a string to lowercase.
+M|toString|(): string|Returns a string representation of a string.
+M|toUpperCase|(): string|Converts all the alphabetic characters in a string to uppercase.
+M|trim|(): string|Removes the leading and trailing white space and line terminator characters.
+M|trimEnd|(): string|Removes the trailing white space.
+M|trimStart|(): string|Removes the leading white space.
+M|valueOf|(): string|Returns the primitive value of the string.
+
+[ns:String]
+M|fromCharCode|(...codes: number[]): string|Returns a string created from UTF-16 code units.
+M|fromCodePoint|(...codePoints: number[]): string|Returns a string created from code points.
+M|raw|(template: object, ...substitutions: any[]): string|String raw template tag.
+
+[inst:Number]
+@extends Object
+M|toExponential|(fractionDigits?: number): string|Returns a string in exponential notation.
+M|toFixed|(fractionDigits?: number): string|Returns a string representing a number in fixed-point notation.
+M|toLocaleString|(locales?: string | string[], options?: object): string|Converts a number to a string using the current locale.
+M|toPrecision|(precision?: number): string|Returns a string containing a number represented either in exponential or fixed-point notation.
+M|toString|(radix?: number): string|Returns a string representation of an object.
+M|valueOf|(): number|Returns the primitive value of the number.
+
+[ns:Number]
+c|EPSILON|number|The difference between 1 and the smallest number greater than 1.
+c|MAX_SAFE_INTEGER|number|The largest integer that can be represented exactly.
+c|MAX_VALUE|number|The largest positive representable number.
+c|MIN_SAFE_INTEGER|number|The smallest integer that can be represented exactly.
+c|MIN_VALUE|number|The smallest positive representable number.
+c|NaN|number|Not-a-number value.
+c|NEGATIVE_INFINITY|number|Negative infinity.
+c|POSITIVE_INFINITY|number|Positive infinity.
+M|isFinite|(number: unknown): boolean|Returns true if the value is a finite number.
+M|isInteger|(number: unknown): boolean|Returns true if the value is an integer.
+M|isNaN|(number: unknown): boolean|Returns true if the value is NaN and its type is Number.
+M|isSafeInteger|(number: unknown): boolean|Returns true if the value is a safe integer.
+M|parseFloat|(string: string): number|Converts a string to a floating-point number.
+M|parseInt|(string: string, radix?: number): number|Converts a string to an integer.
+
+[inst:Boolean]
+@extends Object
+M|valueOf|(): boolean|Returns the primitive value of the boolean.
+
+[inst:Symbol]
+@extends Object
+P|description|string|The description of the symbol.
+
+[ns:Symbol]
+P|iterator|symbol|A method returning the default iterator.
+P|asyncIterator|symbol|A method returning the default async iterator.
+P|hasInstance|symbol|Determines if a constructor recognizes an object as its instance.
+P|toPrimitive|symbol|Converts an object to a primitive value.
+P|toStringTag|symbol|A string used for the default description of an object.
+M|for|(key: string): symbol|Searches for existing symbols in the registry.
+M|keyFor|(sym: symbol): string|Retrieves the key of a registry symbol.
+
+[inst:Array]
+@extends Object
+P|length|number|The number of elements in the array.
+M|at|(index: number): any|Returns the item at the given index; negative values count from the end.
+M|concat|(...items: any[]): Array|Combines two or more arrays.
+M|copyWithin|(target: number, start: number, end?: number): Array|Copies a section of the array within the array.
+M|entries|(): Iterable|Returns an iterator of key/value pairs.
+M|every|(predicate: Function, thisArg?: any): boolean|Determines whether all members satisfy the test.
+M|fill|(value: any, start?: number, end?: number): Array|Changes all elements in the array to a static value.
+M|filter|(predicate: Function, thisArg?: any): Array|Returns the elements that meet the condition.
+M|find|(predicate: Function, thisArg?: any): any|Returns the first element that satisfies the predicate.
+M|findIndex|(predicate: Function, thisArg?: any): number|Returns the index of the first element that satisfies the predicate.
+M|findLast|(predicate: Function, thisArg?: any): any|Returns the last element that satisfies the predicate.
+M|findLastIndex|(predicate: Function, thisArg?: any): number|Returns the index of the last element that satisfies the predicate.
+M|flat|(depth?: number): Array|Returns a new array with sub-array elements concatenated.
+M|flatMap|(callback: Function, thisArg?: any): Array|Maps each element and flattens the result by one level.
+M|forEach|(callbackfn: Function, thisArg?: any): void|Performs the specified action for each element.
+M|includes|(searchElement: any, fromIndex?: number): boolean|Determines whether the array includes a certain element.
+M|indexOf|(searchElement: any, fromIndex?: number): number|Returns the index of the first occurrence of a value.
+M|join|(separator?: string): string|Adds all the elements of an array into a string.
+M|keys|(): Iterable|Returns an iterator of the array indices.
+M|lastIndexOf|(searchElement: any, fromIndex?: number): number|Returns the index of the last occurrence of a value.
+M|map|(callbackfn: Function, thisArg?: any): Array|Calls a callback on each element and returns the results.
+M|pop|(): any|Removes the last element and returns it.
+M|push|(...items: any[]): number|Appends new elements to the end and returns the new length.
+M|reduce|(callbackfn: Function, initialValue?: any): any|Reduces the array to a single value, left to right.
+M|reduceRight|(callbackfn: Function, initialValue?: any): any|Reduces the array to a single value, right to left.
+M|reverse|(): Array|Reverses the elements in place.
+M|shift|(): any|Removes the first element and returns it.
+M|slice|(start?: number, end?: number): Array|Returns a copy of a section of the array.
+M|some|(predicate: Function, thisArg?: any): boolean|Determines whether any member satisfies the test.
+M|sort|(compareFn?: Function): Array|Sorts the array in place.
+M|splice|(start: number, deleteCount?: number, ...items: any[]): Array|Removes elements and, if necessary, inserts new ones.
+M|toLocaleString|(): string|Returns a string representation of the array.
+M|toReversed|(): Array|Returns a reversed copy.
+M|toSorted|(compareFn?: Function): Array|Returns a sorted copy.
+M|toSpliced|(start: number, deleteCount?: number, ...items: any[]): Array|Returns a copy with elements removed or replaced.
+M|toString|(): string|Returns a string representation of the array.
+M|unshift|(...items: any[]): number|Inserts new elements at the start and returns the new length.
+M|values|(): Iterable|Returns an iterator of the values.
+M|with|(index: number, value: any): Array|Returns a copy with the element at the index replaced.
+
+[ns:Array]
+M|from|(arrayLike: Iterable, mapfn?: Function, thisArg?: any): Array|Creates an array from an iterable or array-like object.
+M|isArray|(arg: any): boolean|Returns true if the argument is an array.
+M|of|(...items: any[]): Array|Returns a new array from a set of elements.
+
+[inst:Date]
+@extends Object
+M|getDate|(): number|Gets the day-of-the-month, using local time.
+M|getDay|(): number|Gets the day of the week, using local time.
+M|getFullYear|(): number|Gets the year, using local time.
+M|getHours|(): number|Gets the hours in a date, using local time.
+M|getMilliseconds|(): number|Gets the milliseconds of a date, using local time.
+M|getMinutes|(): number|Gets the minutes of a date, using local time.
+M|getMonth|(): number|Gets the month, using local time.
+M|getSeconds|(): number|Gets the seconds of a date, using local time.
+M|getTime|(): number|Gets the time value in milliseconds.
+M|getTimezoneOffset|(): number|Gets the difference in minutes between UTC and local time.
+M|getUTCDate|(): number|Gets the day-of-the-month, using UTC.
+M|getUTCDay|(): number|Gets the day of the week, using UTC.
+M|getUTCFullYear|(): number|Gets the year, using UTC.
+M|getUTCHours|(): number|Gets the hours, using UTC.
+M|getUTCMinutes|(): number|Gets the minutes, using UTC.
+M|getUTCMonth|(): number|Gets the month, using UTC.
+M|getUTCSeconds|(): number|Gets the seconds, using UTC.
+M|setDate|(date: number): number|Sets the numeric day-of-the-month, using local time.
+M|setFullYear|(year: number, month?: number, date?: number): number|Sets the year, using local time.
+M|setHours|(hours: number, min?: number, sec?: number, ms?: number): number|Sets the hours, using local time.
+M|setMilliseconds|(ms: number): number|Sets the milliseconds, using local time.
+M|setMinutes|(min: number, sec?: number, ms?: number): number|Sets the minutes, using local time.
+M|setMonth|(month: number, date?: number): number|Sets the month, using local time.
+M|setSeconds|(sec: number, ms?: number): number|Sets the seconds, using local time.
+M|setTime|(time: number): number|Sets the date and time value in milliseconds.
+M|toDateString|(): string|Returns a date as a string value.
+M|toISOString|(): string|Returns a date as a string value in ISO format.
+M|toJSON|(key?: any): string|Used by JSON.stringify to serialize the date.
+M|toLocaleDateString|(locales?: string | string[], options?: object): string|Returns the date portion using the current locale.
+M|toLocaleString|(locales?: string | string[], options?: object): string|Returns a date as a string using the current locale.
+M|toLocaleTimeString|(locales?: string | string[], options?: object): string|Returns the time portion using the current locale.
+M|toString|(): string|Returns a string representation of a date.
+M|toTimeString|(): string|Returns a time as a string value.
+M|toUTCString|(): string|Returns a date converted to a string using UTC.
+M|valueOf|(): number|Returns the stored time value in milliseconds since midnight, January 1, 1970 UTC.
+
+[ns:Date]
+M|now|(): number|Returns the number of milliseconds elapsed since January 1, 1970 UTC.
+M|parse|(s: string): number|Parses a string containing a date, and returns the number of milliseconds since 1970.
+M|UTC|(year: number, monthIndex?: number, day?: number, hours?: number, minutes?: number, seconds?: number, ms?: number): number|Returns the milliseconds between a date and January 1, 1970 UTC.
+
+[inst:RegExp]
+@extends Object
+P|flags|string|The flags of the regular expression.
+P|global|boolean|Whether the g flag is set.
+P|ignoreCase|boolean|Whether the i flag is set.
+P|lastIndex|number|The index at which to start the next match.
+P|multiline|boolean|Whether the m flag is set.
+P|source|string|The text of the pattern.
+M|exec|(string: string): string[]|Executes a search with a regular expression.
+M|test|(string: string): boolean|Returns true if the pattern matches the string.
+M|toString|(): string|Returns a string representation of the regular expression.
+
+[inst:Error]
+@extends Object
+P|message|string|The error message.
+P|name|string|The name of the error.
+P|stack|string|The stack trace.
+P|cause|any|The cause of the error.
+
+[inst:Map]
+@extends Object
+P|size|number|The number of entries.
+M|clear|(): void|Removes all entries.
+M|delete|(key: any): boolean|Removes the entry with the given key.
+M|entries|(): Iterable|Returns an iterator of [key, value] pairs.
+M|forEach|(callbackfn: Function, thisArg?: any): void|Calls a function for each entry.
+M|get|(key: any): any|Returns the value associated with the key.
+M|has|(key: any): boolean|Returns true if the key exists.
+M|keys|(): Iterable|Returns an iterator of the keys.
+M|set|(key: any, value: any): Map|Adds or updates an entry.
+M|values|(): Iterable|Returns an iterator of the values.
+
+[inst:Set]
+@extends Object
+P|size|number|The number of values.
+M|add|(value: any): Set|Appends a value.
+M|clear|(): void|Removes all values.
+M|delete|(value: any): boolean|Removes a value.
+M|entries|(): Iterable|Returns an iterator of [value, value] pairs.
+M|forEach|(callbackfn: Function, thisArg?: any): void|Calls a function for each value.
+M|has|(value: any): boolean|Returns true if the value exists.
+M|keys|(): Iterable|Returns an iterator of the values.
+M|values|(): Iterable|Returns an iterator of the values.
+
+[inst:WeakMap]
+@extends Object
+M|delete|(key: object): boolean|Removes the entry with the given key.
+M|get|(key: object): any|Returns the value associated with the key.
+M|has|(key: object): boolean|Returns true if the key exists.
+M|set|(key: object, value: any): WeakMap|Adds or updates an entry.
+
+[inst:WeakSet]
+@extends Object
+M|add|(value: object): WeakSet|Appends a value.
+M|delete|(value: object): boolean|Removes a value.
+M|has|(value: object): boolean|Returns true if the value exists.
+
+[inst:Promise]
+@extends Object
+M|then|(onfulfilled?: Function, onrejected?: Function): Promise|Attaches callbacks for the resolution and/or rejection.
+M|catch|(onrejected?: Function): Promise|Attaches a callback for only the rejection.
+M|finally|(onfinally?: Function): Promise|Attaches a callback invoked when the promise is settled.
+
+[ns:Promise]
+M|all|(values: Iterable): Promise|Waits for all promises to resolve or any to reject.
+M|allSettled|(values: Iterable): Promise|Waits for all promises to settle.
+M|any|(values: Iterable): Promise|Resolves with the first promise to fulfil.
+M|race|(values: Iterable): Promise|Settles with the first promise to settle.
+M|reject|(reason?: any): Promise|Creates a rejected promise.
+M|resolve|(value?: any): Promise|Creates a resolved promise.
+M|withResolvers|(): object|Returns an object containing a promise and its resolve/reject functions.
+
+[ns:Math]
+c|E|number|Euler's constant, the base of natural logarithms.
+c|LN10|number|The natural logarithm of 10.
+c|LN2|number|The natural logarithm of 2.
+c|LOG10E|number|The base-10 logarithm of E.
+c|LOG2E|number|The base-2 logarithm of E.
+c|PI|number|The ratio of the circumference of a circle to its diameter.
+c|SQRT1_2|number|The square root of 0.5.
+c|SQRT2|number|The square root of 2.
+M|abs|(x: number): number|Returns the absolute value of a number.
+M|acos|(x: number): number|Returns the arc cosine of a number.
+M|asin|(x: number): number|Returns the arc sine of a number.
+M|atan|(x: number): number|Returns the arc tangent of a number.
+M|atan2|(y: number, x: number): number|Returns the angle from the x-axis to the point (x, y).
+M|cbrt|(x: number): number|Returns the cube root of a number.
+M|ceil|(x: number): number|Returns the smallest integer greater than or equal to a number.
+M|cos|(x: number): number|Returns the cosine of a number.
+M|exp|(x: number): number|Returns e raised to a power.
+M|floor|(x: number): number|Returns the largest integer less than or equal to a number.
+M|hypot|(...values: number[]): number|Returns the square root of the sum of squares of its arguments.
+M|log|(x: number): number|Returns the natural logarithm of a number.
+M|log10|(x: number): number|Returns the base-10 logarithm of a number.
+M|log2|(x: number): number|Returns the base-2 logarithm of a number.
+M|max|(...values: number[]): number|Returns the larger of a set of numbers.
+M|min|(...values: number[]): number|Returns the smaller of a set of numbers.
+M|pow|(x: number, y: number): number|Returns a base raised to an exponent.
+M|random|(): number|Returns a pseudo-random number between 0 and 1.
+M|round|(x: number): number|Returns a number rounded to the nearest integer.
+M|sign|(x: number): number|Returns the sign of a number.
+M|sin|(x: number): number|Returns the sine of a number.
+M|sqrt|(x: number): number|Returns the square root of a number.
+M|tan|(x: number): number|Returns the tangent of a number.
+M|trunc|(x: number): number|Returns the integral part of a number.
+
+[ns:JSON]
+M|parse|(text: string, reviver?: Function): any|Converts a JSON string into an object.
+M|stringify|(value: any, replacer?: Function | any[], space?: string | number): string|Converts a value to a JSON string.
+
+[ns:Reflect]
+M|apply|(target: Function, thisArgument: any, argumentsList: any[]): any|Calls a target function with arguments.
+M|construct|(target: Function, argumentsList: any[]): object|Calls a constructor like `new`.
+M|defineProperty|(target: object, propertyKey: PropertyKey, attributes: object): boolean|Defines a property.
+M|deleteProperty|(target: object, propertyKey: PropertyKey): boolean|Deletes a property.
+M|get|(target: object, propertyKey: PropertyKey): any|Gets a property value.
+M|getPrototypeOf|(target: object): object|Returns the prototype.
+M|has|(target: object, propertyKey: PropertyKey): boolean|The `in` operator as a function.
+M|ownKeys|(target: object): any[]|Returns the own property keys.
+M|set|(target: object, propertyKey: PropertyKey, value: any): boolean|Sets a property value.
+
+[inst:Console]
+M|assert|(condition?: boolean, ...data: any[]): void|Writes an error message if the assertion is false.
+M|clear|(): void|Clears the console.
+M|count|(label?: string): void|Logs the number of times this has been called with the given label.
+M|countReset|(label?: string): void|Resets the counter for the label.
+M|debug|(...data: any[]): void|Outputs a message with the debug log level.
+M|dir|(item?: any, options?: any): void|Displays an interactive list of the properties of the object.
+M|error|(...data: any[]): void|Outputs an error message.
+M|group|(...data: any[]): void|Creates a new inline group.
+M|groupCollapsed|(...data: any[]): void|Creates a new collapsed inline group.
+M|groupEnd|(): void|Exits the current inline group.
+M|info|(...data: any[]): void|Outputs an informational message.
+M|log|(...data: any[]): void|Outputs a message to the console.
+M|table|(tabularData?: any, properties?: string[]): void|Displays tabular data as a table.
+M|time|(label?: string): void|Starts a timer.
+M|timeEnd|(label?: string): void|Stops a timer and logs the elapsed time.
+M|timeLog|(label?: string, ...data: any[]): void|Logs the current value of a timer.
+M|trace|(...data: any[]): void|Outputs a stack trace.
+M|warn|(...data: any[]): void|Outputs a warning message.
+
+[inst:Window]
+@extends EventTarget
+P|document|Document|The document contained in the window.
+P|location|Location|The location of the window.
+P|history|History|The session history.
+P|localStorage|Storage|Local storage.
+P|sessionStorage|Storage|Session storage.
+P|navigator|Navigator|The navigator object.
+P|console|Console|The console object.
+P|innerWidth|number|The interior width of the window in pixels.
+P|innerHeight|number|The interior height of the window in pixels.
+P|outerWidth|number|The outer width of the window.
+P|outerHeight|number|The outer height of the window.
+P|scrollX|number|Horizontal scroll offset.
+P|scrollY|number|Vertical scroll offset.
+P|devicePixelRatio|number|The ratio of physical to CSS pixels.
+P|screen|Screen|The screen object.
+P|performance|Performance|The performance object.
+P|parent|Window|The parent window.
+P|top|Window|The top-level window.
+P|opener|Window|The window that opened this one.
+P|name|string|The name of the window.
+M|alert|(message?: any): void|Displays an alert dialog.
+M|close|(): void|Closes the window.
+M|confirm|(message?: string): boolean|Displays a confirmation dialog.
+M|fetch|(input: string | Request, init?: object): Promise<Response>|Fetches a resource.
+M|focus|(): void|Gives focus to the window.
+M|getComputedStyle|(elt: Element): CSSStyleDeclaration|Returns the computed style.
+M|getSelection|(): Selection|Returns the current selection.
+M|matchMedia|(query: string): MediaQueryList|Evaluates a media query.
+M|open|(url?: string, target?: string, features?: string): Window|Opens a new window.
+M|postMessage|(message: any, targetOrigin: string): void|Sends a message to another window.
+M|print|(): void|Opens the print dialog.
+M|prompt|(message?: string, default?: string): string|Prompts the user for input.
+M|requestAnimationFrame|(callback: Function): number|Requests an animation frame.
+M|scrollBy|(x: number, y: number): void|Scrolls by the given amount.
+M|scrollTo|(x: number, y: number): void|Scrolls to the given position.
+M|setInterval|(handler: Function, timeout?: number): number|Repeatedly calls a function.
+M|setTimeout|(handler: Function, timeout?: number): number|Calls a function after a delay.
+M|clearInterval|(id?: number): void|Cancels an interval.
+M|clearTimeout|(id?: number): void|Cancels a timeout.
+
+[inst:EventTarget]
+@extends Object
+M|addEventListener|(type: string, listener: Function, options?: boolean | object): void|Registers an event handler.
+M|dispatchEvent|(event: Event): boolean|Dispatches an event.
+M|removeEventListener|(type: string, listener: Function, options?: boolean | object): void|Removes an event handler.
+
+[inst:Node]
+@extends EventTarget
+P|childNodes|NodeList|The child nodes.
+P|firstChild|Node|The first child node.
+P|lastChild|Node|The last child node.
+P|nextSibling|Node|The next sibling node.
+P|previousSibling|Node|The previous sibling node.
+P|nodeName|string|The name of the node.
+P|nodeType|number|The type of the node.
+P|nodeValue|string|The value of the node.
+P|parentElement|HTMLElement|The parent element.
+P|parentNode|Node|The parent node.
+P|textContent|string|The text content of the node and its descendants.
+M|appendChild|(node: Node): Node|Appends a child node.
+M|cloneNode|(deep?: boolean): Node|Clones the node.
+M|contains|(other: Node): boolean|Returns true if the node is a descendant.
+M|hasChildNodes|(): boolean|Returns true if the node has children.
+M|insertBefore|(node: Node, child: Node): Node|Inserts a node before a child.
+M|removeChild|(child: Node): Node|Removes a child node.
+M|replaceChild|(node: Node, child: Node): Node|Replaces a child node.
+
+[inst:Element]
+@extends Node
+P|attributes|NamedNodeMap|The attributes of the element.
+P|children|HTMLCollection|The child elements.
+P|childElementCount|number|The number of child elements.
+P|classList|DOMTokenList|The class list.
+P|className|string|The class attribute.
+P|clientHeight|number|The inner height.
+P|clientWidth|number|The inner width.
+P|firstElementChild|Element|The first child element.
+P|id|string|The id attribute.
+P|innerHTML|string|The HTML inside the element.
+P|lastElementChild|Element|The last child element.
+P|nextElementSibling|Element|The next sibling element.
+P|outerHTML|string|The HTML including the element itself.
+P|previousElementSibling|Element|The previous sibling element.
+P|scrollHeight|number|The scroll height.
+P|scrollLeft|number|The horizontal scroll offset.
+P|scrollTop|number|The vertical scroll offset.
+P|scrollWidth|number|The scroll width.
+P|tagName|string|The tag name.
+M|after|(...nodes: any[]): void|Inserts nodes after the element.
+M|append|(...nodes: any[]): void|Inserts nodes after the last child.
+M|before|(...nodes: any[]): void|Inserts nodes before the element.
+M|closest|(selectors: string): Element|Returns the closest ancestor matching the selector.
+M|getAttribute|(name: string): string|Returns the value of an attribute.
+M|getBoundingClientRect|(): DOMRect|Returns the size and position relative to the viewport.
+M|hasAttribute|(name: string): boolean|Returns true if the attribute exists.
+M|insertAdjacentHTML|(position: string, text: string): void|Parses HTML and inserts it at the position.
+M|matches|(selectors: string): boolean|Returns true if the element matches the selector.
+M|prepend|(...nodes: any[]): void|Inserts nodes before the first child.
+M|querySelector|(selectors: string): Element|Returns the first descendant matching the selector.
+M|querySelectorAll|(selectors: string): NodeList|Returns all descendants matching the selector.
+M|remove|(): void|Removes the element from the DOM.
+M|removeAttribute|(name: string): void|Removes an attribute.
+M|replaceWith|(...nodes: any[]): void|Replaces the element with nodes.
+M|scrollIntoView|(arg?: boolean | object): void|Scrolls the element into view.
+M|setAttribute|(name: string, value: string): void|Sets an attribute.
+M|toggleAttribute|(name: string, force?: boolean): boolean|Toggles an attribute.
+
+[inst:HTMLElement]
+@extends Element
+P|dataset|Object|The data-* attributes.
+P|hidden|boolean|Whether the element is hidden.
+P|innerText|string|The rendered text.
+P|offsetHeight|number|The layout height.
+P|offsetLeft|number|The layout left offset.
+P|offsetParent|Element|The positioned ancestor.
+P|offsetTop|number|The layout top offset.
+P|offsetWidth|number|The layout width.
+P|style|CSSStyleDeclaration|The inline style.
+P|tabIndex|number|The tab order.
+P|title|string|The title attribute.
+P|value|string|The value (form controls).
+P|checked|boolean|Whether the control is checked.
+P|disabled|boolean|Whether the control is disabled.
+P|src|string|The source URL.
+P|href|string|The link target.
+M|blur|(): void|Removes focus.
+M|click|(): void|Simulates a click.
+M|focus|(options?: object): void|Gives focus to the element.
+M|submit|(): void|Submits the form.
+
+[inst:Document]
+@extends Node
+P|body|HTMLElement|The body element.
+P|head|HTMLElement|The head element.
+P|documentElement|HTMLElement|The root element.
+P|title|string|The title of the document.
+P|cookie|string|The cookies.
+P|readyState|string|The loading state.
+P|referrer|string|The referrer.
+P|URL|string|The URL of the document.
+P|forms|HTMLCollection|The forms.
+P|images|HTMLCollection|The images.
+P|links|HTMLCollection|The links.
+P|activeElement|Element|The focused element.
+M|createDocumentFragment|(): Node|Creates a document fragment.
+M|createElement|(tagName: string): HTMLElement|Creates an element.
+M|createTextNode|(data: string): Node|Creates a text node.
+M|execCommand|(commandId: string): boolean|Runs a command on the editable region.
+M|getElementById|(elementId: string): HTMLElement|Returns the element with the given id.
+M|getElementsByClassName|(classNames: string): HTMLCollection|Returns elements with the given class.
+M|getElementsByName|(elementName: string): NodeList|Returns elements with the given name.
+M|getElementsByTagName|(qualifiedName: string): HTMLCollection|Returns elements with the given tag.
+M|hasFocus|(): boolean|Returns true if the document has focus.
+M|querySelector|(selectors: string): HTMLElement|Returns the first element matching the selector.
+M|querySelectorAll|(selectors: string): NodeList|Returns all elements matching the selector.
+M|write|(...text: string[]): void|Writes text to the document.
+
+[inst:NodeList]
+@extends Object
+P|length|number|The number of nodes.
+M|entries|(): Iterable|Returns an iterator of entries.
+M|forEach|(callbackfn: Function, thisArg?: any): void|Calls a function for each node.
+M|item|(index: number): Node|Returns the node at the index.
+M|keys|(): Iterable|Returns an iterator of indexes.
+M|values|(): Iterable|Returns an iterator of nodes.
+
+[inst:HTMLCollection]
+@extends Object
+P|length|number|The number of elements.
+M|item|(index: number): Element|Returns the element at the index.
+M|namedItem|(name: string): Element|Returns the element with the given name or id.
+
+[inst:DOMTokenList]
+@extends Object
+P|length|number|The number of tokens.
+P|value|string|The serialized token list.
+M|add|(...tokens: string[]): void|Adds tokens.
+M|contains|(token: string): boolean|Returns true if the token is present.
+M|item|(index: number): string|Returns the token at the index.
+M|remove|(...tokens: string[]): void|Removes tokens.
+M|replace|(token: string, newToken: string): boolean|Replaces a token.
+M|toggle|(token: string, force?: boolean): boolean|Toggles a token.
+
+[inst:CSSStyleDeclaration]
+@extends Object
+P|cssText|string|The serialized declarations.
+P|alignItems|string|align-items
+P|background|string|background
+P|backgroundColor|string|background-color
+P|border|string|border
+P|borderRadius|string|border-radius
+P|bottom|string|bottom
+P|boxShadow|string|box-shadow
+P|color|string|color
+P|cursor|string|cursor
+P|display|string|display
+P|flex|string|flex
+P|flexDirection|string|flex-direction
+P|fontFamily|string|font-family
+P|fontSize|string|font-size
+P|fontWeight|string|font-weight
+P|gap|string|gap
+P|height|string|height
+P|justifyContent|string|justify-content
+P|left|string|left
+P|lineHeight|string|line-height
+P|margin|string|margin
+P|maxHeight|string|max-height
+P|maxWidth|string|max-width
+P|minHeight|string|min-height
+P|minWidth|string|min-width
+P|opacity|string|opacity
+P|overflow|string|overflow
+P|padding|string|padding
+P|pointerEvents|string|pointer-events
+P|position|string|position
+P|right|string|right
+P|textAlign|string|text-align
+P|top|string|top
+P|transform|string|transform
+P|transition|string|transition
+P|visibility|string|visibility
+P|width|string|width
+P|zIndex|string|z-index
+M|getPropertyValue|(property: string): string|Returns the value of a property.
+M|removeProperty|(property: string): string|Removes a property.
+M|setProperty|(property: string, value: string | null, priority?: string): void|Sets a property.
+
+[inst:Event]
+@extends Object
+P|bubbles|boolean|Whether the event bubbles.
+P|cancelable|boolean|Whether the event can be cancelled.
+P|currentTarget|EventTarget|The element the handler is attached to.
+P|defaultPrevented|boolean|Whether preventDefault was called.
+P|target|EventTarget|The element that dispatched the event.
+P|timeStamp|number|The time of creation.
+P|type|string|The type of the event.
+M|preventDefault|(): void|Cancels the default action.
+M|stopImmediatePropagation|(): void|Stops other handlers from being called.
+M|stopPropagation|(): void|Stops further propagation.
+
+[inst:Storage]
+@extends Object
+P|length|number|The number of items.
+M|clear|(): void|Removes all items.
+M|getItem|(key: string): string|Returns the value of a key.
+M|key|(index: number): string|Returns the name of the key at the index.
+M|removeItem|(key: string): void|Removes an item.
+M|setItem|(key: string, value: string): void|Stores an item.
+
+[inst:Location]
+@extends Object
+P|hash|string|The fragment identifier.
+P|host|string|The host and port.
+P|hostname|string|The host name.
+P|href|string|The full URL.
+P|origin|string|The origin.
+P|pathname|string|The path.
+P|port|string|The port.
+P|protocol|string|The protocol.
+P|search|string|The query string.
+M|assign|(url: string): void|Navigates to a URL.
+M|reload|(): void|Reloads the page.
+M|replace|(url: string): void|Replaces the current page.
+
+[inst:History]
+@extends Object
+P|length|number|The number of entries.
+P|state|any|The current state.
+M|back|(): void|Goes back.
+M|forward|(): void|Goes forward.
+M|go|(delta?: number): void|Moves in history.
+M|pushState|(data: any, unused: string, url?: string): void|Adds an entry.
+M|replaceState|(data: any, unused: string, url?: string): void|Replaces the current entry.
+
+[inst:Navigator]
+@extends Object
+P|clipboard|Clipboard|The clipboard.
+P|language|string|The preferred language.
+P|languages|string[]|The preferred languages.
+P|onLine|boolean|Whether the browser is online.
+P|platform|string|The platform.
+P|userAgent|string|The user agent.
+M|sendBeacon|(url: string, data?: any): boolean|Queues data for transfer.
+M|share|(data?: object): Promise|Invokes the native share sheet.
+M|vibrate|(pattern: number | number[]): boolean|Vibrates the device.
+
+[inst:Clipboard]
+@extends EventTarget
+M|readText|(): Promise<string>|Reads text from the clipboard.
+M|writeText|(data: string): Promise|Writes text to the clipboard.
+
+[inst:Performance]
+@extends Object
+M|mark|(markName: string): object|Creates a named timestamp.
+M|measure|(measureName: string, startMark?: string, endMark?: string): object|Measures between marks.
+M|now|(): number|Returns a high resolution timestamp.
+
+[inst:Crypto]
+@extends Object
+M|getRandomValues|(array: any): any|Fills an array with random values.
+M|randomUUID|(): string|Returns a random UUID.
+
+[inst:Response]
+@extends Object
+P|body|any|The body stream.
+P|headers|Headers|The headers.
+P|ok|boolean|Whether the status is 200-299.
+P|redirected|boolean|Whether the response is the result of a redirect.
+P|status|number|The status code.
+P|statusText|string|The status message.
+P|url|string|The URL.
+M|arrayBuffer|(): Promise<ArrayBuffer>|Reads the body as an ArrayBuffer.
+M|blob|(): Promise<Blob>|Reads the body as a Blob.
+M|clone|(): Response|Clones the response.
+M|formData|(): Promise<FormData>|Reads the body as FormData.
+M|json|(): Promise<any>|Reads the body as JSON.
+M|text|(): Promise<string>|Reads the body as text.
+
+[inst:Headers]
+@extends Object
+M|append|(name: string, value: string): void|Appends a header.
+M|delete|(name: string): void|Deletes a header.
+M|get|(name: string): string|Gets a header.
+M|has|(name: string): boolean|Returns true if the header exists.
+M|set|(name: string, value: string): void|Sets a header.
+
+[inst:URL]
+@extends Object
+P|hash|string|The fragment.
+P|host|string|The host and port.
+P|hostname|string|The host name.
+P|href|string|The full URL.
+P|origin|string|The origin.
+P|password|string|The password.
+P|pathname|string|The path.
+P|port|string|The port.
+P|protocol|string|The protocol.
+P|search|string|The query string.
+P|searchParams|URLSearchParams|The query parameters.
+P|username|string|The user name.
+M|toJSON|(): string|Returns the serialized URL.
+M|toString|(): string|Returns the serialized URL.
+
+[ns:URL]
+M|createObjectURL|(obj: Blob): string|Creates a URL for a Blob.
+M|revokeObjectURL|(url: string): void|Releases a URL created with createObjectURL.
+
+[inst:URLSearchParams]
+@extends Object
+M|append|(name: string, value: string): void|Appends a parameter.
+M|delete|(name: string): void|Deletes a parameter.
+M|get|(name: string): string|Gets the first value.
+M|getAll|(name: string): string[]|Gets all values.
+M|has|(name: string): boolean|Returns true if the parameter exists.
+M|set|(name: string, value: string): void|Sets a parameter.
+M|toString|(): string|Returns the query string.
+
+[inst:FormData]
+@extends Object
+M|append|(name: string, value: any): void|Appends a field.
+M|delete|(name: string): void|Deletes a field.
+M|get|(name: string): any|Gets the first value.
+M|getAll|(name: string): any[]|Gets all values.
+M|has|(name: string): boolean|Returns true if the field exists.
+M|set|(name: string, value: any): void|Sets a field.
+
+[inst:AbortController]
+@extends Object
+P|signal|AbortSignal|The signal.
+M|abort|(reason?: any): void|Aborts the request.
+
+[inst:Process]
+@extends Object
+P|argv|string[]|Command line arguments.
+P|env|Object|Environment variables.
+P|pid|number|The process id.
+P|platform|string|The operating system platform.
+P|version|string|The Node.js version.
+P|stdout|Object|The standard output stream.
+P|stderr|Object|The standard error stream.
+M|cwd|(): string|Returns the current working directory.
+M|exit|(code?: number): void|Ends the process.
+M|nextTick|(callback: Function, ...args: any[]): void|Defers a callback to the end of the current operation.
+M|on|(event: string, listener: Function): Process|Registers an event listener.
+M|uptime|(): number|Returns the uptime in seconds.
+
+[inst:Module]
+@extends Object
+P|exports|Object|The exports of the module.
+P|id|string|The id of the module.
+P|filename|string|The file name.
+P|children|any[]|Modules required by this one.
+
+[ns:Buffer]
+M|alloc|(size: number, fill?: any): Buffer|Allocates a buffer.
+M|concat|(list: any[], totalLength?: number): Buffer|Concatenates buffers.
+M|from|(value: any, encoding?: string): Buffer|Creates a buffer.
+M|isBuffer|(obj: any): boolean|Returns true if the value is a buffer.
+
+[inst:Buffer]
+@extends Object
+P|length|number|The size in bytes.
+M|slice|(start?: number, end?: number): Buffer|Returns a slice.
+M|toString|(encoding?: string, start?: number, end?: number): string|Decodes the buffer into a string.
+
+[inst:Selection]
+@extends Object
+M|toString|(): string|Returns the selected text.
+
+[inst:MediaQueryList]
+@extends EventTarget
+P|matches|boolean|Whether the media query matches.
+P|media|string|The serialized media query.

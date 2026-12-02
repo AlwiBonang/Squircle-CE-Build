@@ -1,0 +1,8 @@
+Autocomplete icons: codicon.ttf (res/font/codicon.ttf)
+
+The Codicons icon font is Copyright (c) Microsoft Corporation and is licensed
+under the Creative Commons Attribution 4.0 International license (CC-BY-4.0):
+https://github.com/microsoft/vscode-codicons
+
+The completion data in this folder (javascript.txt, php.txt) was written for
+Squircle CE and is covered by the project license.
