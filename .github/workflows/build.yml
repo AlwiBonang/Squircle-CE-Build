@@ -26,48 +26,61 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          # Jangan meminta paket SDK lama "tools"; paket ini sudah dihentikan.
-          # Command-line tools (termasuk sdkmanager) disiapkan otomatis oleh action.
           packages: 'platform-tools'
           accept-android-sdk-licenses: true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Restore release keystore
+      - name: Restore and validate release keystore
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
 
-          if [[ -z "${KEYSTORE_BASE64:-}" ]]; then
-            echo "::error::GitHub Secret KEYSTORE_BASE64 belum diatur."
-            exit 1
-          fi
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::GitHub Secret $name belum diatur atau kosong."
+              exit 1
+            fi
+          done
 
           KEYSTORE_FILE="$RUNNER_TEMP/squircle-release.jks"
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          chmod 600 "$KEYSTORE_FILE"
 
           if [[ ! -s "$KEYSTORE_FILE" ]]; then
-            echo "::error::File keystore hasil decode kosong."
+            echo "::error::Keystore hasil decode kosong."
             exit 1
           fi
 
-          chmod 600 "$KEYSTORE_FILE"
+          # Validasi file, password, dan alias sebelum Gradle dijalankan.
+          keytool -list \
+            -keystore "$KEYSTORE_FILE" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -alias "$KEY_ALIAS" >/dev/null
+
           {
             echo "KEYSTORE_FILE=$KEYSTORE_FILE"
             echo "KEYSTORE_PATH=$KEYSTORE_FILE"
           } >> "$GITHUB_ENV"
 
+          echo "Keystore ditemukan dan alias berhasil divalidasi."
+
       - name: Build signed FOSS release APK
+        id: gradle_build
         shell: bash
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          set -o pipefail
+          set -uo pipefail
+
           ./gradlew :app:assembleFossRelease \
             --no-configuration-cache \
             --stacktrace \
@@ -76,21 +89,44 @@ jobs:
             --console=plain \
             2>&1 | tee build.log
 
+      - name: Diagnose Compose mapping task
+        if: failure()
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set +e
+          echo "===== Compose mapping task diagnostic ====="
+          ./gradlew :app:produceFossReleaseComposeMapping \
+            --no-configuration-cache \
+            --stacktrace \
+            --info \
+            --console=plain \
+            2>&1 | tee compose-mapping-diagnostic.log
+          echo "Diagnostic rerun finished; original build failure remains authoritative."
+          exit 0
+
       - name: Verify APK signature
         if: success()
         shell: bash
         run: |
           set -euo pipefail
-          APK="$(find app/build/outputs/apk/foss/release -type f -name '*.apk' | head -n 1)"
 
+          APK="$(find app/build/outputs/apk/foss/release -type f -name '*.apk' | head -n 1)"
           if [[ -z "$APK" ]]; then
             echo "::error::APK FOSS release tidak ditemukan."
             exit 1
           fi
 
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          if [[ -z "$APKSIGNER" ]]; then
+            echo "::error::apksigner tidak ditemukan di Android Build Tools."
+            exit 1
+          fi
 
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
           mkdir -p signed-apk
           cp "$APK" signed-apk/SquircleCE-foss-release-signed.apk
 
@@ -110,6 +146,7 @@ jobs:
           name: SquircleCE-build-diagnostics
           path: |
             build.log
+            compose-mapping-diagnostic.log
             app/build/outputs/mapping/fossRelease/
             app/build/outputs/logs/
           if-no-files-found: ignore
