@@ -92,3 +92,9 @@ dependencies {
 baselineProfile {
     mergeIntoMain = true
 }
+
+
+composeCompiler {
+    includeComposeMappingFile.set(false)
+}
+
