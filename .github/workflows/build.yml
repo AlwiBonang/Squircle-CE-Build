@@ -1,8 +1,9 @@
+
 name: Squircle CE FOSS Release APK
 
 on:
   workflow_dispatch:
-    push:
+  push:
     branches:
       - master
 
