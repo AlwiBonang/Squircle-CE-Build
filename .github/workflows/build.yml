@@ -82,11 +82,11 @@ jobs:
           set -uo pipefail
 
            ./gradlew :app:assembleFossRelease \
-  -x :app:produceFossReleaseComposeMapping \
-  --no-configuration-cache \
-  --stacktrace \
-  --warning-mode all \
-  --console=plain
+           -x :app:produceFossReleaseComposeMapping \
+           --no-configuration-cache \
+           --stacktrace \
+           --warning-mode all \
+           --console=plain
   2>&1 | tee build.log
 
       - name: Diagnose Compose mapping task
