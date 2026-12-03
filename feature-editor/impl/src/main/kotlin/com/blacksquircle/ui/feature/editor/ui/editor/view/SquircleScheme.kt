@@ -150,21 +150,29 @@ internal class SquircleScheme private constructor(
             blend(editorBackground, editorForeground, 0.40f),
         )
         setColor(BLOCK_LINE_CURRENT, indentGuideActiveBackground)
-        val popupWindowCorner = rawTheme["editor.popupWindow.corner"] as? String
-        if (popupWindowCorner != null) {
-            setColor(COMPLETION_WND_CORNER, Color.parseColor(popupWindowCorner))
-        }
-        val popupWindowBackground = rawTheme["editor.popupWindow.background"] as? String
-        if (popupWindowBackground != null) {
-            val color = Color.parseColor(popupWindowBackground)
-            setColor(COMPLETION_WND_BACKGROUND, color)
-            setColor(TEXT_ACTION_WINDOW_BACKGROUND, color)
-            setColor(DIAGNOSTIC_TOOLTIP_BACKGROUND, color)
-        }
-        val popupWindowActiveBackground = rawTheme["editor.popupWindow.activeBackground"] as? String
-        if (popupWindowActiveBackground != null) {
-            setColor(COMPLETION_WND_ITEM_CURRENT, Color.parseColor(popupWindowActiveBackground))
-        }
+        // Autocomplete / popup windows follow the active color scheme: the background is the
+        // editor background, and the border, selected row and text are derived from the palette.
+        val popupBackground = editorBackground
+        setColor(COMPLETION_WND_BACKGROUND, popupBackground)
+        setColor(TEXT_ACTION_WINDOW_BACKGROUND, popupBackground)
+        setColor(DIAGNOSTIC_TOOLTIP_BACKGROUND, popupBackground)
+
+        setColor(
+            COMPLETION_WND_CORNER,
+            parseThemeColor(
+                rawTheme["editor.popupWindow.corner"] as? String,
+                blend(popupBackground, editorForeground, 0.22f),
+            ),
+        )
+        setColor(
+            COMPLETION_WND_ITEM_CURRENT,
+            parseThemeColor(
+                rawTheme["editor.popupWindow.activeBackground"] as? String,
+                blend(popupBackground, editorForeground, 0.14f),
+            ),
+        )
+        setColor(COMPLETION_WND_TEXT_PRIMARY, editorForeground)
+        setColor(COMPLETION_WND_TEXT_SECONDARY, blend(popupBackground, editorForeground, 0.6f))
     }
 
 
