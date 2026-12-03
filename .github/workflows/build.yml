@@ -85,13 +85,12 @@ jobs:
         run: |
           set -uo pipefail
 
-           ./gradlew :app:assembleFossRelease \
-           -x :app:produceFossReleaseComposeMapping \
-           --no-configuration-cache \
-           --stacktrace \
-           --warning-mode all \
-           --console=plain \
-           2>&1 | tee build.log
+           \./gradlew :app:produceFossReleaseComposeMapping \
+  --no-configuration-cache \
+  --full-stacktrace \
+  --info \
+  --warning-mode all \
+  --console=plain > compose-error.log 2>&1
 
       - name: Diagnose Compose mapping task
         if: failure()
@@ -111,6 +110,12 @@ jobs:
             2>&1 | tee compose-mapping-diagnostic.log
           echo "Diagnostic rerun finished; original build failure remains authoritative."
           exit 0
+      
+      - name: Show Compose mapping error
+  if: failure()
+  run: |
+    echo "===== COMPOSE ERROR LOG ====="
+    cat compose-error.log
 
       - name: Verify APK signature
         if: success()
