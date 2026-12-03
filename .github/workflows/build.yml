@@ -85,7 +85,7 @@ jobs:
         run: |
           set -uo pipefail
 
-           \./gradlew :app:produceFossReleaseComposeMapping \
+           ./gradlew :app:produceFossReleaseComposeMapping \
   --no-configuration-cache \
   --full-stacktrace \
   --info \
