@@ -329,6 +329,12 @@ public class SymbolPairMatch {
                     return content.getCursor().isSelected();
                 }
             }));
+            super.putPair('`', new SymbolPair("`", "`", new SymbolPair.SymbolPairEx() {
+                @Override
+                public boolean shouldDoAutoSurround(Content content) {
+                    return content.getCursor().isSelected();
+                }
+            }));
         }
 
     }

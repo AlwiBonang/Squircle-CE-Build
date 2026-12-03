@@ -276,6 +276,7 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
     private final static String COPYRIGHT = "sora-editor\nCopyright (C) Rosemoe roses2020@qq.com\nThis project is distributed under the LGPL v2.1 license";
     protected final EditorKeyEventHandler keyEventHandler = new EditorKeyEventHandler(this);
     protected SymbolPairMatch languageSymbolPairs;
+    private final AutoPairTracker autoPairTracker = new AutoPairTracker();
     protected EditorTextActionWindow textActionWindow;
     protected EditorDiagnosticTooltipWindow diagnosticTooltip;
     protected EditorContextMenuCreator contextMenuCreator;
@@ -2210,6 +2211,14 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
         } else {
             int col = cur.getLeftColumn();
             int line = cur.getLeftLine();
+            // Smart backspace: remove an automatically generated empty pair "(|)" in one step
+            var pairRange = new int[2];
+            if (props.symbolPairAutoCompletion && autoPairTracker.findEmptyPairAt(text, cur.getLeft(), pairRange)) {
+                var from = text.getIndexer().getCharPosition(pairRange[0]);
+                var to = text.getIndexer().getCharPosition(pairRange[0] + pairRange[1]);
+                text.delete(from.line, from.column, to.line, to.column);
+                return;
+            }
             if (props.deleteEmptyLineFast || (props.deleteMultiSpaces != 1 && col > 0 && text.charAt(line, col - 1) == ' ')) {
                 // Check whether selection is in leading spaces
                 var text = this.text.getLine(cur.getLeftLine());
@@ -2273,6 +2282,105 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
         }
     }
 
+    private static boolean isSurroundOpener(char c) {
+        return c == '(' || c == '[' || c == '{' || c == '"' || c == '\'' || c == '`';
+    }
+
+    private static String closerFor(char c) {
+        switch (c) {
+            case '(':
+                return ")";
+            case '[':
+                return "]";
+            case '{':
+                return "}";
+            default:
+                return String.valueOf(c);
+        }
+    }
+
+    /**
+     * Handles two symbol-typing behaviours:
+     * 1. Overtyping: typing the closing token of a pair that was inserted automatically, directly
+     * in front of the cursor, only moves the cursor over it.
+     * 2. Surrounding: typing an opening bracket/quote while text is selected wraps the selection.
+     *
+     * @return true if the input was consumed
+     */
+    private boolean handleOvertypeOrSurround(@NonNull CharSequence input) {
+        var cur = cursor;
+        var editorText = this.text;
+        if (!cur.isSelected()) {
+            int skip = autoPairTracker.findOvertype(editorText, cur.getLeft(), input);
+            if (skip > 0) {
+                setSelection(cur.getLeftLine(), cur.getLeftColumn() + skip);
+                return true;
+            }
+            return false;
+        }
+        if (input.length() != 1 || !isSurroundOpener(input.charAt(0))
+                || LanguageHelper.getQuickQuoteHandler(editorLanguage) != null) {
+            return false;
+        }
+        var open = input.toString();
+        var close = closerFor(input.charAt(0));
+        int leftLine = cur.getLeftLine(), leftCol = cur.getLeftColumn();
+        int rightLine = cur.getRightLine(), rightCol = cur.getRightColumn();
+        editorText.beginBatchEdit();
+        editorText.insert(rightLine, rightCol, close);
+        editorText.insert(leftLine, leftCol, open);
+        editorText.endBatchEdit();
+        // keep the original text selected, like VS Code
+        int endCol = rightLine == leftLine ? rightCol + open.length() : rightCol;
+        setSelectionRegion(leftLine, leftCol + open.length(), rightLine, endCol);
+        return true;
+    }
+
+    /**
+     * Context rules for automatically closing a single-character pair, close to VS Code's
+     * autoCloseBefore / quote heuristics.
+     */
+    private boolean shouldAutoClosePair(@NonNull SymbolPairMatch.SymbolPair pair, @NonNull CharSequence input) {
+        if (input.length() != 1 || pair.open.length() != 1 || pair.close.length() != 1) {
+            return true;
+        }
+        var cur = cursor;
+        if (cur.isSelected()) {
+            return true;
+        }
+        var line = this.text.getLine(cur.getLeftLine());
+        int col = cur.getLeftColumn();
+        // Only close when what follows is whitespace, end of line or a closing/punctuation character
+        if (col < line.length()) {
+            char next = line.charAt(col);
+            if (!Character.isWhitespace(next) && ";:.,=)]}>".indexOf(next) < 0) {
+                return false;
+            }
+        }
+        char open = pair.open.charAt(0);
+        if (open == pair.close.charAt(0)) {
+            // quote-like pair
+            if (col > 0) {
+                char prev = line.charAt(col - 1);
+                if (Character.isLetterOrDigit(prev) || prev == '_') {
+                    return false;
+                }
+            }
+            int count = 0;
+            for (int i = 0; i < col && i < line.length(); i++) {
+                char c = line.charAt(i);
+                if (c == '\\') {
+                    i++;
+                } else if (c == open) {
+                    count++;
+                }
+            }
+            // odd number of quotes before the cursor: we are inside a string, this one closes it
+            return (count & 1) == 0;
+        }
+        return true;
+    }
+
     /**
      * Commit text to the content from IME
      */
@@ -2301,6 +2409,11 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
         // replace text
         SymbolPairMatch.SymbolPair pair = null;
         if (applySymbolCompletion && getProps().symbolPairAutoCompletion && text.length() > 0) {
+            // VS Code style overtyping of auto-inserted closers and surrounding of selected text
+            if (handleOvertypeOrSurround(text)) {
+                return;
+            }
+
             var endCharFromText = text.charAt(text.length() - 1);
 
             char[] inputText = null;
@@ -2314,6 +2427,11 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
                     this, cursor.left(),
                     inputText, endCharFromText
             );
+            if (pair != null && pair != SymbolPairMatch.SymbolPair.EMPTY_SYMBOL_PAIR
+                    && !shouldAutoClosePair(pair, text)) {
+                // Context says no pairing here: fall through to a plain insertion
+                pair = null;
+            }
         }
 
         var cur = cursor;
@@ -2367,6 +2485,8 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
                 var cursorPosition = editorText
                         .getIndexer()
                         .getCharPosition(pair.getCursorOffset());
+
+                autoPairTracker.add(pair.getInsertOffset(), pair.open, pair.close);
 
                 setSelection(cursorPosition.line, cursorPosition.column);
 
@@ -4319,6 +4439,7 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
             this.text = new Content(text);
         }
         styleDelegate.reset();
+        autoPairTracker.clear();
         textStyles = null;
         cursor = this.text.getCursor();
         selectionAnchor = cursor.right();
@@ -5657,6 +5778,7 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
         styleDelegate.onTextChange();
         var start = text.getIndexer().getCharPosition(startLine, startColumn);
         var end = text.getIndexer().getCharPosition(endLine, endColumn);
+        autoPairTracker.onInsert(start.index, insertedContent.length());
 
         // Update spans
         try {
@@ -5712,6 +5834,7 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
         renderer.updateTimestamp();
         styleDelegate.onTextChange();
         var start = text.getIndexer().getCharPosition(startLine, startColumn);
+        autoPairTracker.onDelete(start.index, deletedContent.length());
         var end = start.fromThis();
         end.column = endColumn;
         end.line = endLine;
