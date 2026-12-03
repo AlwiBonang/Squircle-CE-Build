@@ -1,0 +1,168 @@
+build	Build Squircle CE	﻿2026-12-03T00:01:54.9161110Z ##[group]Run chmod +x gradlew
+build	Build Squircle CE	2026-12-03T00:01:54.9161567Z ^[[36;1mchmod +x gradlew^[[0m
+build	Build Squircle CE	2026-12-03T00:01:54.9162186Z ^[[36;1m./gradlew :app:assembleFossDebug --no-configuration-cache --stacktrace^[[0m
+build	Build Squircle CE	2026-12-03T00:01:54.9199537Z shell: /usr/bin/bash -e {0}
+build	Build Squircle CE	2026-12-03T00:01:54.9199816Z env:
+build	Build Squircle CE	2026-12-03T00:01:54.9200137Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build Squircle CE	2026-12-03T00:01:54.9200656Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build Squircle CE	2026-12-03T00:01:54.9201095Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+build	Build Squircle CE	2026-12-03T00:01:54.9201413Z   GRADLE_USER_HOME: /home/runner/.gradle
+build	Build Squircle CE	2026-12-03T00:01:54.9201709Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+build	Build Squircle CE	2026-12-03T00:01:54.9202013Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+build	Build Squircle CE	2026-12-03T00:01:54.9202454Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+build	Build Squircle CE	2026-12-03T00:01:54.9202932Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+build	Build Squircle CE	2026-12-03T00:01:54.9203266Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+build	Build Squircle CE	2026-12-03T00:01:54.9203574Z ##[endgroup]
+build	Build Squircle CE	2026-12-03T00:01:55.0721699Z Downloading https://services.gradle.org/distributions/gradle-8.13-bin.zip
+build	Build Squircle CE	2026-12-03T00:01:57.2316714Z .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+build	Build Squircle CE	2026-12-03T00:01:58.6385698Z 
+build	Build Squircle CE	2026-12-03T00:01:58.6416301Z Welcome to Gradle 8.13!
+build	Build Squircle CE	2026-12-03T00:01:58.6435454Z 
+build	Build Squircle CE	2026-12-03T00:01:58.6438424Z Here are the highlights of this release:
+build	Build Squircle CE	2026-12-03T00:01:58.6455762Z  - Daemon JVM auto-provisioning
+build	Build Squircle CE	2026-12-03T00:01:58.6475696Z  - Enhancements for Scala plugin and JUnit testing
+build	Build Squircle CE	2026-12-03T00:01:58.6476339Z  - Improvements for build authors and plugin developers
+build	Build Squircle CE	2026-12-03T00:01:58.6476725Z 
+build	Build Squircle CE	2026-12-03T00:01:58.6477045Z For more details see https://docs.gradle.org/8.13/release-notes.html
+build	Build Squircle CE	2026-12-03T00:01:58.6477512Z 
+build	Build Squircle CE	2026-12-03T00:01:58.7391609Z Starting a Gradle Daemon (subsequent builds will be faster)
+build	Build Squircle CE	2026-12-03T00:02:01.2376282Z Configuration on demand is an incubating feature.
+build	Build Squircle CE	2026-12-03T00:02:35.7396651Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796256126555.json
+build	Build Squircle CE	2026-12-03T00:02:35.7405799Z 
+build	Build Squircle CE	2026-12-03T00:02:35.7424548Z FAILURE: Build failed with an exception.
+build	Build Squircle CE	2026-12-03T00:02:35.7465467Z 
+build	Build Squircle CE	2026-12-03T00:02:35.7485739Z * What went wrong:
+build	Build Squircle CE	2026-12-03T00:02:35.7528537Z Included build '/home/runner/work/Squircle-CE-Build/Squircle-CE-Build/sora-editor' does not exist.
+build	Build Squircle CE	2026-12-03T00:02:35.7595555Z 
+build	Build Squircle CE	2026-12-03T00:02:35.7631052Z * Try:
+build	Build Squircle CE	2026-12-03T00:02:35.7655899Z > Run with --info or --debug option to get more log output.
+build	Build Squircle CE	2026-12-03T00:02:35.7715630Z > Run with --scan to get full insights.
+build	Build Squircle CE	2026-12-03T00:02:35.7755685Z > Get more help at https://help.gradle.org.
+build	Build Squircle CE	2026-12-03T00:02:35.7775311Z 
+build	Build Squircle CE	2026-12-03T00:02:35.7805576Z * Exception is:
+build	Build Squircle CE	2026-12-03T00:02:35.7844576Z org.gradle.api.InvalidUserDataException: Included build '/home/runner/work/Squircle-CE-Build/Squircle-CE-Build/sora-editor' does not exist.
+build	Build Squircle CE	2026-12-03T00:02:35.7886162Z 	at org.gradle.composite.internal.DefaultIncludedBuildFactory.validateBuildDirectory(DefaultIncludedBuildFactory.java:44)
+build	Build Squircle CE	2026-12-03T00:02:35.7949935Z 	at org.gradle.composite.internal.DefaultIncludedBuildFactory.createBuild(DefaultIncludedBuildFactory.java:53)
+build	Build Squircle CE	2026-12-03T00:02:35.7958292Z 	at org.gradle.composite.internal.DefaultIncludedBuildRegistry.registerBuild(DefaultIncludedBuildRegistry.java:234)
+build	Build Squircle CE	2026-12-03T00:02:35.7996798Z 	at org.gradle.composite.internal.DefaultIncludedBuildRegistry.addIncludedBuild(DefaultIncludedBuildRegistry.java:113)
+build	Build Squircle CE	2026-12-03T00:02:35.8046310Z 	at org.gradle.internal.composite.DefaultBuildIncluder.includeBuild(DefaultBuildIncluder.java:63)
+build	Build Squircle CE	2026-12-03T00:02:35.8086211Z 	at org.gradle.internal.composite.ChildBuildRegisteringSettingsLoader.findAndLoadSettings(ChildBuildRegisteringSettingsLoader.java:51)
+build	Build Squircle CE	2026-12-03T00:02:35.8106051Z 	at org.gradle.internal.composite.CompositeBuildSettingsLoader.findAndLoadSettings(CompositeBuildSettingsLoader.java:35)
+build	Build Squircle CE	2026-12-03T00:02:35.8146331Z 	at org.gradle.initialization.InitScriptHandlingSettingsLoader.findAndLoadSettings(InitScriptHandlingSettingsLoader.java:33)
+build	Build Squircle CE	2026-12-03T00:02:35.8148592Z 	at org.gradle.api.internal.initialization.CacheConfigurationsHandlingSettingsLoader.findAndLoadSettings(CacheConfigurationsHandlingSettingsLoader.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8166753Z 	at org.gradle.initialization.GradlePropertiesHandlingSettingsLoader.findAndLoadSettings(GradlePropertiesHandlingSettingsLoader.java:38)
+build	Build Squircle CE	2026-12-03T00:02:35.8186090Z 	at org.gradle.initialization.DefaultSettingsPreparer.prepareSettings(DefaultSettingsPreparer.java:31)
+build	Build Squircle CE	2026-12-03T00:02:35.8206306Z 	at org.gradle.initialization.BuildOperationFiringSettingsPreparer$LoadBuild.doLoadBuild(BuildOperationFiringSettingsPreparer.java:71)
+build	Build Squircle CE	2026-12-03T00:02:35.8208139Z 	at org.gradle.initialization.BuildOperationFiringSettingsPreparer$LoadBuild.run(BuildOperationFiringSettingsPreparer.java:66)
+build	Build Squircle CE	2026-12-03T00:02:35.8226198Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+build	Build Squircle CE	2026-12-03T00:02:35.8246284Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+build	Build Squircle CE	2026-12-03T00:02:35.8266145Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+build	Build Squircle CE	2026-12-03T00:02:35.8286121Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+build	Build Squircle CE	2026-12-03T00:02:35.8288200Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+build	Build Squircle CE	2026-12-03T00:02:35.8306131Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+build	Build Squircle CE	2026-12-03T00:02:35.8326079Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+build	Build Squircle CE	2026-12-03T00:02:35.8346179Z 	at org.gradle.initialization.BuildOperationFiringSettingsPreparer.prepareSettings(BuildOperationFiringSettingsPreparer.java:54)
+build	Build Squircle CE	2026-12-03T00:02:35.8348149Z 	at org.gradle.initialization.VintageBuildModelController.lambda$prepareSettings$1(VintageBuildModelController.java:80)
+build	Build Squircle CE	2026-12-03T00:02:35.8366123Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+build	Build Squircle CE	2026-12-03T00:02:35.8367696Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+build	Build Squircle CE	2026-12-03T00:02:35.8369166Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+build	Build Squircle CE	2026-12-03T00:02:35.8370749Z 	at org.gradle.internal.model.StateTransitionController.lambda$transitionIfNotPreviously$11(StateTransitionController.java:213)
+build	Build Squircle CE	2026-12-03T00:02:35.8372184Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8373599Z 	at org.gradle.internal.model.StateTransitionController.transitionIfNotPreviously(StateTransitionController.java:209)
+build	Build Squircle CE	2026-12-03T00:02:35.8375367Z 	at org.gradle.initialization.VintageBuildModelController.prepareSettings(VintageBuildModelController.java:80)
+build	Build Squircle CE	2026-12-03T00:02:35.8376742Z 	at org.gradle.initialization.VintageBuildModelController.prepareToScheduleTasks(VintageBuildModelController.java:70)
+build	Build Squircle CE	2026-12-03T00:02:35.8378511Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$prepareToScheduleTasks$6(DefaultBuildLifecycleController.java:175)
+build	Build Squircle CE	2026-12-03T00:02:35.8380248Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+build	Build Squircle CE	2026-12-03T00:02:35.8381710Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+build	Build Squircle CE	2026-12-03T00:02:35.8383134Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+build	Build Squircle CE	2026-12-03T00:02:35.8384628Z 	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransition$9(StateTransitionController.java:190)
+build	Build Squircle CE	2026-12-03T00:02:35.8406318Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8407415Z 	at org.gradle.internal.model.StateTransitionController.maybeTransition(StateTransitionController.java:186)
+build	Build Squircle CE	2026-12-03T00:02:35.8408755Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.prepareToScheduleTasks(DefaultBuildLifecycleController.java:173)
+build	Build Squircle CE	2026-12-03T00:02:35.8410417Z 	at org.gradle.internal.buildtree.DefaultBuildTreeWorkPreparer.scheduleRequestedTasks(DefaultBuildTreeWorkPreparer.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8412292Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8414189Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:35)
+build	Build Squircle CE	2026-12-03T00:02:35.8416160Z 	at org.gradle.composite.internal.DefaultIncludedBuildTaskGraph.withNewWorkGraph(DefaultIncludedBuildTaskGraph.java:112)
+build	Build Squircle CE	2026-12-03T00:02:35.8418041Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController.scheduleAndRunRequestedTasks(VintageBuildTreeWorkController.kt:35)
+build	Build Squircle CE	2026-12-03T00:02:35.8420034Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$scheduleAndRunTasks$1(DefaultBuildTreeLifecycleController.java:77)
+build	Build Squircle CE	2026-12-03T00:02:35.8422025Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$runBuild$4(DefaultBuildTreeLifecycleController.java:120)
+build	Build Squircle CE	2026-12-03T00:02:35.8457304Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$6(StateTransitionController.java:169)
+build	Build Squircle CE	2026-12-03T00:02:35.8458792Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+build	Build Squircle CE	2026-12-03T00:02:35.8460289Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$7(StateTransitionController.java:169)
+build	Build Squircle CE	2026-12-03T00:02:35.8461554Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+build	Build Squircle CE	2026-12-03T00:02:35.8462834Z 	at org.gradle.internal.model.StateTransitionController.transition(StateTransitionController.java:169)
+build	Build Squircle CE	2026-12-03T00:02:35.8464419Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.runBuild(DefaultBuildTreeLifecycleController.java:117)
+build	Build Squircle CE	2026-12-03T00:02:35.8466476Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:77)
+build	Build Squircle CE	2026-12-03T00:02:35.8468462Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:72)
+build	Build Squircle CE	2026-12-03T00:02:35.8470179Z 	at org.gradle.tooling.internal.provider.ExecuteBuildActionRunner.run(ExecuteBuildActionRunner.java:31)
+build	Build Squircle CE	2026-12-03T00:02:35.8471498Z 	at org.gradle.launcher.exec.ChainingBuildActionRunner.run(ChainingBuildActionRunner.java:35)
+build	Build Squircle CE	2026-12-03T00:02:35.8472924Z 	at org.gradle.internal.buildtree.ProblemReportingBuildActionRunner.run(ProblemReportingBuildActionRunner.java:49)
+build	Build Squircle CE	2026-12-03T00:02:35.8474606Z 	at org.gradle.launcher.exec.BuildOutcomeReportingBuildActionRunner.run(BuildOutcomeReportingBuildActionRunner.java:71)
+build	Build Squircle CE	2026-12-03T00:02:35.8516806Z 	at org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner.run(FileSystemWatchingBuildActionRunner.java:135)
+build	Build Squircle CE	2026-12-03T00:02:35.8518452Z 	at org.gradle.launcher.exec.BuildCompletionNotifyingBuildActionRunner.run(BuildCompletionNotifyingBuildActionRunner.java:41)
+build	Build Squircle CE	2026-12-03T00:02:35.8520365Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.lambda$execute$0(RootBuildLifecycleBuildActionExecutor.java:54)
+build	Build Squircle CE	2026-12-03T00:02:35.8521968Z 	at org.gradle.composite.internal.DefaultRootBuildState.run(DefaultRootBuildState.java:130)
+build	Build Squircle CE	2026-12-03T00:02:35.8523493Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:54)
+build	Build Squircle CE	2026-12-03T00:02:35.8525397Z 	at org.gradle.internal.buildtree.InitDeprecationLoggingActionExecutor.execute(InitDeprecationLoggingActionExecutor.java:62)
+build	Build Squircle CE	2026-12-03T00:02:35.8526879Z 	at org.gradle.internal.buildtree.InitProblems.execute(InitProblems.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8528095Z 	at org.gradle.internal.buildtree.DefaultBuildTreeContext.execute(DefaultBuildTreeContext.java:40)
+build	Build Squircle CE	2026-12-03T00:02:35.8529685Z 	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.lambda$execute$0(BuildTreeLifecycleBuildActionExecutor.java:71)
+build	Build Squircle CE	2026-12-03T00:02:35.8531083Z 	at org.gradle.internal.buildtree.BuildTreeState.run(BuildTreeState.java:60)
+build	Build Squircle CE	2026-12-03T00:02:35.8532411Z 	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.execute(BuildTreeLifecycleBuildActionExecutor.java:71)
+build	Build Squircle CE	2026-12-03T00:02:35.8534088Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$2.call(RunAsBuildOperationBuildActionExecutor.java:67)
+build	Build Squircle CE	2026-12-03T00:02:35.8576385Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$2.call(RunAsBuildOperationBuildActionExecutor.java:63)
+build	Build Squircle CE	2026-12-03T00:02:35.8578316Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+build	Build Squircle CE	2026-12-03T00:02:35.8580210Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+build	Build Squircle CE	2026-12-03T00:02:35.8581922Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+build	Build Squircle CE	2026-12-03T00:02:35.8583668Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+build	Build Squircle CE	2026-12-03T00:02:35.8585274Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+build	Build Squircle CE	2026-12-03T00:02:35.8586762Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+build	Build Squircle CE	2026-12-03T00:02:35.8588248Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+build	Build Squircle CE	2026-12-03T00:02:35.8589857Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor.execute(RunAsBuildOperationBuildActionExecutor.java:63)
+build	Build Squircle CE	2026-12-03T00:02:35.8591670Z 	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.lambda$execute$0(RunAsWorkerThreadBuildActionExecutor.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8593415Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+build	Build Squircle CE	2026-12-03T00:02:35.8594801Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+build	Build Squircle CE	2026-12-03T00:02:35.8617954Z 	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.execute(RunAsWorkerThreadBuildActionExecutor.java:36)
+build	Build Squircle CE	2026-12-03T00:02:35.8619768Z 	at org.gradle.tooling.internal.provider.continuous.ContinuousBuildActionExecutor.execute(ContinuousBuildActionExecutor.java:110)
+build	Build Squircle CE	2026-12-03T00:02:35.8621387Z 	at org.gradle.tooling.internal.provider.SubscribableBuildActionExecutor.execute(SubscribableBuildActionExecutor.java:64)
+build	Build Squircle CE	2026-12-03T00:02:35.8622793Z 	at org.gradle.internal.session.DefaultBuildSessionContext.execute(DefaultBuildSessionContext.java:46)
+build	Build Squircle CE	2026-12-03T00:02:35.8624440Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:92)
+build	Build Squircle CE	2026-12-03T00:02:35.8626669Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:80)
+build	Build Squircle CE	2026-12-03T00:02:35.8628159Z 	at org.gradle.internal.session.BuildSessionState.run(BuildSessionState.java:73)
+build	Build Squircle CE	2026-12-03T00:02:35.8629697Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:62)
+build	Build Squircle CE	2026-12-03T00:02:35.8631737Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:41)
+build	Build Squircle CE	2026-12-03T00:02:35.8633734Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:64)
+build	Build Squircle CE	2026-12-03T00:02:35.8661712Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:32)
+build	Build Squircle CE	2026-12-03T00:02:35.8663647Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:51)
+build	Build Squircle CE	2026-12-03T00:02:35.8665734Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:39)
+build	Build Squircle CE	2026-12-03T00:02:35.8667362Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:47)
+build	Build Squircle CE	2026-12-03T00:02:35.8668791Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:31)
+build	Build Squircle CE	2026-12-03T00:02:35.8670074Z 	at org.gradle.launcher.daemon.server.exec.ExecuteBuild.doBuild(ExecuteBuild.java:70)
+build	Build Squircle CE	2026-12-03T00:02:35.8671156Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+build	Build Squircle CE	2026-12-03T00:02:35.8672334Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8673708Z 	at org.gradle.launcher.daemon.server.exec.WatchForDisconnection.execute(WatchForDisconnection.java:39)
+build	Build Squircle CE	2026-12-03T00:02:35.8698523Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8700466Z 	at org.gradle.launcher.daemon.server.exec.ResetDeprecationLogger.execute(ResetDeprecationLogger.java:29)
+build	Build Squircle CE	2026-12-03T00:02:35.8701868Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8703362Z 	at org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon.execute(RequestStopIfSingleUsedDaemon.java:35)
+build	Build Squircle CE	2026-12-03T00:02:35.8704894Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8706392Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.lambda$execute$0(ForwardClientInput.java:40)
+build	Build Squircle CE	2026-12-03T00:02:35.8707725Z 	at org.gradle.internal.daemon.clientinput.ClientInputForwarder.forwardInput(ClientInputForwarder.java:80)
+build	Build Squircle CE	2026-12-03T00:02:35.8709029Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.execute(ForwardClientInput.java:37)
+build	Build Squircle CE	2026-12-03T00:02:35.8710325Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8711622Z 	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:64)
+build	Build Squircle CE	2026-12-03T00:02:35.8712910Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8714106Z 	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
+build	Build Squircle CE	2026-12-03T00:02:35.8720950Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+build	Build Squircle CE	2026-12-03T00:02:35.8722273Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8723499Z 	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:84)
+build	Build Squircle CE	2026-12-03T00:02:35.8724652Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+build	Build Squircle CE	2026-12-03T00:02:35.8726235Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+build	Build Squircle CE	2026-12-03T00:02:35.8727520Z 	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
+build	Build Squircle CE	2026-12-03T00:02:35.8728807Z 	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
+build	Build Squircle CE	2026-12-03T00:02:35.8730091Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Squircle CE	2026-12-03T00:02:35.8731626Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+build	Build Squircle CE	2026-12-03T00:02:35.8732310Z 
+build	Build Squircle CE	2026-12-03T00:02:35.8732320Z 
+build	Build Squircle CE	2026-12-03T00:02:35.8732462Z BUILD FAILED in 40s
+build	Build Squircle CE	2026-12-03T00:02:36.2059572Z ##[error]Process completed with exit code 1.
