@@ -27,6 +27,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
 import org.eclipse.tm4e.core.grammar.IGrammar;
@@ -50,12 +51,15 @@ public class TextMateLanguage extends EmptyLanguage {
 
     private final static String LOG_TAG = "TextMateLanguage";
 
+    private String scopeName = "";
+
     private int tabSize = 4;
 
     private boolean useTab = false;
 
     private final IdentifierAutoComplete autoComplete = new IdentifierAutoComplete();
     boolean autoCompleteEnabled;
+    private volatile CompletionContributor completionContributor;
     final boolean collectIdentifiers;
 
     TextMateAnalyzer textMateAnalyzer;
@@ -78,6 +82,7 @@ public class TextMateLanguage extends EmptyLanguage {
                                ThemeRegistry themeRegistry,
                                boolean collectIdentifiers) {
 
+        this.scopeName = grammar.getScopeName();
         this.grammarRegistry = grammarRegistry;
         this.themeRegistry = themeRegistry;
         this.collectIdentifiers = collectIdentifiers;
@@ -305,9 +310,33 @@ public class TextMateLanguage extends EmptyLanguage {
         if (!autoCompleteEnabled) {
             return;
         }
+        final var contributor = completionContributor;
+        if (contributor != null) {
+            contributor.requireAutoComplete(
+                    scopeName,
+                    content,
+                    position,
+                    publisher,
+                    extraArguments,
+                    textMateAnalyzer == null ? null : textMateAnalyzer.syncIdentifiers
+            );
+            return;
+        }
         var prefix = CompletionHelper.computePrefix(content, position, MyCharacter::isJavaIdentifierPart);
         final var idt = textMateAnalyzer.syncIdentifiers;
         autoComplete.requireAutoComplete(content, position, prefix, publisher, idt);
+    }
+
+    /**
+     * Installs a contributor that replaces the identifier based completion of this language.
+     */
+    public void setCompletionContributor(@Nullable CompletionContributor contributor) {
+        this.completionContributor = contributor;
+    }
+
+    @Nullable
+    public CompletionContributor getCompletionContributor() {
+        return completionContributor;
     }
 
     public IdentifierAutoComplete getAutoCompleter() {
