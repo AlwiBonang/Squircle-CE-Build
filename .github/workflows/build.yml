@@ -90,8 +90,8 @@ jobs:
            --no-configuration-cache \
            --stacktrace \
            --warning-mode all \
-           --console=plain
-  2>&1 | tee build.log
+           --console=plain \
+           2>&1 | tee build.log
 
       - name: Diagnose Compose mapping task
         if: failure()
