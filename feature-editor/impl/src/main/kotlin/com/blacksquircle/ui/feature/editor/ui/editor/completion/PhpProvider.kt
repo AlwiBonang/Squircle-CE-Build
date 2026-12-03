@@ -276,7 +276,7 @@ private class PhpSession(
                 if (f.name.isEmpty() || !accept(f.name) || f.name in out || insideClass(f.bodyStart)) continue
                 out[f.name] = Suggestion(
                     label(f.name), SuggestKind.FUNCTION,
-                    detail = "function ${f.name}(${f.params.replace(Regex("""\s+"""), " ").trim()})",
+                    detail = "function ${f.name}(${f.params.replace(safeRegex("""\s+"""), " ").trim()})",
                     sortText = SuggestFactory.sortKey("11", f.name),
                 )
             }
@@ -590,7 +590,7 @@ private class PhpSession(
         val headerEnd = f.bodyStart
         val closeParen = code.lastIndexOf(')', headerEnd)
         if (closeParen < 0 || afterParams < 0) return null
-        val m = Regex(""":\s*(\??[\w\\|]+)""").find(code.substring(closeParen, headerEnd))
+        val m = safeRegex(""":\s*(\??[\w\\|]+)""").find(code.substring(closeParen, headerEnd))
         return m?.groupValues?.get(1)
     }
 
@@ -635,20 +635,20 @@ private class PhpSession(
         // latest assignment before the cursor
         val limit = minOf(cursor, code.length)
         var lastAssign: MatchResult? = null
-        for (m in Regex("""$name\s*=(?![=>])""").findAll(code.substring(0, limit))) lastAssign = m
+        for (m in safeRegex("""$name\s*=(?![=>])""").findAll(code.substring(0, limit))) lastAssign = m
         if (lastAssign != null) {
             val expr = Scan.readExpression(code, lastAssign.range.last + 1)
             typeOfExpr(expr)?.let { return it }
         }
         // typed parameter / catch variable
         var typed: PTy? = null
-        for (m in Regex("""(?<![\w$])([A-Za-z_\\?][\w\\|?]*)\s+&?(?:\.\.\.)?$name\b""").findAll(code)) {
+        for (m in safeRegex("""(?<![\w\$])([A-Za-z_\\?][\w\\|?]*)\s+&?(?:\.\.\.)?$name\b""").findAll(code)) {
             val ty = tyFromString(m.groupValues[1], null)
             if (ty != null && m.range.first <= cursor) typed = ty
         }
         if (typed != null) return typed
         // @var Type $name
-        val doc = Regex("""@(?:var|param)\s+([\w\\|?]+)\s+$name\b""").find(raw)
+        val doc = safeRegex("""@(?:var|param)\s+([\w\\|?]+)\s+$name\b""").find(raw)
         if (doc != null) return tyFromString(doc.groupValues[1], null)
         return null
     }
@@ -731,8 +731,8 @@ private class PhpSession(
             val open2 = m.range.last
             val close2 = Scan.findMatching(top, open2)
             if (close2 < 0) continue
-            val params = top.substring(open2 + 1, close2).replace(Regex("""\s+"""), " ").trim()
-            val retMatch = Regex("""^\s*:\s*(\??[\w\\|]+)""").find(top.substring(close2 + 1))
+            val params = top.substring(open2 + 1, close2).replace(safeRegex("""\s+"""), " ").trim()
+            val retMatch = safeRegex("""^\s*:\s*(\??[\w\\|]+)""").find(top.substring(close2 + 1))
             val ret = retMatch?.groupValues?.get(1) ?: docTagBefore(base + m.range.first, "return")
             out["m:$name"] = Entry(
                 SuggestKind.METHOD, name, sig = "($params)", ret = ret,
@@ -785,7 +785,7 @@ private class PhpSession(
         if (i < 1 || raw[i] != '/' || raw[i - 1] != '*') return null
         val start = raw.lastIndexOf("/**", i)
         if (start < 0) return null
-        val m = Regex("""@$tag\s+([^\s*]+)""").find(raw.substring(start, i))
+        val m = safeRegex("""@$tag\s+([^\s*]+)""").find(raw.substring(start, i))
         return m?.groupValues?.get(1)
     }
 
@@ -799,26 +799,26 @@ private class PhpSession(
             "callable", "iterable", "false", "true", "integer", "double", "resource", "numeric",
         )
 
-        val RE_VAR = Regex("""\$[A-Za-z_]\w*""")
-        val RE_FUNCTION = Regex("""\bfunction\b\s*&?\s*(\w*)\s*\(""")
-        val RE_CLASS = Regex(
+        val RE_VAR = safeRegex("""\$[A-Za-z_]\w*""")
+        val RE_FUNCTION = safeRegex("""\bfunction\b\s*&?\s*(\w*)\s*\(""")
+        val RE_CLASS = safeRegex(
             """\b(?:(?:abstract|final|readonly)\s+)*(class|interface|trait|enum)\s+(\w+)(?:\s*:\s*\w+)?""" +
                 """(?:\s+extends\s+([\w\\]+(?:\s*,\s*[\w\\]+)*))?(?:\s+implements\s+([\w\\]+(?:\s*,\s*[\w\\]+)*))?\s*\{""",
         )
-        val RE_USE = Regex("""(?m)^\s*use\s+([^;{]+);""")
-        val RE_DEFINE = Regex("""\bdefine\s*\(\s*['"](\w+)['"]""")
-        val RE_TOP_CONST = Regex("""(?m)^\s*const\s+(\w+)\s*=""")
-        val RE_THIS_ASSIGN = Regex("""\$this->(\w+)\s*=(?![=>])""")
+        val RE_USE = safeRegex("""(?m)^\s*use\s+([^;\{]+);""")
+        val RE_DEFINE = safeRegex("""\bdefine\s*\(\s*['"](\w+)['"]""")
+        val RE_TOP_CONST = safeRegex("""(?m)^\s*const\s+(\w+)\s*=""")
+        val RE_THIS_ASSIGN = safeRegex("""[$]this->(\w+)\s*=(?![=>])""")
 
-        val RE_MEMBER_METHOD = Regex(
+        val RE_MEMBER_METHOD = safeRegex(
             """((?:(?:public|protected|private|static|abstract|final)\s+)*)function\s+&?\s*(\w+)\s*\(""",
         )
-        val RE_MEMBER_PROP = Regex(
+        val RE_MEMBER_PROP = safeRegex(
             """((?:(?:public|protected|private|static|readonly|var)\s+)+)(?:(\??[\w\\|]+)\s+)?\$(\w+)""",
         )
-        val RE_PROMOTED = Regex("""(public|protected|private)\s+(?:readonly\s+)?(?:(\??[\w\\|]+)\s+)?\$(\w+)""")
-        val RE_MEMBER_CONST = Regex("""((?:(?:public|protected|private|final)\s+)*)const\s+(?:[\w\\?]+\s+)?(\w+)\s*=""")
-        val RE_ENUM_CASE = Regex("""\bcase\s+(\w+)""")
-        val RE_TRAIT_USE = Regex("""(?m)^\s*use\s+([\w\\,\s]+);""")
+        val RE_PROMOTED = safeRegex("""(public|protected|private)\s+(?:readonly\s+)?(?:(\??[\w\\|]+)\s+)?\$(\w+)""")
+        val RE_MEMBER_CONST = safeRegex("""((?:(?:public|protected|private|final)\s+)*)const\s+(?:[\w\\?]+\s+)?(\w+)\s*=""")
+        val RE_ENUM_CASE = safeRegex("""\bcase\s+(\w+)""")
+        val RE_TRAIT_USE = safeRegex("""(?m)^\s*use\s+([\w\\,\s]+);""")
     }
 }

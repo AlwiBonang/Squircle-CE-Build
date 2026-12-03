@@ -526,9 +526,9 @@ private class JsSession(
         sym.typeStr?.let { tyFromString(it) }?.let { return it }
         sym.typeExpr?.let { typeOfExpr(it) }?.let { return it }
         val n = Regex.escape(sym.name)
-        val param = Regex("""@param\s*\{([^}]+)}\s*\[?\s*$n\b""").find(t.raw)
+        val param = safeRegex("""@param\s*\{([^\}]+)\}\s*\[?\s*$n\b""").find(t.raw)
         if (param != null) return tyFromString(param.groupValues[1])
-        val typed = Regex("""@type\s*\{([^}]+)}\s*\*/\s*(?:export\s+)?(?:const|let|var)\s+$n\b""").find(t.raw)
+        val typed = safeRegex("""@type\s*\{([^\}]+)\}\s*\*/\s*(?:export\s+)?(?:const|let|var)\s+$n\b""").find(t.raw)
         if (typed != null) return tyFromString(typed.groupValues[1])
         return null
     }
@@ -681,7 +681,7 @@ private class JsSession(
             val accessor = m.groupValues[2]
             val name = m.groupValues[3]
             if (name == "constructor" || name in NOT_METHOD) continue
-            val params = m.groupValues[4].replace(Regex("""\s+"""), " ").trim()
+            val params = m.groupValues[4].replace(safeRegex("""\s+"""), " ").trim()
             val key = (if (isStatic) "static " else "") + name
             if (accessor.isNotEmpty()) {
                 out.putIfAbsent(key, Entry(SuggestKind.FIELD, name, isStatic = isStatic))
@@ -715,7 +715,7 @@ private class JsSession(
         for (m in RE_OBJ_METHOD.findAll(top)) {
             val name = m.groupValues[1]
             if (name in NOT_METHOD) continue
-            val params = m.groupValues[2].replace(Regex("""\s+"""), " ").trim()
+            val params = m.groupValues[2].replace(safeRegex("""\s+"""), " ").trim()
             out[name] = Entry(SuggestKind.METHOD, name, sig = "($params)")
         }
         for (m in RE_OBJ_PROP.findAll(top)) {
@@ -741,7 +741,7 @@ private class JsSession(
             if (name.isEmpty()) continue
             val open = m.range.last
             val close = Scan.findMatching(code, open)
-            val sig = if (close > 0) "(" + code.substring(open + 1, close).replace(Regex("""\s+"""), " ").trim() + ")" else null
+            val sig = if (close > 0) "(" + code.substring(open + 1, close).replace(safeRegex("""\s+"""), " ").trim() + ")" else null
             out.add(Sym(name, SuggestKind.FUNCTION, null, null, null, sig, m.range.first))
         }
         for (c in classes) out.add(Sym(c.name, SuggestKind.CLASS, null, null, null, null, c.bodyStart))
@@ -770,7 +770,7 @@ private class JsSession(
                     val open = expr.indexOf('(')
                     if (open >= 0) {
                         val close = Scan.findMatching(expr, open)
-                        if (close > 0) sig = "(" + expr.substring(open + 1, close).replace(Regex("""\s+"""), " ").trim() + ")"
+                        if (close > 0) sig = "(" + expr.substring(open + 1, close).replace(safeRegex("""\s+"""), " ").trim() + ")"
                     }
                 } else if (expr.startsWith("class")) {
                     kind = SuggestKind.CLASS
@@ -817,35 +817,35 @@ private class JsSession(
             "new", "delete", "void", "throw", "in", "of", "await", "yield", "case", "super",
         )
 
-        val IDENT = Regex("""[A-Za-z_$][\w$]*""")
-        val ARROW_START = Regex("""^(?:async\s+)?(?:\((?:[^()]|\([^()]*\))*\)|[A-Za-z_$][\w$]*)\s*=>""")
+        val IDENT = safeRegex("""[A-Za-z_\$][\w\$]*""")
+        val ARROW_START = safeRegex("""^(?:async\s+)?(?:\((?:[^()]|\([^()]*\))*\)|[A-Za-z_\$][\w\$]*)\s*=>""")
 
-        val RE_FUNCTION = Regex("""\bfunction\b\s*\*?\s*([A-Za-z_$][\w$]*)?\s*\(""")
-        val RE_ARROW = Regex("""(\((?:[^()]|\([^()]*\))*\)|[A-Za-z_$][\w$]*)\s*=>\s*\{""")
-        val RE_METHOD = Regex(
-            """(?:^|[\s;,{}])(?:(?:static|async|get|set)\s+)*\*?\s*(#?[A-Za-z_$][\w$]*)\s*\(""",
+        val RE_FUNCTION = safeRegex("""\bfunction\b\s*\*?\s*([A-Za-z_\$][\w\$]*)?\s*\(""")
+        val RE_ARROW = safeRegex("""(\((?:[^()]|\([^()]*\))*\)|[A-Za-z_\$][\w\$]*)\s*=>\s*\{""")
+        val RE_METHOD = safeRegex(
+            """(?:^|[\s;,\{\}])(?:(?:static|async|get|set)\s+)*\*?\s*(#?[A-Za-z_\$][\w\$]*)\s*\(""",
             RegexOption.MULTILINE,
         )
-        val RE_CLASS = Regex("""\bclass\s+([A-Za-z_$][\w$]*)(?:\s+extends\s+([A-Za-z_$][\w$.]*))?\s*\{""")
-        val RE_DECL = Regex("""\b(const|let|var)\s+([A-Za-z_$][\w$]*)""")
-        val RE_DESTR = Regex("""\b(?:const|let|var)\s*([\[{])""")
-        val RE_IMPORT = Regex(
-            """\bimport\s+(?:([A-Za-z_$][\w$]*)\s*(?:,\s*)?)?(?:\*\s*as\s+([A-Za-z_$][\w$]*)|\{([^}]*)})?\s*from\b""",
+        val RE_CLASS = safeRegex("""\bclass\s+([A-Za-z_\$][\w\$]*)(?:\s+extends\s+([A-Za-z_\$][\w\$.]*))?\s*\{""")
+        val RE_DECL = safeRegex("""\b(const|let|var)\s+([A-Za-z_\$][\w\$]*)""")
+        val RE_DESTR = safeRegex("""\b(?:const|let|var)\s*([\[\{])""")
+        val RE_IMPORT = safeRegex(
+            """\bimport\s+(?:([A-Za-z_\$][\w\$]*)\s*(?:,\s*)?)?(?:\*\s*as\s+([A-Za-z_\$][\w\$]*)|\{([^\}]*)\})?\s*from\b""",
         )
 
-        val RE_CLASS_METHOD = Regex(
-            """(?:^|[;}\s])(static\s+)?(?:async\s+)?(?:(get|set)\s+)?\*?\s*(#?[A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*\{""",
+        val RE_CLASS_METHOD = safeRegex(
+            """(?:^|[;\}\s])(static\s+)?(?:async\s+)?(?:(get|set)\s+)?\*?\s*(#?[A-Za-z_\$][\w\$]*)\s*\(([^)]*)\)\s*\{""",
         )
-        val RE_CLASS_FIELD = Regex(
-            """^[ \t]*(static\s+)?(#?[A-Za-z_$][\w$]*)[ \t]*(?:=|;|$)""",
+        val RE_CLASS_FIELD = safeRegex(
+            """^[ \t]*(static\s+)?(#?[A-Za-z_\$][\w\$]*)[ \t]*(?:=|;|$)""",
             RegexOption.MULTILINE,
         )
-        val RE_THIS_ASSIGN = Regex("""\bthis\.(#?[A-Za-z_$][\w$]*)\s*=(?![=>])""")
+        val RE_THIS_ASSIGN = safeRegex("""\bthis\.(#?[A-Za-z_\$][\w\$]*)\s*=(?![=>])""")
 
-        val RE_OBJ_METHOD = Regex(
-            """(?:^|[,{])\s*(?:(?:async|get|set)\s+)*\*?\s*([A-Za-z_$][\w$]*)\s*\(([^)]*)\)\s*\{""",
+        val RE_OBJ_METHOD = safeRegex(
+            """(?:^|[,\{])\s*(?:(?:async|get|set)\s+)*\*?\s*([A-Za-z_\$][\w\$]*)\s*\(([^)]*)\)\s*\{""",
         )
-        val RE_OBJ_PROP = Regex("""(?:^|[,{])\s*([A-Za-z_$][\w$]*)\s*:""")
-        val RE_OBJ_SHORT = Regex("""(?:^|[,{])\s*([A-Za-z_$][\w$]*)\s*(?=[,}])""")
+        val RE_OBJ_PROP = safeRegex("""(?:^|[,\{])\s*([A-Za-z_\$][\w\$]*)\s*:""")
+        val RE_OBJ_SHORT = safeRegex("""(?:^|[,\{])\s*([A-Za-z_\$][\w\$]*)\s*(?=[,\}])""")
     }
 }

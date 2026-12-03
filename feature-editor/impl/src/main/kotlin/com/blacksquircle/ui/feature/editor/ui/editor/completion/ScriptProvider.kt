@@ -43,7 +43,7 @@ internal interface ScriptProvider {
 /** Tiny helpers for turning [Entry] values into [Suggestion]s. */
 internal object SuggestFactory {
 
-    private val PLACEHOLDER = Regex("""\$\{\d+:([^}]*)}|\$\{\d+\|([^|}]*)[^}]*}|\$\{\d+}|\$\d+""")
+    private val PLACEHOLDER = safeRegex("""\$\{\d+:([^\}]*)\}|\$\{\d+\|([^|\}]*)[^\}]*\}|\$\{\d+\}|\$\d+""")
 
     /** Renders a snippet body the way VS Code shows it in the details pane. */
     fun snippetPreview(body: String): String {

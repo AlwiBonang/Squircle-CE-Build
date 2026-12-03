@@ -152,7 +152,7 @@ internal class CompletionData(
 
         val EMPTY = CompletionData(emptyList(), emptyMap(), emptyMap(), emptyList())
 
-        private val COLUMN_SEPARATOR = Regex("""(?<! )\|(?! )""")
+        private val COLUMN_SEPARATOR = safeRegex("""(?<! )\|(?! )""")
 
         fun parse(text: String): CompletionData {
             val globals = ArrayList<Entry>()

@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
 import android.content.Context
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
+import io.github.rosemoe.sora.lang.completion.CompletionCancelledException
 import timber.log.Timber
 
 /**
@@ -27,6 +28,10 @@ import timber.log.Timber
 internal object ScriptProviders {
 
     private val cache = HashMap<String, CompletionData>()
+
+    init {
+        regexErrorSink = { pattern, error -> Timber.e(error, "Regex rejected by this device: $pattern") }
+    }
 
     fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.PHP
 
@@ -46,7 +51,7 @@ internal object ScriptProviders {
             try {
                 val text = context.assets.open("completion/$name.txt").bufferedReader().use { it.readText() }
                 CompletionData.parse(text)
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 Timber.e(e, "Couldn't load completion data for $name")
                 CompletionData.EMPTY
             }
@@ -66,7 +71,11 @@ internal object ScriptProviders {
         ): SuggestResult {
             return try {
                 delegate.suggest(doc, line, column, manual, words)
-            } catch (e: Exception) {
+            } catch (e: CompletionCancelledException) {
+                throw e // Sora uses it to stop outdated requests
+            } catch (e: Throwable) {
+                // Errors (ExceptionInInitializerError, StackOverflowError...) are not caught by Sora and would
+                // kill the app, so a broken provider has to degrade to "no suggestions".
                 Timber.e(e, "Completion provider failed")
                 SuggestResult.NONE
             }

@@ -23,6 +23,7 @@ import io.github.rosemoe.sora.event.Unsubscribe
 import io.github.rosemoe.sora.lang.completion.CompletionItem
 import io.github.rosemoe.sora.widget.CodeEditor
 import io.github.rosemoe.sora.widget.component.EditorAutoCompletion
+import timber.log.Timber
 
 /**
  * Suggest widget that behaves like the one of VS Code:
@@ -129,13 +130,23 @@ internal class VsCodeAutoCompletion(
     // region Window
 
     override fun updateCompletionWindowPosition(scrollEditor: Boolean) {
+        try {
+            positionWindow()
+        } catch (e: Throwable) {
+            // The list can be replaced by the completion thread while we measure it.
+            Timber.e(e, "Couldn't position the suggest widget")
+            runCatching { super.updateCompletionWindowPosition(scrollEditor) }
+        }
+    }
+
+    private fun positionWindow() {
         val dp = codeEditor.dpUnit
         val rowHeight = suggestAdapter.itemHeight
         val cursor = codeEditor.cursor
         val line = cursor.rightLine
         val column = cursor.rightColumn
 
-        val prefix = (if (suggestAdapter.count > 0) suggestAdapter.getItem(0).prefixLength else 0)
+        val prefix = (if (suggestAdapter.count > 0) runCatching { suggestAdapter.getItem(0).prefixLength }.getOrDefault(0) else 0)
             .coerceIn(0, column)
         // Align with the start of the word, so the typed characters sit right above the labels.
         val anchorX = codeEditor.getCharOffsetX(line, column - prefix)
@@ -201,6 +212,14 @@ internal class VsCodeAutoCompletion(
     }
 
     private fun refreshDocs() {
+        try {
+            showDocs()
+        } catch (e: Throwable) {
+            Timber.e(e, "Couldn't refresh the details pane")
+        }
+    }
+
+    private fun showDocs() {
         val popup = docsPopup ?: SuggestDocsPopup(codeEditor).also { docsPopup = it }
         if (!docsExpanded || !isShowing || currentSelection !in 0 until suggestAdapter.count) {
             popup.dismiss()

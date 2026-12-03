@@ -17,6 +17,7 @@
 package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
 import android.os.Bundle
+import io.github.rosemoe.sora.lang.completion.CompletionCancelledException
 import io.github.rosemoe.sora.lang.completion.CompletionPublisher
 import io.github.rosemoe.sora.lang.completion.IdentifierAutoComplete
 import io.github.rosemoe.sora.lang.completion.createCompletionItemComparator
@@ -24,6 +25,7 @@ import io.github.rosemoe.sora.lang.completion.filterCompletionItems
 import io.github.rosemoe.sora.langs.textmate.CompletionContributor
 import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.ContentReference
+import timber.log.Timber
 
 /**
  * Bridges a [ScriptProvider] (pure Kotlin) to Sora's completion pipeline.
@@ -43,24 +45,31 @@ internal class VsCodeCompletionContributor(
         extraArguments: Bundle,
         identifiers: IdentifierAutoComplete.Identifiers?,
     ) {
-        val doc = object : DocView {
-            override val lineCount: Int get() = content.lineCount
-            override fun line(index: Int): String = content.getLine(index)
-        }
-        val words = identifiers?.let { source ->
-            WordSource { prefix ->
-                val found = ArrayList<String>()
-                source.filterIdentifiers(prefix, found)
-                found
+        try {
+            val doc = object : DocView {
+                override val lineCount: Int get() = content.lineCount
+                override fun line(index: Int): String = content.getLine(index)
             }
-        }
-        val result = provider.suggest(doc, position.line, position.column, manualTrigger(), words)
-        if (result.items.isEmpty()) return
+            val words = identifiers?.let { source ->
+                WordSource { prefix ->
+                    val found = ArrayList<String>()
+                    source.filterIdentifiers(prefix, found)
+                    found
+                }
+            }
+            val result = provider.suggest(doc, position.line, position.column, manualTrigger(), words)
+            if (result.items.isEmpty()) return
 
-        val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
-        val filtered = filterCompletionItems(content, position, items)
-        if (filtered.isEmpty()) return
-        publisher.setComparator(createCompletionItemComparator(filtered))
-        publisher.addItems(filtered)
+            val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
+            val filtered = filterCompletionItems(content, position, items)
+            if (filtered.isEmpty()) return
+            publisher.setComparator(createCompletionItemComparator(filtered))
+            publisher.addItems(filtered)
+        } catch (e: CompletionCancelledException) {
+            throw e
+        } catch (e: Throwable) {
+            // Sora's completion thread only catches Exception; an Error here would crash the app.
+            Timber.e(e, "VS Code completion failed")
+        }
     }
 }
