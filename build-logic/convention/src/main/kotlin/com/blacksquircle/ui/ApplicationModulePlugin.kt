@@ -53,20 +53,39 @@ class ApplicationModulePlugin : Plugin<Project> {
                     }
                 }
 
-                val properties = Properties().apply {
-                    val localFile = rootProject.file("local.properties")
-                    if (localFile.exists()) {
-                        load(localFile.inputStream())
-                    }
-                }
-                signingConfigs {
-                    create("release") {
-                        storeFile = file("${properties["KEYSTORE_PATH"]}")
-                        storePassword = "${properties["KEYSTORE_PASSWORD"]}"
-                        keyAlias = "${properties["KEY_ALIAS"]}"
-                        keyPassword = "${properties["KEY_PASSWORD"]}"
-                    }
-                }
+		
+val properties = Properties().apply {
+    val localFile = rootProject.file("local.properties")
+    if (localFile.exists()) {
+        localFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingProperty(name: String): String? {
+    return System.getenv(name)
+        ?.takeIf { it.isNotBlank() }
+        ?: properties.getProperty(name)
+            ?.takeIf { it.isNotBlank() }
+}
+
+signingConfigs {
+    create("release") {
+        val keystorePath = signingProperty("KEYSTORE_PATH")
+        val keystorePassword = signingProperty("KEYSTORE_PASSWORD")
+        val keyAliasValue = signingProperty("KEY_ALIAS")
+        val keyPasswordValue = signingProperty("KEY_PASSWORD")
+
+        if (keystorePath != null) {
+            storeFile = file(keystorePath)
+        }
+
+        storePassword = keystorePassword
+        keyAlias = keyAliasValue
+        keyPassword = keyPasswordValue
+    }
+}
+
+
                 buildTypes {
                     release {
                         signingConfig = signingConfigs.getByName("release")
