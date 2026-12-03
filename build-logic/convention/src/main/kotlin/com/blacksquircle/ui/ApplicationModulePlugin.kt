@@ -16,7 +16,7 @@
 
 package com.blacksquircle.ui
 
-import com.android.build.gradle.internal.dsl.BaseAppModuleExtension
+import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -33,7 +33,7 @@ class ApplicationModulePlugin : Plugin<Project> {
                 apply("com.blacksquircle.lint")
             }
 
-            configure<BaseAppModuleExtension> {
+            configure<ApplicationExtension> {
                 compileSdk = BuildSettings.Versions.COMPILE_SDK
 
                 defaultConfig {
