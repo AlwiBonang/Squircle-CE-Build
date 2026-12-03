@@ -1,45 +1,147 @@
 
-      - name: Restore release keystore
+name: Squircle CE Signed Release APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout project
+      - name: Checkout Project
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # 2. Setup Java
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # 3. Setup Android SDK
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      # 4. Setup Gradle
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # 5. Restore keystore
+      - name: Restore Release Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        shell: bash
         run: |
           set -euo pipefail
 
-          test -n "$KEYSTORE_BASE64"
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "ERROR: KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+
+          KEYSTORE_PATH="$RUNNER_TEMP/squircle-release.jks"
 
           printf '%s' "$KEYSTORE_BASE64" \
-            | base64 --decode \
-            > "$RUNNER_TEMP/squircle-release.jks"
+            | base64 --decode > "$KEYSTORE_PATH"
 
-          test -s "$RUNNER_TEMP/squircle-release.jks"
+          if [ ! -s "$KEYSTORE_PATH" ]; then
+            echo "ERROR: Keystore is empty"
+            exit 1
+          fi
 
-          echo "KEYSTORE_FILE=$RUNNER_TEMP/squircle-release.jks" \
-            >> "$GITHUB_ENV"
+          echo "KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
 
-      - name: Build Signed Foss Release APK
+          echo "Keystore restored successfully."
+
+      # 6. Build signed release APK
+      - name: Build Foss Release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
         run: |
+          set -euo pipefail
+
+          test -n "$KEYSTORE_PASSWORD" || {
+            echo "Missing KEYSTORE_PASSWORD"
+            exit 1
+          }
+
+          test -n "$KEY_ALIAS" || {
+            echo "Missing KEY_ALIAS"
+            exit 1
+          }
+
+          test -n "$KEY_PASSWORD" || {
+            echo "Missing KEY_PASSWORD"
+            exit 1
+          }
+
           chmod +x gradlew
 
           ./gradlew :app:assembleFossRelease \
             --no-configuration-cache \
             --stacktrace
 
+      # 7. Verify APK signature
       - name: Verify APK Signature
+        shell: bash
         run: |
-          APK=$(find app/build/outputs/apk/foss/release \
-            -name '*.apk' -print -quit)
+          set -euo pipefail
 
-          test -n "$APK"
+          APK=$(find app/build/outputs/apk/foss/release \
+            -maxdepth 1 \
+            -type f \
+            -name '*.apk' \
+            -print -quit)
+
+          if [ -z "$APK" ]; then
+            echo "ERROR: Release APK not found"
+            exit 1
+          fi
 
           BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" \
             -mindepth 1 -maxdepth 1 -type d \
             | sort -V | tail -n 1)
 
-          "$BUILD_TOOLS/apksigner" verify \
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+
+          test -x "$APKSIGNER"
+
+          "$APKSIGNER" verify \
             --verbose \
-            --print-certs "$APK"
+            --print-certs \
+            "$APK"
+
+          mkdir -p signed-apk
+
+          cp "$APK" \
+            signed-apk/SquircleCE-foss-release-signed.apk
+
+          echo "APK signature verified successfully."
+
+      # 8. Upload APK
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SquircleCE-foss-release-signed
+          path: signed-apk/SquircleCE-foss-release-signed.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # 9. Cleanup
+      - name: Remove Temporary Signing Material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/squircle-release.jks"
 
