@@ -13,34 +13,34 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
-      # 1. Checkout project
+      # 1. Checkout
       - name: Checkout source
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      # 2. Setup Java
+      # 2. Java
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      # 3. Setup Android SDK
+      # 3. Android SDK
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools'
           accept-android-sdk-licenses: true
 
-      # 4. Setup Gradle
+      # 4. Gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # 5. Restore and validate keystore
+      # 5. Restore signing keystore
       - name: Restore and validate release keystore
         shell: bash
         env:
@@ -53,18 +53,20 @@ jobs:
 
           for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [[ -z "${!name:-}" ]]; then
-              echo "::error::GitHub Secret $name belum diatur atau kosong."
+              echo "::error::Missing GitHub Secret: $name"
               exit 1
             fi
           done
 
           KEYSTORE_FILE="$RUNNER_TEMP/squircle-release.jks"
 
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          printf '%s' "$KEYSTORE_BASE64" |
+            base64 --decode > "$KEYSTORE_FILE"
+
           chmod 600 "$KEYSTORE_FILE"
 
           if [[ ! -s "$KEYSTORE_FILE" ]]; then
-            echo "::error::Keystore hasil decode kosong."
+            echo "::error::Decoded keystore is empty."
             exit 1
           fi
 
@@ -78,9 +80,9 @@ jobs:
             echo "KEYSTORE_PATH=$KEYSTORE_FILE"
           } >> "$GITHUB_ENV"
 
-          echo "Keystore ditemukan dan alias berhasil divalidasi."
+          echo "Keystore validation successful."
 
-      # 6. Build signed FOSS release APK
+      # 6. Build APK
       - name: Build signed FOSS release APK
         id: gradle_build
         shell: bash
@@ -99,34 +101,108 @@ jobs:
             --console=plain \
             2>&1 | tee build.log
 
-      # 7. Diagnose Compose mapping if build fails
+      # 7. Diagnose Compose Mapping
       - name: Diagnose Compose mapping task
         if: failure()
         shell: bash
         run: |
           set +e
 
-          echo "=========================================="
-          echo " COMPOSE MAPPING TASK DIAGNOSTIC"
-          echo "=========================================="
+          echo "======================================"
+          echo " COMPOSE MAPPING DIAGNOSTIC"
+          echo "======================================"
 
           ./gradlew :app:produceFossReleaseComposeMapping \
             --no-configuration-cache \
             --full-stacktrace \
-            --info \
+            --debug \
             --warning-mode all \
             --console=plain \
             2>&1 | tee compose-mapping-diagnostic.log
 
-          DIAGNOSTIC_STATUS=${PIPESTATUS[0]}
+          STATUS=${PIPESTATUS[0]}
 
-          echo "=========================================="
-          echo " Diagnostic exit code: $DIAGNOSTIC_STATUS"
-          echo "=========================================="
+          echo "Diagnostic exit code: $STATUS"
 
           exit 0
 
-      # 8. Verify APK signature
+      # 8. Scan Java class versions
+      - name: Find unsupported Java class files
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY' 2>&1 | tee class-version-report.log
+          import os
+          import zipfile
+          import struct
+
+          roots = [
+              "app/build",
+              "build",
+              "build-logic",
+              "gradle",
+              os.path.expanduser("~/.gradle/caches"),
+          ]
+
+          found = 0
+          scanned = 0
+          errors = 0
+
+          def check(data, source):
+              global found, scanned
+
+              if len(data) < 8:
+                  return
+
+              if data[:4] != b'\xca\xfe\xba\xbe':
+                  return
+
+              major = struct.unpack(">H", data[6:8])[0]
+              scanned += 1
+
+              if major >= 69:
+                  found += 1
+                  print(
+                      f"FOUND: major={major} | {source}",
+                      flush=True
+                  )
+
+          for root in roots:
+              if not os.path.exists(root):
+                  continue
+
+              print(f"Scanning: {root}", flush=True)
+
+              for base, _, files in os.walk(root):
+                  for filename in files:
+                      path = os.path.join(base, filename)
+
+                      try:
+                          if filename.endswith(".class"):
+                              with open(path, "rb") as f:
+                                  check(f.read(8), path)
+
+                          elif filename.endswith(".jar"):
+                              with zipfile.ZipFile(path) as jar:
+                                  for entry in jar.infolist():
+                                      if entry.filename.endswith(".class"):
+                                          check(
+                                              jar.read(entry),
+                                              path + "!" + entry.filename
+                                          )
+
+                      except Exception as exc:
+                          errors += 1
+
+          print()
+          print("========== SCAN SUMMARY ==========")
+          print(f"Classes inspected: {scanned}")
+          print(f"Unsupported classes: {found}")
+          print(f"Read errors: {errors}")
+          print("==================================")
+          PY
+
+      # 9. Verify APK
       - name: Verify APK signature
         if: success()
         shell: bash
@@ -137,7 +213,7 @@ jobs:
             -type f -name '*.apk' -print -quit)"
 
           if [[ -z "$APK" ]]; then
-            echo "::error::APK FOSS release tidak ditemukan."
+            echo "::error::FOSS release APK not found."
             exit 1
           fi
 
@@ -145,7 +221,7 @@ jobs:
             -type f -name apksigner | sort -V | tail -n 1)"
 
           if [[ -z "$APKSIGNER" ]]; then
-            echo "::error::apksigner tidak ditemukan."
+            echo "::error::apksigner not found."
             exit 1
           fi
 
@@ -156,7 +232,7 @@ jobs:
           cp "$APK" \
             signed-apk/SquircleCE-foss-release-signed.apk
 
-      # 9. Upload signed APK
+      # 10. Upload APK
       - name: Upload signed APK
         if: success()
         uses: actions/upload-artifact@v4
@@ -166,7 +242,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # 10. Upload diagnostic logs
+      # 11. Upload diagnostics
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -175,12 +251,13 @@ jobs:
           path: |
             build.log
             compose-mapping-diagnostic.log
+            class-version-report.log
             app/build/outputs/mapping/fossRelease/
             app/build/outputs/logs/
           if-no-files-found: ignore
           retention-days: 7
 
-      # 11. Clean up signing key
+      # 12. Cleanup
       - name: Clean up signing key
         if: always()
         shell: bash
