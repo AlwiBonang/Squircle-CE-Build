@@ -52,6 +52,7 @@ class ApplicationModulePlugin : Plugin<Project> {
                         dimension = "platform_services"
                     }
                 }
+		
 
 		
 val properties = Properties().apply {
@@ -70,21 +71,18 @@ fun signingProperty(name: String): String? {
 
 signingConfigs {
     create("release") {
-        val keystorePath = signingProperty("KEYSTORE_PATH")
-        val keystorePassword = signingProperty("KEYSTORE_PASSWORD")
-        val keyAliasValue = signingProperty("KEY_ALIAS")
-        val keyPasswordValue = signingProperty("KEY_PASSWORD")
+        val keystorePath = signingProperty("KEYSTORE_FILE")
+            ?: signingProperty("KEYSTORE_PATH")
 
         if (keystorePath != null) {
             storeFile = file(keystorePath)
         }
 
-        storePassword = keystorePassword
-        keyAlias = keyAliasValue
-        keyPassword = keyPasswordValue
+        storePassword = signingProperty("KEYSTORE_PASSWORD")
+        keyAlias = signingProperty("KEY_ALIAS")
+        keyPassword = signingProperty("KEY_PASSWORD")
     }
 }
-
 
                 buildTypes {
                     release {

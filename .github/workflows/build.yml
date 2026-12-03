@@ -1,94 +1,45 @@
-name: Squircle CE Signed Release APK
-
-on:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Project
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Accept Android SDK licenses
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
 
       - name: Restore release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEYSTORE_BASE64" || { echo 'Missing KEYSTORE_BASE64 secret'; exit 1; }
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/squircle-release.jks"
+          set -euo pipefail
+
+          test -n "$KEYSTORE_BASE64"
+
+          printf '%s' "$KEYSTORE_BASE64" \
+            | base64 --decode \
+            > "$RUNNER_TEMP/squircle-release.jks"
+
           test -s "$RUNNER_TEMP/squircle-release.jks"
 
-      - name: Build Foss Release APK
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:assembleFossRelease --no-configuration-cache --stacktrace
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/squircle-release.jks" \
+            >> "$GITHUB_ENV"
 
-      - name: Align and sign APK
+      - name: Build Signed Foss Release APK
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/squircle-release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        shell: bash
         run: |
-          set -euo pipefail
-          test -n "$KEYSTORE_PASSWORD" || { echo 'Missing KEYSTORE_PASSWORD secret'; exit 1; }
-          test -n "$KEY_ALIAS" || { echo 'Missing KEY_ALIAS secret'; exit 1; }
-          test -n "$KEY_PASSWORD" || { echo 'Missing KEY_PASSWORD secret'; exit 1; }
+          chmod +x gradlew
 
-          APK=$(find app/build/outputs/apk/foss/release -maxdepth 1 -type f -name '*.apk' ! -name '*-signed.apk' -print -quit)
-          test -n "$APK" || { echo 'Release APK not found. Check the FossRelease variant and output path.'; exit 1; }
+          ./gradlew :app:assembleFossRelease \
+            --no-configuration-cache \
+            --stacktrace
 
-          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
-          ZIPALIGN="$BUILD_TOOLS/zipalign"
-          APKSIGNER="$BUILD_TOOLS/apksigner"
-          test -x "$ZIPALIGN" && test -x "$APKSIGNER"
-
-          ALIGNED="$RUNNER_TEMP/squircle-aligned.apk"
-          SIGNED="$RUNNER_TEMP/SquircleCE-foss-release-signed.apk"
-          "$ZIPALIGN" -f -v 4 "$APK" "$ALIGNED"
-          "$APKSIGNER" sign \
-            --ks "$KEYSTORE_FILE" \
-            --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD \
-            --key-pass env:KEY_PASSWORD \
-            --v1-signing-enabled true \
-            --v2-signing-enabled true \
-            --v3-signing-enabled true \
-            --out "$SIGNED" \
-            "$ALIGNED"
-          "$APKSIGNER" verify --verbose --print-certs "$SIGNED"
-          mkdir -p signed-apk
-          cp "$SIGNED" signed-apk/SquircleCE-foss-release-signed.apk
-
-      - name: Upload signed APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: SquircleCE-foss-release-signed
-          path: signed-apk/SquircleCE-foss-release-signed.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Remove temporary signing material
-        if: always()
+      - name: Verify APK Signature
         run: |
-          rm -f "$RUNNER_TEMP/squircle-release.jks" "$RUNNER_TEMP/squircle-aligned.apk" "$RUNNER_TEMP/SquircleCE-foss-release-signed.apk"
+          APK=$(find app/build/outputs/apk/foss/release \
+            -name '*.apk' -print -quit)
+
+          test -n "$APK"
+
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" \
+            -mindepth 1 -maxdepth 1 -type d \
+            | sort -V | tail -n 1)
+
+          "$BUILD_TOOLS/apksigner" verify \
+            --verbose \
+            --print-certs "$APK"
 
