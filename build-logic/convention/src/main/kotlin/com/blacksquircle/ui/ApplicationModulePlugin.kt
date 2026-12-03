@@ -43,7 +43,7 @@ class ApplicationModulePlugin : Plugin<Project> {
                     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
                 }
 
-                setFlavorDimensions(listOf("platform_services"))
+		flavorDimensions.add("platform_services")
                 productFlavors {
                     create("gms") {
                         dimension = "platform_services"
