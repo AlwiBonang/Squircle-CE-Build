@@ -87,7 +87,7 @@ public class DirectAccessProps implements Serializable {
      * <p>
      * Default value is {@code true}
      */
-    public boolean deleteEmptyLineFast = true;
+    public boolean deleteEmptyLineFast = false;
     /**
      * Delete multiple spaces at a time when the user press the DELETE key.
      * This only takes effect when selection is in leading spaces.
