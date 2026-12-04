@@ -86,12 +86,12 @@ internal object SnippetCompletionFactory {
             val char = value[index]
             if (quote != null) {
                 if (escaped) escaped = false
-                else if (char == '\\\\') escaped = true
+                else if (char == '\\') escaped = true
                 else if (char == quote) quote = null
                 continue
             }
             when (char) {
-                '\\'', '"', '`' -> quote = char
+                '\'', '"', '`' -> quote = char
                 '(' -> depth++
                 ')' -> {
                     depth--
@@ -115,12 +115,12 @@ internal object SnippetCompletionFactory {
         value.forEachIndexed { index, char ->
             if (quote != null) {
                 if (escaped) escaped = false
-                else if (char == '\\\\') escaped = true
+                else if (char == '\\') escaped = true
                 else if (char == quote) quote = null
                 return@forEachIndexed
             }
             when (char) {
-                '\\'', '"', '`' -> quote = char
+                '\'', '"', '`' -> quote = char
                 '(' -> round++
                 ')' -> round--
                 '[' -> square++
