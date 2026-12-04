@@ -60,7 +60,12 @@ internal class VsCodeCompletionContributor(
             val result = provider.suggest(doc, position.line, position.column, manualTrigger(), words)
             if (result.items.isEmpty()) return
 
-            val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
+            val items = result.items.map { suggestion ->
+                VsCodeCompletionItem(
+                    SnippetCompletionFactory.enrich(suggestion),
+                    result.prefixLength,
+                )
+            }
             val filtered = filterCompletionItems(content, position, items)
             if (filtered.isEmpty()) return
             publisher.setComparator(createCompletionItemComparator(filtered))

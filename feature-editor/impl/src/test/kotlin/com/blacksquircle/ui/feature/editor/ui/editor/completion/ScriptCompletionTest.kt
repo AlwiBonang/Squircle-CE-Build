@@ -60,6 +60,44 @@ class ScriptCompletionTest {
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
+
+    @Test
+    fun `callable completions become navigable snippets`() {
+        val function = SnippetCompletionFactory.enrich(
+            Suggestion(
+                label = "str_replace",
+                kind = SuggestKind.FUNCTION,
+                detail = "function str_replace(search, replace, subject)",
+            ),
+        )
+        check("function is snippet", function.isSnippet)
+        check(
+            "function has ordered placeholders",
+            function.insertText == "str_replace(\${1:search}, \${2:replace}, \${3:subject})\${0}",
+            function.insertText,
+        )
+
+        val method = SnippetCompletionFactory.enrich(
+            Suggestion(
+                label = "map",
+                kind = SuggestKind.METHOD,
+                detail = "(method) Array.map(callback: (value, index) => Result, thisArg?: any)",
+            ),
+        )
+        check("method is snippet", method.isSnippet)
+        check(
+            "method has callable delimiters",
+            method.insertText.startsWith("map(") && method.insertText.endsWith(")\${0}"),
+            method.insertText,
+        )
+
+        val zeroArgument = SnippetCompletionFactory.enrich(
+            Suggestion(label = "toString", kind = SuggestKind.METHOD, detail = "(method) Object.toString()"),
+        )
+        check("zero argument callable", zeroArgument.insertText == "toString()\${0}", zeroArgument.insertText)
+        assertNoFailures()
+    }
+
     @Test
     fun `javascript suggestions`() {
         val js = JsProvider(data("javascript"))
