@@ -102,6 +102,7 @@ scottyab-rootbeer = { module = "com.scottyab:rootbeer-lib", version.ref = "rootb
 skydoves-colorpicker-compose = { module = "com.github.skydoves:colorpicker-compose", version.ref = "colorpicker" }
 sora-editor = { module = "io.github.rosemoe:editor", version.ref = "sora" }
 sora-textmate = { module = "io.github.rosemoe:language-textmate", version.ref = "sora" }
+sora-treesitter = { module = "io.github.rosemoe:language-treesitter", version.ref = "sora" }
 squareup-retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 squareup-retrofit-converter = { module = "com.squareup.retrofit2:converter-kotlinx-serialization", version.ref = "retrofit" }
 termux-shared = { module = "com.github.Termux:Termux-app", version.ref = "terminal" }

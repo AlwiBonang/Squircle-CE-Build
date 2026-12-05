@@ -27,6 +27,7 @@ package io.github.rosemoe.sora.editor.ts
 import android.os.Message
 import android.util.Log
 import com.itsaky.androidide.treesitter.TSInputEdit
+import com.itsaky.androidide.treesitter.TSNode
 import com.itsaky.androidide.treesitter.TSParser
 import com.itsaky.androidide.treesitter.TSQueryCursor
 import com.itsaky.androidide.treesitter.TSTree
@@ -53,6 +54,14 @@ open class TsAnalyzeManager(val languageSpec: TsLanguageSpec, var theme: TsTheme
     var spanFactory : TsSpanFactory = DefaultSpanFactory()
 
     open var styles = Styles()
+
+    /**
+     * Called on the analyzer thread after every successful parse, before styles are published.
+     * Subclasses can inspect the syntax tree here (e.g. to report syntax errors).
+     *
+     * @return an action that runs together with the new spans when they are applied, or null
+     */
+    protected open fun onTreeParsed(root: TSNode): (() -> Unit)? = null
 
     fun updateTheme(theme: TsTheme) {
         this.theme = theme
@@ -189,9 +198,11 @@ open class TsAnalyzeManager(val languageSpec: TsLanguageSpec, var theme: TsTheme
                         spanFactory
                     )
                     updateCodeBlocks()
+                    val decorate = runCatching { onTreeParsed(tree!!.rootNode) }.getOrNull()
                     currentReceiver?.setStyles(this@TsAnalyzeManager, styles) {
                         styles.spans = newSpans
                         oldTree?.close()
+                        decorate?.invoke()
                     }
                     currentReceiver?.updateBracketProvider(
                         this@TsAnalyzeManager,

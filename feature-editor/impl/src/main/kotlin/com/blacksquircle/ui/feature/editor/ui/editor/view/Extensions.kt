@@ -21,6 +21,8 @@ import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
+import com.blacksquircle.ui.treesitter.php.PhpLanguageSpec
+import com.blacksquircle.ui.treesitter.php.TsPhpLanguage
 import io.github.rosemoe.sora.lang.EmptyLanguage
 import io.github.rosemoe.sora.lang.Language
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage
@@ -91,7 +93,7 @@ internal fun CodeEditor.createFromRegistry(
             return EmptyLanguage()
         }
         val editor = this
-        TextMateLanguage.create(language, codeCompletion).apply {
+        val textMate = TextMateLanguage.create(language, codeCompletion).apply {
             this.tabSize = tabSize
             newlineHandler.isEnabled = autoIndentation
             symbolPairs.setEnabled(autoClosePairs)
@@ -106,6 +108,14 @@ internal fun CodeEditor.createFromRegistry(
                 )
             }
         }
+        if (language == LanguageScope.PHP) {
+            // Tree-sitter highlighting/folding for PHP; TextMate stays as the delegate for
+            // completion and indentation, and as the fallback if the native grammar can't load.
+            PhpLanguageSpec.create(context)?.let { spec ->
+                return TsPhpLanguage(spec, textMate)
+            }
+        }
+        textMate
     } catch (e: Exception) {
         context.showToast(text = "Couldn't load grammar from registry: ${e.message}")
         EmptyLanguage()

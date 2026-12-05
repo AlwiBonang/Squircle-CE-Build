@@ -1,0 +1,1 @@
+-keep class com.blacksquircle.ui.treesitter.php.TSLanguagePhp { *; }
