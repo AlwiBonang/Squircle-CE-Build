@@ -115,7 +115,7 @@
 
 (relative_scope) @type.builtin
 
-(variable_name) @variable
+(variable_name (name) @variable)
 
 (method_declaration name: (name) @constructor
   (#match? @constructor "^__construct$"))
@@ -166,7 +166,7 @@
 ; Member
 
 (property_element
-  (variable_name) @property)
+  (variable_name (name) @property))
 
 (member_access_expression
   name: (variable_name (name)) @property)
@@ -191,7 +191,7 @@
 ((name) @variable.builtin
  (#match? @variable.builtin "^this$"))
 
-"$" @operator
+"$" @punctuation.variable
 
 ; Class references on the left of "::" (Foo::BAR, Foo::bar(), Foo::$baz)
 (class_constant_access_expression
@@ -216,3 +216,9 @@
 (interface_declaration name: (name) @type.definition)
 (trait_declaration name: (name) @type.definition)
 (enum_declaration name: (name) @type.definition)
+
+; "use App\Core\Money;" -> only the last segment is a class name, the namespace prefix stays plain
+(namespace_use_clause
+  (qualified_name
+    (namespace_name
+      (name) @namespace.prefix)))
