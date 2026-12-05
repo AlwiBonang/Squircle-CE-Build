@@ -113,7 +113,7 @@
 
 ; Variables
 
-(relative_scope) @variable.builtin
+(relative_scope) @type.builtin
 
 (variable_name) @variable
 
@@ -192,3 +192,21 @@
  (#match? @variable.builtin "^this$"))
 
 "$" @operator
+
+; Class references on the left of "::" (Foo::BAR, Foo::bar(), Foo::$baz)
+(class_constant_access_expression
+  .
+  [
+    (name) @type
+    (qualified_name (name) @type)
+  ])
+(scoped_call_expression
+  scope: [
+    (name) @type
+    (qualified_name (name) @type)
+  ])
+(scoped_property_access_expression
+  scope: [
+    (name) @type
+    (qualified_name (name) @type)
+  ])
