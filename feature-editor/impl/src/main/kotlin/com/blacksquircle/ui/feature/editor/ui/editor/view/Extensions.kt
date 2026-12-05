@@ -115,7 +115,12 @@ internal fun CodeEditor.createFromRegistry(
             if (spec != null) {
                 return TsPhpLanguage(spec, textMate)
             }
-            context.showToast(text = "Tree-sitter PHP gagal: ${PhpLanguageSpec.lastError}")
+            val reason = PhpLanguageSpec.lastError.orEmpty()
+            runCatching {
+                val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
+                clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("tree-sitter error", reason))
+            }
+            context.showToast(text = "Tree-sitter PHP gagal (error disalin ke clipboard): $reason")
         }
         textMate
     } catch (e: Exception) {

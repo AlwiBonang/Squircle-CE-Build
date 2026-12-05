@@ -8,6 +8,6 @@ add_library(tree-sitter-php SHARED
         php_jni.c)
 
 target_include_directories(tree-sitter-php PRIVATE php/src)
-target_compile_options(tree-sitter-php PRIVATE -O2 -fvisibility=hidden -w)
+target_compile_options(tree-sitter-php PRIVATE -O2 -w)
 # 16 KB page size support (Android 15+)
 target_link_options(tree-sitter-php PRIVATE -Wl,-z,max-page-size=16384)
