@@ -234,6 +234,22 @@
     "languageConfiguration": "languages/perl/language-configuration.json"
   },
   {
+    "name": "php-html",
+    "displayName": "PHP (HTML)",
+    "scopeName": "text.html.php",
+    "grammar": "languages/php-html/syntaxes/php-html.tmLanguage.json",
+    "languageConfiguration": "languages/html/language-configuration.json",
+    "embeddedLanguages": {
+      "text.html": "html",
+      "source.php": "php",
+      "source.sql": "sql",
+      "text.xml": "xml",
+      "source.js": "javascript",
+      "source.json": "json",
+      "source.css": "css"
+    }
+  },
+  {
     "name": "php",
     "displayName": "PHP",
     "scopeName": "source.php",
@@ -241,6 +257,7 @@
     "languageConfiguration": "languages/php/language-configuration.json",
     "embeddedLanguages": {
       "text.html": "html",
+      "text.html.php": "php-html",
       "source.php": "php",
       "source.sql": "sql",
       "text.xml": "xml",

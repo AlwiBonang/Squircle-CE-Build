@@ -43,6 +43,7 @@ internal object LanguageScope {
     const val MARKDOWN = "text.html.markdown"
     const val PERL = "source.perl"
     const val PHP = "source.php"
+    const val PHP_HTML = "text.html.php"
     const val PYTHON = "source.python"
     const val RUBY = "source.ruby"
     const val RUST = "source.rust"

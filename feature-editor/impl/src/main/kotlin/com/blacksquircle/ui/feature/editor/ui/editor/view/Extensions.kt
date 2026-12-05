@@ -102,7 +102,13 @@ internal fun CodeEditor.createFromRegistry(
             return EmptyLanguage()
         }
         val editor = this
-        val textMate = TextMateLanguage.create(language, codeCompletion).apply {
+        val grammarScope = if (language == LanguageScope.PHP && preferTextMate) {
+            LanguageScope.PHP_HTML
+        } else {
+            language
+        }
+        val textMate = (runCatching { TextMateLanguage.create(grammarScope, codeCompletion) }
+            .getOrNull() ?: TextMateLanguage.create(language, codeCompletion)).apply {
             this.tabSize = tabSize
             newlineHandler.isEnabled = autoIndentation
             symbolPairs.setEnabled(autoClosePairs)
