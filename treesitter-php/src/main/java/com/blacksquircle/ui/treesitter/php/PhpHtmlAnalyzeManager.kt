@@ -15,14 +15,13 @@ import io.github.rosemoe.sora.lang.styling.Span
 import io.github.rosemoe.sora.lang.styling.Spans
 import io.github.rosemoe.sora.lang.styling.Styles
 import io.github.rosemoe.sora.lang.styling.TextStyle
-import io.github.rosemoe.sora.lang.styling.line.LineSideIcon
 import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.ContentReference
 import java.util.concurrent.Executors
 
 /**
  * Forwards everything to the TextMate analyzer, then (1) strips the background colors from its
- * spans and (2) adds syntax-error diagnostics computed by tree-sitter.
+ * spans and (2) adds syntax-error diagnostics (wavy underline only) computed by tree-sitter.
  */
 internal class PhpHtmlAnalyzeManager(
     private val inner: AnalyzeManager,
@@ -32,9 +31,6 @@ internal class PhpHtmlAnalyzeManager(
     private var receiver: StyleReceiver? = null
     private var content: ContentReference? = null
     private var latestStyles: Styles? = null
-
-    @Volatile
-    private var rows: Set<Int> = emptySet()
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor { r ->
@@ -53,10 +49,7 @@ internal class PhpHtmlAnalyzeManager(
 
         override fun setStyles(sourceManager: AnalyzeManager, styles: Styles?, action: Runnable?) {
             prepare(styles)
-            receiver?.setStyles(this@PhpHtmlAnalyzeManager, styles) {
-                action?.run()
-                applyIcons(styles)
-            }
+            receiver?.setStyles(this@PhpHtmlAnalyzeManager, styles, action)
         }
 
         override fun updateStyles(
@@ -96,15 +89,6 @@ internal class PhpHtmlAnalyzeManager(
         val spans = styles.spans
         if (spans != null && spans !is StripBackgroundSpans) {
             styles.spans = StripBackgroundSpans(spans)
-        }
-    }
-
-    private fun applyIcons(styles: Styles?) {
-        val icon = spec.errorIcon ?: return
-        if (styles == null) return
-        runCatching {
-            styles.eraseAllLineStyles()
-            rows.forEach { styles.addLineStyle(LineSideIcon(it, icon)) }
         }
     }
 
@@ -176,13 +160,11 @@ internal class PhpHtmlAnalyzeManager(
         }
         val tree = runCatching { p.parseString(text) }.getOrNull() ?: return
         val regions = ArrayList<DiagnosticRegion>()
-        val newRows = LinkedHashSet<Int>()
         runCatching {
             val spots = ArrayList<Pair<TSNode, Boolean>>()
             collect(tree.rootNode, spots)
             for ((i, spot) in spots.withIndex()) {
                 val node = spot.first
-                newRows.add(node.startPoint.row)
                 var start = (node.startByte / 2).coerceIn(0, text.length)
                 var end = (node.endByte / 2).coerceIn(start, text.length)
                 if (end == start) {
@@ -199,14 +181,8 @@ internal class PhpHtmlAnalyzeManager(
 
         main.post {
             if (released) return@post
-            rows = newRows
             val container = DiagnosticsContainer().apply { addDiagnostics(regions) }
             receiver?.setDiagnostics(this, container)
-            val styles = latestStyles
-            if (styles != null) {
-                applyIcons(styles)
-                receiver?.setStyles(this, styles)
-            }
         }
     }
 

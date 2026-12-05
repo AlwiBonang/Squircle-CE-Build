@@ -24,7 +24,7 @@ class TsPhpLanguage(
     ThemeRegistry.ThemeChangeListener {
 
     override val analyzer: TsAnalyzeManager by lazy {
-        PhpAnalyzeManager(spec, tsTheme, spec.errorIcon)
+        PhpAnalyzeManager(spec, tsTheme)
     }
 
     private val themeRegistry: ThemeRegistry? = runCatching { ThemeRegistry.getInstance() }.getOrNull()

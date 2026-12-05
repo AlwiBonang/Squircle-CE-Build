@@ -1,6 +1,5 @@
 package com.blacksquircle.ui.treesitter.php
 
-import android.graphics.drawable.Drawable
 import com.itsaky.androidide.treesitter.TSNode
 import io.github.rosemoe.sora.editor.ts.TsAnalyzeManager
 import io.github.rosemoe.sora.editor.ts.TsLanguageSpec
@@ -8,16 +7,14 @@ import io.github.rosemoe.sora.editor.ts.TsTheme
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticDetail
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticRegion
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticsContainer
-import io.github.rosemoe.sora.lang.styling.line.LineSideIcon
 
 /**
- * Reports syntax errors found by tree-sitter as a warning icon in the gutter (one per line)
- * and a wavy underline under the broken code, instead of painting the code with a background.
+ * Reports syntax errors found by tree-sitter as a wavy underline under the broken code only
+ * (no gutter icon, no background), so the syntax colors of the code stay untouched.
  */
 internal class PhpAnalyzeManager(
     spec: TsLanguageSpec,
     theme: TsTheme,
-    private val icon: Drawable?,
 ) : TsAnalyzeManager(spec, theme) {
 
     private class Spot(val node: TSNode, val missing: Boolean)
@@ -28,11 +25,9 @@ internal class PhpAnalyzeManager(
 
         val content = reference
         val regions = ArrayList<DiagnosticRegion>()
-        val rows = LinkedHashSet<Int>()
         for ((i, spot) in spots.withIndex()) {
             val node = spot.node
             val row = node.startPoint.row
-            rows.add(row)
             if (content == null) continue
             runCatching {
                 val lineStart = content.getCharIndex(row, 0)
@@ -56,12 +51,7 @@ internal class PhpAnalyzeManager(
         val container = DiagnosticsContainer().apply { addDiagnostics(regions) }
         currentReceiver?.setDiagnostics(this, container)
 
-        return {
-            styles.eraseAllLineStyles()
-            if (icon != null) {
-                rows.forEach { styles.addLineStyle(LineSideIcon(it, icon)) }
-            }
-        }
+        return null
     }
 
     private fun collect(node: TSNode, out: MutableList<Spot>) {
