@@ -40,6 +40,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.view.startOfLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.toggleCase
 import io.github.rosemoe.sora.event.ContentChangeEvent
 import io.github.rosemoe.sora.event.KeyBindingEvent
+import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.util.regex.RegexBackrefGrammar
 import io.github.rosemoe.sora.widget.EditorSearcher.SearchOptions
@@ -113,9 +114,17 @@ internal fun CodeEditor(
                 appliedState.settings = settings
             }
 
-            if (appliedState.language != language || appliedState.settingsForLanguage != settings) {
+            // Tree-sitter PHP can't highlight inline HTML, so templates use TextMate instead.
+            if (appliedState.content !== content) {
+                appliedState.inlineHtml = language == LanguageScope.PHP && content.hasInlineHtml()
+            }
+            if (appliedState.language != language ||
+                appliedState.settingsForLanguage != settings ||
+                appliedState.languageInlineHtml != appliedState.inlineHtml
+            ) {
                 val editorLanguage = editor.createFromRegistry(
                     language = language,
+                    preferTextMate = appliedState.inlineHtml,
                     codeCompletion = settings.codeCompletion,
                     autoIndentation = settings.autoIndentation,
                     autoClosePairs = settings.autoClosePairs,
@@ -125,6 +134,7 @@ internal fun CodeEditor(
                 editor.setEditorLanguage(editorLanguage)
                 appliedState.language = language
                 appliedState.settingsForLanguage = settings
+                appliedState.languageInlineHtml = appliedState.inlineHtml
             }
 
             // Sora mutates the active Content instance while editing. Re-applying the same
@@ -233,6 +243,8 @@ private class AppliedEditorState {
     var settings: EditorSettings? = null
     var settingsForLanguage: EditorSettings? = null
     var language: String? = null
+    var inlineHtml: Boolean = false
+    var languageInlineHtml: Boolean = false
     var content: Content? = null
     var scrollX: Int? = null
     var scrollY: Int? = null

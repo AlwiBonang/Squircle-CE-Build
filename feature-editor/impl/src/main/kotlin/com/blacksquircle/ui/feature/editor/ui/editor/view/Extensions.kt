@@ -80,8 +80,17 @@ internal fun CodeEditor.endOfLine() {
     moveOrExtendSelection(SelectionMovement.LINE_END, false)
 }
 
+/** True when a PHP file mixes in HTML (a template), which tree-sitter PHP can't highlight. */
+internal fun CharSequence.hasInlineHtml(): Boolean {
+    val head = if (length > 200_000) subSequence(0, 200_000) else this
+    return INLINE_HTML.containsMatchIn(head)
+}
+
+private val INLINE_HTML = Regex("""\?>\s*<[a-zA-Z!/]|^\s*<[a-zA-Z!]""")
+
 internal fun CodeEditor.createFromRegistry(
     language: String,
+    preferTextMate: Boolean = false,
     codeCompletion: Boolean,
     autoIndentation: Boolean,
     autoClosePairs: Boolean,
@@ -108,7 +117,7 @@ internal fun CodeEditor.createFromRegistry(
                 )
             }
         }
-        if (language == LanguageScope.PHP) {
+        if (language == LanguageScope.PHP && !preferTextMate) {
             // Tree-sitter highlighting/folding for PHP; TextMate stays as the delegate for
             // completion and indentation, and as the fallback if the native grammar can't load.
             val spec = PhpLanguageSpec.create(context)
