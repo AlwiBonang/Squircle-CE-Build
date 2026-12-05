@@ -210,3 +210,9 @@
     (name) @type
     (qualified_name (name) @type)
   ])
+
+; Declared type names (class Foo, interface Foo, trait Foo, enum Foo)
+(class_declaration name: (name) @type.definition)
+(interface_declaration name: (name) @type.definition)
+(trait_declaration name: (name) @type.definition)
+(enum_declaration name: (name) @type.definition)

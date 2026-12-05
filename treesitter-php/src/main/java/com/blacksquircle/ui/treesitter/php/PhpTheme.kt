@@ -15,6 +15,7 @@ private val CAPTURE_SCOPES = mapOf(
     "tag" to listOf("punctuation.section.embedded.begin.php"),
     "module" to listOf("entity.name.type.namespace.php"),
     "type" to listOf("support.class.php"),
+    "type.definition" to listOf("entity.name.type.class.php"),
     "type.builtin" to listOf("storage.type.php"),
     "constructor" to listOf("support.class.php"),
     "constant" to listOf("constant.other.php"),
