@@ -21,6 +21,7 @@ import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
+import com.blacksquircle.ui.treesitter.php.PhpHtmlLanguage
 import com.blacksquircle.ui.treesitter.php.PhpLanguageSpec
 import com.blacksquircle.ui.treesitter.php.TsPhpLanguage
 import io.github.rosemoe.sora.lang.EmptyLanguage
@@ -136,6 +137,12 @@ internal fun CodeEditor.createFromRegistry(
                 clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("tree-sitter error", reason))
             }
             context.showToast(text = "Tree-sitter PHP gagal (error disalin ke clipboard): $reason")
+        }
+        if (language == LanguageScope.PHP && preferTextMate) {
+            // PHP + HTML template: TextMate colors, tree-sitter only reports syntax errors.
+            PhpLanguageSpec.create(context)?.let { spec ->
+                return PhpHtmlLanguage(textMate, spec)
+            }
         }
         textMate
     } catch (e: Exception) {
