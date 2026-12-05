@@ -31,6 +31,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
 import com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor
 import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
 import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
+import com.blacksquircle.ui.feature.editor.ui.editor.view.hasInlineHtml
 import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.nextWord
