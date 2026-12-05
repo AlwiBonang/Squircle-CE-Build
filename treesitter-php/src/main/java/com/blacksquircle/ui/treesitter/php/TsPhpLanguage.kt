@@ -9,6 +9,7 @@ import io.github.rosemoe.sora.langs.textmate.registry.ThemeRegistry
 import io.github.rosemoe.sora.langs.textmate.registry.model.ThemeModel
 import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.ContentReference
+import io.github.rosemoe.sora.lang.smartEnter.NewlineHandler
 
 /**
  * PHP language that highlights, folds and matches brackets with tree-sitter, and delegates
@@ -52,7 +53,8 @@ class TsPhpLanguage(
 
     override fun getSymbolPairs() = delegate.symbolPairs
 
-    override fun getNewlineHandlers() = delegate.newlineHandlers
+    override fun getNewlineHandlers(): Array<NewlineHandler> =
+    delegate.newlineHandlers ?: emptyArray()
 
     override fun destroy() {
         themeRegistry?.removeListener(this)
