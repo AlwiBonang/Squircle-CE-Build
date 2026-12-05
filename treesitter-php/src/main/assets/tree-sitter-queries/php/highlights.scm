@@ -115,7 +115,9 @@
 
 (relative_scope) @type.builtin
 
-(variable_name (name) @variable)
+; "$this" is left uncaptured on purpose so it keeps the plain text color
+((variable_name (name) @variable)
+ (#match? @variable "^(?!this$).+"))
 
 (method_declaration name: (name) @constructor
   (#match? @constructor "^__construct$"))
