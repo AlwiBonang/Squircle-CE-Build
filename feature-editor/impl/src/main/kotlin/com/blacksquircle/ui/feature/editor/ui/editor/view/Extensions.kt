@@ -109,13 +109,13 @@ internal fun CodeEditor.createFromRegistry(
             }
         }
         if (language == LanguageScope.PHP) {
-            // Tree-sitter highlighting/folding for PHP; TextMate stays as the delegate for
-            // completion and indentation, and as the fallback if the native grammar can't load.
-            PhpLanguageSpec.create(context)?.let { spec ->
-                return TsPhpLanguage(spec, textMate)
-            }
-        }
-        textMate
+    val spec = PhpLanguageSpec.create(context)
+    if (spec != null) {
+        return TsPhpLanguage(spec, textMate)
+    }
+    context.showToast(text = "Tree-sitter PHP gagal dimuat, pakai TextMate")
+}
+textMate
     } catch (e: Exception) {
         context.showToast(text = "Couldn't load grammar from registry: ${e.message}")
         EmptyLanguage()
