@@ -27,7 +27,7 @@ import java.io.File
  */
 class RegexCompatTest {
 
-    private val sources = listOf("JsProvider.kt", "PhpProvider.kt", "ScriptProvider.kt", "SuggestModel.kt", "DocText.kt")
+    private val sources = listOf("JsProvider.kt", "PhpProvider.kt", "ScriptProvider.kt", "SuggestModel.kt", "DocText.kt", "PathContext.kt")
     private val dir = listOf(
         "src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion",
         "feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion",

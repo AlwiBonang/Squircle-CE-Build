@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 
 internal class EditorInteractorImpl : EditorInteractor {
 
@@ -39,6 +40,12 @@ internal class EditorInteractorImpl : EditorInteractor {
     private val _outline = MutableStateFlow<List<EditorOutlineItem>>(emptyList())
     override val outline: StateFlow<List<EditorOutlineItem>> = _outline.asStateFlow()
 
+    private val _workspaceRoot = MutableStateFlow<FileModel?>(null)
+    override val workspaceRoot: StateFlow<FileModel?> = _workspaceRoot.asStateFlow()
+
+    private val _filesRevision = MutableStateFlow(0L)
+    override val filesRevision: StateFlow<Long> = _filesRevision.asStateFlow()
+
     override fun recordOpenedFile(fileModel: FileModel) {
         _recentFiles.value = listOf(fileModel) + _recentFiles.value
             .filterNot { it.fileUri == fileModel.fileUri }
@@ -47,6 +54,15 @@ internal class EditorInteractorImpl : EditorInteractor {
 
     override fun updateOutline(items: List<EditorOutlineItem>) {
         _outline.value = items
+    }
+
+    override fun updateWorkspaceRoot(root: FileModel?) {
+        _workspaceRoot.value = root
+        notifyFilesChanged()
+    }
+
+    override fun notifyFilesChanged() {
+        _filesRevision.update { it + 1 }
     }
 
     override suspend fun openFile(fileModel: FileModel) {

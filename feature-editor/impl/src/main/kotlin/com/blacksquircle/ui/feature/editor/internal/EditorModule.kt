@@ -25,8 +25,10 @@ import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.editor.data.interactor.LanguageInteractorImpl
 import com.blacksquircle.ui.feature.editor.data.manager.CacheManager
 import com.blacksquircle.ui.feature.editor.data.repository.DocumentRepositoryImpl
+import com.blacksquircle.ui.feature.editor.api.interactor.EditorInteractor
 import com.blacksquircle.ui.feature.editor.domain.interactor.LanguageInteractor
 import com.blacksquircle.ui.feature.editor.domain.repository.DocumentRepository
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
 import com.blacksquircle.ui.feature.explorer.api.factory.FilesystemFactory
 import dagger.Module
 import dagger.Provides
@@ -66,6 +68,18 @@ internal object EditorModule {
             documentDao = documentDao,
             filesystemFactory = filesystemFactory,
             context = context,
+        )
+    }
+
+    @Provides
+    @EditorScope
+    fun providePathCompletionService(
+        filesystemFactory: FilesystemFactory,
+        editorInteractor: EditorInteractor,
+    ): PathCompletionService {
+        return PathCompletionService(
+            filesystemFactory = filesystemFactory,
+            editorInteractor = editorInteractor,
         )
     }
 

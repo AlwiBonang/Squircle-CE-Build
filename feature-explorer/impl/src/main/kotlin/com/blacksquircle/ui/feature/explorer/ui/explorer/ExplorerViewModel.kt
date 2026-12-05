@@ -171,6 +171,7 @@ internal class ExplorerViewModel @Inject constructor(
 
                 explorerRepository.selectWorkspace(workspace)
                 selectedWorkspace = workspace
+                editorInteractor.updateWorkspaceRoot(workspace.defaultLocation)
 
                 cache.clear()
 
@@ -357,6 +358,7 @@ internal class ExplorerViewModel @Inject constructor(
     fun onRefreshClicked() {
         viewModelScope.launch {
             val fileNode = selectedNodes.firstOrNull() ?: return@launch
+            editorInteractor.notifyFilesChanged()
             loadFiles(fileNode)
 
             selectedNodes = emptyList()
@@ -936,6 +938,7 @@ internal class ExplorerViewModel @Inject constructor(
                     if (workspace.uuid != selectedWorkspace?.uuid) {
                         explorerRepository.selectWorkspace(workspace)
                         selectedWorkspace = workspace
+                        editorInteractor.updateWorkspaceRoot(workspace.defaultLocation)
 
                         cache.clear()
                         resetBuffer()
@@ -1095,6 +1098,8 @@ internal class ExplorerViewModel @Inject constructor(
     }
 
     private suspend fun onTaskFinished() {
+        // Files were created, renamed, deleted, moved or extracted: path autocomplete must look again.
+        editorInteractor.notifyFilesChanged()
         val message = stringProvider.getString(R.string.explorer_toast_done)
         _viewEvent.send(ViewEvent.Toast(message))
     }

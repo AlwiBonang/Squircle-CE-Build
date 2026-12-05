@@ -25,13 +25,15 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.DocumentLocation
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorCommand
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorController
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
 import com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor
 import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
 import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
-import com.blacksquircle.ui.feature.editor.ui.editor.view.hasInlineHtml
 import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.nextWord
@@ -41,7 +43,6 @@ import com.blacksquircle.ui.feature.editor.ui.editor.view.startOfLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.toggleCase
 import io.github.rosemoe.sora.event.ContentChangeEvent
 import io.github.rosemoe.sora.event.KeyBindingEvent
-import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.util.regex.RegexBackrefGrammar
 import io.github.rosemoe.sora.widget.EditorSearcher.SearchOptions
@@ -55,6 +56,8 @@ internal fun CodeEditor(
     controller: EditorController,
     scrollX: Int = 0,
     scrollY: Int = 0,
+    documentLocation: DocumentLocation? = null,
+    pathCompletion: PathCompletionService? = null,
     modifier: Modifier = Modifier,
     onContentChanged: () -> Unit = {},
     onShortcutPressed: (Boolean, Boolean, Boolean, Int) -> Unit = { _, _, _, _ -> },
@@ -62,6 +65,15 @@ internal fun CodeEditor(
     val context = LocalContext.current
     val contentChangedState = rememberUpdatedState(onContentChanged)
     val shortcutPressedState = rememberUpdatedState(onShortcutPressed)
+    val locationState = rememberUpdatedState(documentLocation)
+    // Called from Sora's completion thread; the location may change (rename, save as) while the editor lives.
+    val pathSource = remember(pathCompletion) {
+        pathCompletion?.let { service ->
+            PathSuggestSource { scope, line, column, manual ->
+                locationState.value?.let { service.suggest(it, scope, line, column, manual) }
+            }
+        }
+    }
     val view = remember {
         CodeEditor(context).apply {
             // Enable Sora's native code-folding engine. Fold regions are supplied
@@ -115,27 +127,19 @@ internal fun CodeEditor(
                 appliedState.settings = settings
             }
 
-            // Tree-sitter PHP can't highlight inline HTML, so templates use TextMate instead.
-            if (appliedState.content !== content) {
-                appliedState.inlineHtml = language == LanguageScope.PHP && content.hasInlineHtml()
-            }
-            if (appliedState.language != language ||
-                appliedState.settingsForLanguage != settings ||
-                appliedState.languageInlineHtml != appliedState.inlineHtml
-            ) {
+            if (appliedState.language != language || appliedState.settingsForLanguage != settings) {
                 val editorLanguage = editor.createFromRegistry(
                     language = language,
-                    preferTextMate = appliedState.inlineHtml,
                     codeCompletion = settings.codeCompletion,
                     autoIndentation = settings.autoIndentation,
                     autoClosePairs = settings.autoClosePairs,
                     useTab = !settings.useSpacesInsteadOfTabs,
                     tabSize = settings.tabWidth,
+                    pathCompletion = pathSource,
                 )
                 editor.setEditorLanguage(editorLanguage)
                 appliedState.language = language
                 appliedState.settingsForLanguage = settings
-                appliedState.languageInlineHtml = appliedState.inlineHtml
             }
 
             // Sora mutates the active Content instance while editing. Re-applying the same
@@ -244,8 +248,6 @@ private class AppliedEditorState {
     var settings: EditorSettings? = null
     var settingsForLanguage: EditorSettings? = null
     var language: String? = null
-    var inlineHtml: Boolean = false
-    var languageInlineHtml: Boolean = false
     var content: Content? = null
     var scrollX: Int? = null
     var scrollY: Int? = null

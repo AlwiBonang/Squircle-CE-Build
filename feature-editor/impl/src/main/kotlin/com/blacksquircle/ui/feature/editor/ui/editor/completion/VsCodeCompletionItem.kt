@@ -21,6 +21,8 @@ import io.github.rosemoe.sora.lang.completion.CompletionItemKind
 import io.github.rosemoe.sora.lang.completion.snippet.parser.CodeSnippetParser
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.widget.CodeEditor
+import io.github.rosemoe.sora.widget.component.EditorAutoCompletion
+import io.github.rosemoe.sora.widget.getComponent
 
 /**
  * Completion item that carries the [Suggestion] it was created from.
@@ -44,6 +46,11 @@ internal class VsCodeCompletionItem(
 
     override fun performCompletion(editor: CodeEditor, text: Content, line: Int, column: Int) {
         val start = (column - prefixLength).coerceAtLeast(0)
+        val separator = suggestion.pathSeparator
+        if (separator != null) {
+            completePath(editor, text, line, start, column, separator)
+            return
+        }
         if (!suggestion.isSnippet) {
             text.replace(line, start, line, column, suggestion.insertText)
             return
@@ -66,12 +73,37 @@ internal class VsCodeCompletionItem(
         editor.snippetController.startSnippet(startIndex, snippet, selected)
     }
 
+    /**
+     * Path items replace the whole segment under the cursor (not just what was typed), so completing in the middle
+     * of a path doesn't leave the old tail behind, and a directory swallows the separator that already follows it.
+     * Directories reopen the list so the user can keep walking down the tree.
+     */
+    private fun completePath(editor: CodeEditor, text: Content, line: Int, start: Int, column: Int, separator: Char) {
+        val end = PathEdit.replacementEnd(text.getLineString(line), column, separator, suggestion.retrigger)
+        val insert = suggestion.insertText
+        text.replace(line, start, line, end, insert)
+        if (end > column) {
+            editor.setSelection(line, start + insert.length)
+        }
+        if (suggestion.retrigger) {
+            // Sora hides the popup right after this call returns; ask again once it has.
+            editor.postDelayedInLifecycle({
+                editor.getComponent<EditorAutoCompletion>().requireCompletion()
+            }, RETRIGGER_DELAY_MS)
+        }
+    }
+
     /** Continuation lines of a snippet follow the indentation of the line it is inserted on. */
     private fun adaptIndentation(editor: CodeEditor, text: Content, line: Int, body: String): String {
         val current = text.getLineString(line)
         val indent = current.takeWhile { it == ' ' || it == '\t' }
         val unit = if (editor.editorLanguage.useTab()) "\t" else " ".repeat(editor.tabWidth)
         return body.replace("\t", unit).replace("\n", "\n$indent")
+    }
+
+    private companion object {
+        /** Longer than Sora's `cancelCompletionNs` (70 ms), or the request would be dropped as a duplicate. */
+        const val RETRIGGER_DELAY_MS = 100L
     }
 }
 
@@ -101,6 +133,11 @@ internal fun SuggestKind.toSora(): CompletionItemKind = when (this) {
     SuggestKind.REFERENCE -> CompletionItemKind.Reference
     SuggestKind.FOLDER -> CompletionItemKind.Folder
     SuggestKind.TYPE_PARAMETER -> CompletionItemKind.TypeParameter
+    SuggestKind.FILE_CODE,
+    SuggestKind.FILE_MEDIA,
+    SuggestKind.FILE_PDF,
+    SuggestKind.FILE_ZIP,
+    SuggestKind.FILE_BINARY -> CompletionItemKind.File
 }
 
 /** Used to draw icons for items that were not produced by this package (other languages). */

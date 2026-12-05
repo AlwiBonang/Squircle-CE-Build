@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +62,8 @@ import com.blacksquircle.ui.ds.scaffold.ScaffoldSuite
 import com.blacksquircle.ui.feature.editor.R
 import com.blacksquircle.ui.feature.editor.domain.model.DocumentModel
 import com.blacksquircle.ui.feature.editor.internal.EditorComponent
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.DocumentLocation
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
 import com.blacksquircle.ui.feature.editor.ui.editor.compose.CodeEditor
 import com.blacksquircle.ui.feature.editor.ui.editor.compose.DocumentTabLayout
 import com.blacksquircle.ui.feature.editor.ui.editor.compose.EditorToolbar
@@ -94,11 +97,14 @@ internal fun EditorScreen(
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val tabsState = rememberLazyListState()
     val viewState by viewModel.viewState.collectAsStateWithLifecycle()
+    val appContext = LocalContext.current
+    val pathCompletion = remember { EditorComponent.buildOrGet(appContext).pathCompletionService() }
 
     EditorScreen(
         viewState = viewState,
         drawerState = drawerState,
         tabsState = tabsState,
+        pathCompletion = pathCompletion,
         editorController = editorController,
         onDrawerClicked = {
             scope.launch {
@@ -259,6 +265,7 @@ private fun EditorScreen(
     editorController: EditorController,
     drawerState: DrawerState,
     tabsState: LazyListState,
+    pathCompletion: PathCompletionService? = null,
     onDrawerClicked: () -> Unit = {},
     onNewFileClicked: () -> Unit = {},
     onOpenFileClicked: () -> Unit = {},
@@ -415,6 +422,12 @@ private fun EditorScreen(
                         controller = editorController,
                         scrollX = currentDocument.document.scrollX,
                         scrollY = currentDocument.document.scrollY,
+                        documentLocation = DocumentLocation(
+                            fileUri = currentDocument.document.fileUri,
+                            filesystemUuid = currentDocument.document.filesystemUuid,
+                            gitRepository = currentDocument.document.gitRepository,
+                        ),
+                        pathCompletion = pathCompletion,
                         onContentChanged = onContentChanged,
                         onShortcutPressed = onShortcutPressed,
                         modifier = Modifier.fillMaxSize(),

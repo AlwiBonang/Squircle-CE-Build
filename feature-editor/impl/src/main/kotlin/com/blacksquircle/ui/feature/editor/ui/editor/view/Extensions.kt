@@ -18,12 +18,13 @@ package com.blacksquircle.ui.feature.editor.ui.editor.view
 
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionContributor
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathContextDetector
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
-import com.blacksquircle.ui.treesitter.php.PhpHtmlLanguage
-import com.blacksquircle.ui.treesitter.php.PhpLanguageSpec
-import com.blacksquircle.ui.treesitter.php.TsPhpLanguage
 import io.github.rosemoe.sora.lang.EmptyLanguage
 import io.github.rosemoe.sora.lang.Language
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage
@@ -81,70 +82,46 @@ internal fun CodeEditor.endOfLine() {
     moveOrExtendSelection(SelectionMovement.LINE_END, false)
 }
 
-/** True when a PHP file mixes in HTML (a template), which tree-sitter PHP can't highlight. */
-internal fun CharSequence.hasInlineHtml(): Boolean {
-    val head = if (length > 200_000) subSequence(0, 200_000) else this
-    return INLINE_HTML.containsMatchIn(head)
-}
-
-private val INLINE_HTML = Regex("""\?>\s*<[a-zA-Z!/]|^\s*<[a-zA-Z!]""")
-
 internal fun CodeEditor.createFromRegistry(
     language: String,
-    preferTextMate: Boolean = false,
     codeCompletion: Boolean,
     autoIndentation: Boolean,
     autoClosePairs: Boolean,
     useTab: Boolean,
     tabSize: Int,
+    pathCompletion: PathSuggestSource? = null,
 ): Language {
     return try {
         if (language == LanguageScope.TEXT) {
             return EmptyLanguage()
         }
         val editor = this
-        val grammarScope = if (language == LanguageScope.PHP && preferTextMate) {
-            LanguageScope.PHP_HTML
-        } else {
-            language
-        }
-        val textMate = (runCatching { TextMateLanguage.create(grammarScope, codeCompletion) }
-            .getOrNull() ?: TextMateLanguage.create(language, codeCompletion)).apply {
+        TextMateLanguage.create(language, codeCompletion).apply {
             this.tabSize = tabSize
             newlineHandler.isEnabled = autoIndentation
             symbolPairs.setEnabled(autoClosePairs)
             useTab(useTab)
 
-            ScriptProviders.create(editor.context, language)?.let { provider ->
+            val manualTrigger = {
+                (editor.getComponent<EditorAutoCompletion>() as? VsCodeAutoCompletion)?.manualTrigger == true
+            }
+            val languageCompletion = ScriptProviders.create(editor.context, language)
+                ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
+
+            // File paths are offered on top of whatever the language already completes.
+            if (pathCompletion != null && codeCompletion && PathContextDetector.supports(language)) {
                 setCompletionContributor(
-                    VsCodeCompletionContributor(provider) {
-                        (editor.getComponent<EditorAutoCompletion>() as? VsCodeAutoCompletion)
-                            ?.manualTrigger == true
-                    },
+                    PathCompletionContributor(
+                        scope = language,
+                        paths = pathCompletion,
+                        manualTrigger = manualTrigger,
+                        next = languageCompletion ?: IdentifierCompletionContributor(this),
+                    ),
                 )
+            } else if (languageCompletion != null) {
+                setCompletionContributor(languageCompletion)
             }
         }
-        if (language == LanguageScope.PHP && !preferTextMate) {
-            // Tree-sitter highlighting/folding for PHP; TextMate stays as the delegate for
-            // completion and indentation, and as the fallback if the native grammar can't load.
-            val spec = PhpLanguageSpec.create(context)
-            if (spec != null) {
-                return TsPhpLanguage(spec, textMate)
-            }
-            val reason = PhpLanguageSpec.lastError.orEmpty()
-            runCatching {
-                val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
-                clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("tree-sitter error", reason))
-            }
-            context.showToast(text = "Tree-sitter PHP gagal (error disalin ke clipboard): $reason")
-        }
-        if (language == LanguageScope.PHP && preferTextMate) {
-            // PHP + HTML template: TextMate colors, tree-sitter only reports syntax errors.
-            PhpLanguageSpec.create(context)?.let { spec ->
-                return PhpHtmlLanguage(textMate, spec)
-            }
-        }
-        textMate
     } catch (e: Exception) {
         context.showToast(text = "Couldn't load grammar from registry: ${e.message}")
         EmptyLanguage()

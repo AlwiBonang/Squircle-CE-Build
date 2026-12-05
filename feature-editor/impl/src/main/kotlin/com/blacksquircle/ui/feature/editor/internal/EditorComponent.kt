@@ -24,6 +24,7 @@ import com.blacksquircle.ui.feature.editor.api.internal.provideEditorApi
 import com.blacksquircle.ui.feature.editor.ui.closefile.CloseFileViewModel
 import com.blacksquircle.ui.feature.editor.ui.confirmexit.ConfirmExitViewModel
 import com.blacksquircle.ui.feature.editor.ui.editor.EditorViewModel
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
 import com.blacksquircle.ui.feature.editor.ui.forcesyntax.ForceSyntaxViewModel
 import com.blacksquircle.ui.feature.editor.ui.gotoline.GoToLineViewModel
 import com.blacksquircle.ui.feature.editor.ui.insertcolor.InsertColorViewModel
@@ -58,6 +59,8 @@ import dagger.Component
     ]
 )
 internal interface EditorComponent {
+
+    fun pathCompletionService(): PathCompletionService
 
     fun inject(factory: EditorViewModel.Factory)
     fun inject(factory: CloseFileViewModel.Factory)

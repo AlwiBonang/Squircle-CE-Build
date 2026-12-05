@@ -29,8 +29,16 @@ interface EditorInteractor {
     val recentFiles: StateFlow<List<FileModel>>
     val outline: StateFlow<List<EditorOutlineItem>>
 
+    /** Root of the workspace shown in the file explorer. Path autocomplete never looks outside of it. */
+    val workspaceRoot: StateFlow<FileModel?>
+
+    /** Bumped every time files were created, renamed, deleted, moved, extracted... through the explorer. */
+    val filesRevision: StateFlow<Long>
+
     fun recordOpenedFile(fileModel: FileModel)
     fun updateOutline(items: List<EditorOutlineItem>)
+    fun updateWorkspaceRoot(root: FileModel?)
+    fun notifyFilesChanged()
 
     suspend fun openFile(fileModel: FileModel)
     suspend fun openFileUri(fileUri: Uri)

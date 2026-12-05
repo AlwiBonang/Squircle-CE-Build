@@ -55,4 +55,31 @@ class EditorInteractorImplTest {
         val event = EditorApiEvent.OpenFileUri(fileUri)
         assertEquals(event, editorInteractor.eventBus.first())
     }
+
+    @Test
+    fun `When workspace root updated Then root is exposed and revision bumped`() {
+        // Given
+        val root = mockk<FileModel>()
+        val before = editorInteractor.filesRevision.value
+
+        // When
+        editorInteractor.updateWorkspaceRoot(root)
+
+        // Then
+        assertEquals(root, editorInteractor.workspaceRoot.value)
+        assertEquals(before + 1, editorInteractor.filesRevision.value)
+    }
+
+    @Test
+    fun `When files changed Then revision is bumped`() {
+        // Given
+        val before = editorInteractor.filesRevision.value
+
+        // When
+        editorInteractor.notifyFilesChanged()
+        editorInteractor.notifyFilesChanged()
+
+        // Then
+        assertEquals(before + 2, editorInteractor.filesRevision.value)
+    }
 }

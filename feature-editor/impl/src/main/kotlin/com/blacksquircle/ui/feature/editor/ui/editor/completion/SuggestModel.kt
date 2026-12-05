@@ -51,7 +51,14 @@ internal enum class SuggestKind(val glyph: Int, val tone: IconTone) {
     FILE(0xeb60, IconTone.DEFAULT),                 // symbol-file
     REFERENCE(0xeb63, IconTone.DEFAULT),            // symbol-misc
     FOLDER(0xea83, IconTone.DEFAULT),               // folder
-    TYPE_PARAMETER(0xea92, IconTone.DEFAULT);       // symbol-parameter
+    TYPE_PARAMETER(0xea92, IconTone.DEFAULT),       // symbol-parameter
+
+    // File flavours used by path completion (same font, same colours as the kinds above).
+    FILE_CODE(0xeae9, IconTone.DEFAULT),            // file-code
+    FILE_MEDIA(0xeaea, IconTone.DEFAULT),           // file-media
+    FILE_PDF(0xeaeb, IconTone.DEFAULT),             // file-pdf
+    FILE_ZIP(0xeaef, IconTone.DEFAULT),             // file-zip
+    FILE_BINARY(0xeae8, IconTone.DEFAULT);          // file-binary
 
     val glyphString: String get() = String(Character.toChars(glyph))
 }
@@ -73,6 +80,13 @@ internal class Suggestion(
     val sortText: String? = null,
     val filterText: String? = null,
     val deprecated: Boolean = false,
+    /**
+     * Set for path suggestions: the separator of the path that is being completed (`/` or `.`).
+     * Accepting such an item also replaces the rest of the path segment after the cursor.
+     */
+    val pathSeparator: Char? = null,
+    /** Reopen the suggest widget after the item was accepted (directories: keep navigating). */
+    val retrigger: Boolean = false,
 )
 
 /** A raw entry of the bundled completion data (or a symbol found in the edited document). */
