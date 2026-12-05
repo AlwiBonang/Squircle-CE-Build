@@ -51,7 +51,7 @@
       "patterns": [
         {
           "match": "(\\$)this\\b",
-          "name": "variable.language.this.php",
+          "name": "meta.pseudo-variable.php",
           "captures": {
             "1": {
               "name": "punctuation.definition.variable.php"

@@ -23,7 +23,7 @@ private val CAPTURE_SCOPES = mapOf(
     "constant" to listOf("constant.other.php"),
     "constant.builtin" to listOf("constant.language.php"),
     "variable" to listOf("variable.other.property.php"),
-    "variable.builtin" to listOf("variable.language.this.php"),
+    "variable.builtin" to emptyList<String>(), // $this: no theme rule applies, so it keeps the plain text color
     "function" to listOf("meta.function-call.php", "entity.name.function.php"),
     "function.method" to listOf("meta.function-call.php", "entity.name.function.php"),
     "function.builtin" to listOf("support.function.php"),
