@@ -6,26 +6,29 @@ import org.eclipse.tm4e.core.internal.grammar.ScopeStack
 import org.eclipse.tm4e.core.internal.theme.FontStyle
 import org.eclipse.tm4e.core.internal.theme.Theme
 
-/** Highlight capture -> TextMate scope used to look the color up in the active editor theme. */
+/**
+ * Highlight capture -> scope stack emitted by the TextMate PHP grammar, so the same theme rules
+ * (and therefore the same colors) apply as when the file is highlighted with TextMate.
+ */
 private val CAPTURE_SCOPES = mapOf(
-    "keyword" to "keyword.control",
-    "tag" to "punctuation.section.embedded",
-    "module" to "entity.name.namespace",
-    "type" to "entity.name.type.class",
-    "type.builtin" to "support.type",
-    "constructor" to "entity.name.type.class",
-    "constant" to "variable.other.constant",
-    "constant.builtin" to "constant.language",
-    "variable" to "variable.other",
-    "variable.builtin" to "variable.language",
-    "function" to "entity.name.function",
-    "function.method" to "entity.name.function",
-    "function.builtin" to "support.function",
-    "property" to "variable.other.property",
-    "string" to "string.quoted",
-    "number" to "constant.numeric",
-    "operator" to "keyword.operator",
-    "comment" to "comment.line",
+    "keyword" to listOf("keyword.control.php"),
+    "tag" to listOf("punctuation.section.embedded.begin.php"),
+    "module" to listOf("entity.name.type.namespace.php"),
+    "type" to listOf("entity.name.type.class.php"),
+    "type.builtin" to listOf("storage.type.php"),
+    "constructor" to listOf("entity.name.type.class.php"),
+    "constant" to listOf("constant.other.php"),
+    "constant.builtin" to listOf("constant.language.php"),
+    "variable" to listOf("variable.other.php"),
+    "variable.builtin" to listOf("variable.language.php"),
+    "function" to listOf("meta.function-call.php", "entity.name.function.php"),
+    "function.method" to listOf("meta.function-call.php", "entity.name.function.php"),
+    "function.builtin" to listOf("support.function.php"),
+    "property" to listOf("variable.other.property.php"),
+    "string" to listOf("string.quoted.single.php"),
+    "number" to listOf("constant.numeric.decimal.php"),
+    "operator" to listOf("keyword.operator.assignment.php"),
+    "comment" to listOf("comment.line.double-slash.php"),
 )
 
 /**
@@ -36,13 +39,15 @@ private val CAPTURE_SCOPES = mapOf(
  */
 internal fun TsThemeBuilder.applyPhpTheme(theme: Theme?) {
     if (theme == null) return
-    for ((capture, scope) in CAPTURE_SCOPES) {
-        val attrs = theme.match(ScopeStack.from("source.php", scope)) ?: continue
+    for ((capture, scopes) in CAPTURE_SCOPES) {
+        val attrs = theme.match(ScopeStack.from(listOf("source.php") + scopes)) ?: continue
+        // FontStyle.NotSet is -1 (all bits set), which must not be read as "bold + italic"
+        val fontStyle = attrs.fontStyle.takeIf { it > 0 } ?: 0
         val style = TextStyle.makeStyle(
             attrs.foregroundId + 255,
             0,
-            (attrs.fontStyle and FontStyle.Bold) != 0,
-            (attrs.fontStyle and FontStyle.Italic) != 0,
+            (fontStyle and FontStyle.Bold) != 0,
+            (fontStyle and FontStyle.Italic) != 0,
             false,
         )
         style applyTo capture
