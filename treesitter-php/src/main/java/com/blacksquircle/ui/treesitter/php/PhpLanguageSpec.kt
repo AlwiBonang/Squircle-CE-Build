@@ -36,6 +36,8 @@ class PhpLanguageSpec private constructor(
          */
         fun create(context: Context): PhpLanguageSpec? {
             return try {
+                // android-tree-sitter's own JNI library must be loaded before any TSQuery/TSParser is created
+                System.loadLibrary("android-tree-sitter")
                 val language = TSLanguagePhp.getInstance()
                 if (language == null) {
                     lastError = "native: ${TSLanguagePhp.getError()}"
