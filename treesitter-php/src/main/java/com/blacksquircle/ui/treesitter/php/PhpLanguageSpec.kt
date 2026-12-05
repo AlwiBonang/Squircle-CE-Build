@@ -24,6 +24,10 @@ class PhpLanguageSpec private constructor(
 
     companion object {
 
+        /** Reason the last [create] call returned null (for diagnostics). */
+        @Volatile
+        var lastError: String? = null
+
         private const val QUERIES = "tree-sitter-queries/php"
 
         /**
@@ -32,7 +36,11 @@ class PhpLanguageSpec private constructor(
          */
         fun create(context: Context): PhpLanguageSpec? {
             return try {
-                val language = TSLanguagePhp.getInstance() ?: return null
+                val language = TSLanguagePhp.getInstance()
+                if (language == null) {
+                    lastError = "native: ${TSLanguagePhp.getError()}"
+                    return null
+                }
                 fun asset(name: String): String {
                     return context.assets.open("$QUERIES/$name").bufferedReader().use { it.readText() }
                 }
@@ -46,6 +54,7 @@ class PhpLanguageSpec private constructor(
                     }.getOrNull(),
                 )
             } catch (e: Throwable) {
+                lastError = "${e.javaClass.simpleName}: ${e.message}"
                 null
             }
         }

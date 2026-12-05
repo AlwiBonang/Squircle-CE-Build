@@ -9,6 +9,7 @@ public final class TSLanguagePhp {
 
     private static TSLanguage instance;
     private static boolean failed;
+    private static String error;
 
     private TSLanguagePhp() {
     }
@@ -23,9 +24,15 @@ public final class TSLanguagePhp {
                 instance = TSLanguage.create("php", nativeLanguage());
             } catch (Throwable e) {
                 failed = true;
+                error = e.getClass().getSimpleName() + ": " + e.getMessage();
             }
         }
         return instance;
+    }
+
+    /** @return why the native grammar couldn't be loaded, or {@code null}. */
+    public static synchronized String getError() {
+        return error;
     }
 
     private static native long nativeLanguage();
