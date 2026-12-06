@@ -21,8 +21,10 @@ import android.net.Uri
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
+import com.blacksquircle.ui.feature.themes.api.model.ImportedTheme
 import com.blacksquircle.ui.feature.themes.data.mapper.ThemeMapper
 import com.blacksquircle.ui.feature.themes.data.model.AssetsTheme
+import com.blacksquircle.ui.feature.themes.domain.model.ColorModel
 import com.blacksquircle.ui.feature.themes.domain.model.ThemeModel
 import com.blacksquircle.ui.feature.themes.domain.repository.ThemeRepository
 import kotlinx.coroutines.withContext
@@ -37,25 +39,7 @@ internal class ThemeRepositoryImpl(
         return withContext(dispatcherProvider.io()) {
             val builtIn = AssetsTheme.entries
                 .map(ThemeMapper::toModel)
-            val imported = themeInteractor.loadImportedThemes().map { item ->
-                ThemeModel(
-                    uuid = item.id,
-                    name = item.name,
-                    author = item.author,
-                    colors = com.blacksquircle.ui.feature.themes.domain.model.ColorModel(
-                        textColor = item.textColor,
-                        backgroundColor = item.backgroundColor,
-                        numberColor = item.numberColor,
-                        operatorColor = item.operatorColor,
-                        keywordColor = item.keywordColor,
-                        variableColor = item.variableColor,
-                        functionColor = item.functionColor,
-                        stringColor = item.stringColor,
-                        commentColor = item.commentColor,
-                    ),
-                    isExternal = true,
-                )
-            }
+            val imported = themeInteractor.loadImportedThemes().map { toModel(it) }
             (builtIn + imported).filter { it.name.contains(query, ignoreCase = true) }
         }
     }
@@ -71,26 +55,9 @@ internal class ThemeRepositoryImpl(
         }
     }
 
-    override suspend fun importTheme(uri: Uri): ThemeModel {
+    override suspend fun importThemes(uri: Uri): List<ThemeModel> {
         return withContext(dispatcherProvider.io()) {
-            val imported = themeInteractor.importTheme(uri)
-            ThemeModel(
-                uuid = imported.id,
-                name = imported.name,
-                author = imported.author,
-                colors = com.blacksquircle.ui.feature.themes.domain.model.ColorModel(
-                    textColor = imported.textColor,
-                    backgroundColor = imported.backgroundColor,
-                    numberColor = imported.numberColor,
-                    operatorColor = imported.operatorColor,
-                    keywordColor = imported.keywordColor,
-                    variableColor = imported.variableColor,
-                    functionColor = imported.functionColor,
-                    stringColor = imported.stringColor,
-                    commentColor = imported.commentColor,
-                ),
-                isExternal = true,
-            )
+            themeInteractor.importThemes(uri).map { toModel(it) }
         }
     }
 
@@ -99,5 +66,25 @@ internal class ThemeRepositoryImpl(
             themeInteractor.loadTheme(themeModel.uuid)
             settingsManager.editorTheme = themeModel.uuid
         }
+    }
+
+    private fun toModel(imported: ImportedTheme): ThemeModel {
+        return ThemeModel(
+            uuid = imported.id,
+            name = imported.name,
+            author = imported.author,
+            colors = ColorModel(
+                textColor = imported.textColor,
+                backgroundColor = imported.backgroundColor,
+                numberColor = imported.numberColor,
+                operatorColor = imported.operatorColor,
+                keywordColor = imported.keywordColor,
+                variableColor = imported.variableColor,
+                functionColor = imported.functionColor,
+                stringColor = imported.stringColor,
+                commentColor = imported.commentColor,
+            ),
+            isExternal = true,
+        )
     }
 }

@@ -88,7 +88,7 @@ internal class ThemesMiddleware @Inject constructor(
         return actions.filterIsInstance<ThemesAction.UiAction.OnImportTheme>()
             .map { action ->
                 ThemesAction.CommandAction.ThemeImported(
-                    themeRepository.importTheme(action.uri)
+                    themeRepository.importThemes(action.uri)
                 )
             }.catch<ThemesAction> {
                 emit(ThemesAction.Error(it))

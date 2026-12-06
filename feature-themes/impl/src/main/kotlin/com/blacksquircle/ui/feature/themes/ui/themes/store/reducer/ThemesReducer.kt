@@ -81,11 +81,19 @@ internal class ThemesReducer @Inject constructor(
             is ThemesAction.CommandAction.ThemeImported -> {
                 state {
                     copy(
-                        themes = (themes + action.theme).distinctBy { it.uuid },
+                        themes = (themes + action.themes).distinctBy { it.uuid },
                         isLoading = false,
                     )
                 }
-                event(ThemesEvent.Toast("Theme '${action.theme.name}' imported"))
+                event(
+                    ThemesEvent.Toast(
+                        if (action.themes.size == 1) {
+                            "Theme '${action.themes.first().name}' imported"
+                        } else {
+                            "${action.themes.size} themes imported"
+                        }
+                    )
+                )
             }
 
             is ThemesAction.CommandAction.ThemeSelected -> {

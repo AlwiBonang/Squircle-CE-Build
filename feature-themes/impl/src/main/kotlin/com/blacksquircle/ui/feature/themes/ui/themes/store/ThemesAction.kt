@@ -47,7 +47,7 @@ internal sealed interface ThemesAction : MVIAction {
         ) : CommandAction
 
         data class ThemeSelected(val theme: ThemeModel) : CommandAction
-        data class ThemeImported(val theme: ThemeModel) : CommandAction
+        data class ThemeImported(val themes: List<ThemeModel>) : CommandAction
         data class ThemeRemoved(val theme: ThemeModel, val selectedUuid: String) : CommandAction
     }
 }

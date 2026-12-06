@@ -22,7 +22,7 @@ import com.blacksquircle.ui.feature.themes.api.model.ImportedTheme
 
 interface ThemeInteractor {
     suspend fun loadTheme(themeId: String): ColorScheme
-    suspend fun importTheme(uri: Uri): ImportedTheme
+    suspend fun importThemes(uri: Uri): List<ImportedTheme>
     suspend fun loadImportedThemes(): List<ImportedTheme>
     suspend fun removeImportedTheme(themeId: String)
 }

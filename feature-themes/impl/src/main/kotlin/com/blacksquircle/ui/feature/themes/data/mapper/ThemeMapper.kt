@@ -50,27 +50,27 @@ internal object ThemeMapper {
         return ColorScheme(
             type = ThemeType.of(externalTheme.type.orEmpty()),
             colorPrimary = externalTheme.colors?.colorPrimary?.let(Color::parseColor),
-            colorOutline = externalTheme.colors?.colorOutline.let(Color::parseColor),
+            colorOutline = externalTheme.colors?.colorOutline?.let(Color::parseColor),
             colorBackgroundPrimary =
-                externalTheme.colors?.colorBackgroundPrimary.let(Color::parseColor),
+                externalTheme.colors?.colorBackgroundPrimary?.let(Color::parseColor),
             colorBackgroundSecondary =
-                externalTheme.colors?.colorBackgroundSecondary.let(Color::parseColor),
+                externalTheme.colors?.colorBackgroundSecondary?.let(Color::parseColor),
             colorBackgroundTertiary =
-                externalTheme.colors?.colorBackgroundTertiary.let(Color::parseColor),
+                externalTheme.colors?.colorBackgroundTertiary?.let(Color::parseColor),
             colorTextAndIconPrimary =
-                externalTheme.colors?.colorTextAndIconPrimary.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconPrimary?.let(Color::parseColor),
             colorTextAndIconPrimaryInverse =
-                externalTheme.colors?.colorTextAndIconPrimaryInverse.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconPrimaryInverse?.let(Color::parseColor),
             colorTextAndIconSecondary =
-                externalTheme.colors?.colorTextAndIconSecondary.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconSecondary?.let(Color::parseColor),
             colorTextAndIconDisabled =
-                externalTheme.colors?.colorTextAndIconDisabled.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconDisabled?.let(Color::parseColor),
             colorTextAndIconAdditional =
-                externalTheme.colors?.colorTextAndIconAdditional.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconAdditional?.let(Color::parseColor),
             colorTextAndIconSuccess =
-                externalTheme.colors?.colorTextAndIconSuccess.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconSuccess?.let(Color::parseColor),
             colorTextAndIconError =
-                externalTheme.colors?.colorTextAndIconError.let(Color::parseColor),
+                externalTheme.colors?.colorTextAndIconError?.let(Color::parseColor),
         )
     }
 }

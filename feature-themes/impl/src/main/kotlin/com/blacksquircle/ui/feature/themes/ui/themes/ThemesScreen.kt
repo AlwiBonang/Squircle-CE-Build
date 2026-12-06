@@ -103,7 +103,7 @@ internal fun ThemesScreen(
         onSelectClicked = { viewModel.dispatch(ThemesAction.UiAction.OnSelectClicked(it)) },
         onRemoveClicked = { viewModel.dispatch(ThemesAction.UiAction.OnRemoveClicked(it)) },
         onImportClicked = {
-            openFileContract.launch(arrayOf(MimeType.JSON))
+            openFileContract.launch(arrayOf(MimeType.ANY))
         },
     )
 

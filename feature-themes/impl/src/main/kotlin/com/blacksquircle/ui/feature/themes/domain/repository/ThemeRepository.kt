@@ -24,7 +24,7 @@ internal interface ThemeRepository {
 
     suspend fun loadThemes(query: String): List<ThemeModel>
 
-    suspend fun importTheme(uri: Uri): ThemeModel
+    suspend fun importThemes(uri: Uri): List<ThemeModel>
     suspend fun removeTheme(themeModel: ThemeModel)
     suspend fun selectTheme(themeModel: ThemeModel)
 }

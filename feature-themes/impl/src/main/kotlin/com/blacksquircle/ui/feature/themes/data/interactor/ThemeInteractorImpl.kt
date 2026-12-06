@@ -18,7 +18,6 @@ package com.blacksquircle.ui.feature.themes.data.interactor
 
 import android.content.Context
 import android.net.Uri
-import android.graphics.Color
 import com.blacksquircle.ui.core.contract.FileType
 import com.blacksquircle.ui.core.files.Directories
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
@@ -26,19 +25,17 @@ import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
 import com.blacksquircle.ui.feature.themes.api.model.ColorScheme
 import com.blacksquircle.ui.feature.themes.api.model.ImportedTheme
 import com.blacksquircle.ui.feature.themes.data.mapper.ThemeMapper
+import com.blacksquircle.ui.feature.themes.data.mapper.VsCodeThemeConverter
+import com.blacksquircle.ui.feature.themes.data.mapper.VsixThemeReader
 import com.blacksquircle.ui.feature.themes.data.model.AssetsTheme
 import com.blacksquircle.ui.feature.themes.data.model.ExternalTheme
 import io.github.rosemoe.sora.langs.textmate.registry.ThemeRegistry
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromStream
 import org.eclipse.tm4e.core.registry.IThemeSource
+import java.io.BufferedInputStream
 import java.io.File
 
 @OptIn(ExperimentalSerializationApi::class)
@@ -74,6 +71,7 @@ internal class ThemeInteractorImpl(
             /** Couldn't find in assets, look in [themesDir] */
             val themeFile = File(themesDir, themeId + FileType.JSON)
             if (themeFile.exists()) {
+                readConvertedThemeFile(themeFile)
                 val themeSource = IThemeSource.fromFile(themeFile)
                 themeRegistry.loadTheme(themeSource, true)
 
@@ -87,84 +85,75 @@ internal class ThemeInteractorImpl(
     }
 
 
-    override suspend fun importTheme(uri: Uri): ImportedTheme {
+    /**
+     * Imports a VS Code extension package (`.vsix`) with all of its color themes.
+     * A single VS Code theme `.json` is still accepted as a fallback.
+     */
+    override suspend fun importThemes(uri: Uri): List<ImportedTheme> {
         return withContext(dispatcherProvider.io()) {
-            val source = context.contentResolver.openInputStream(uri)
+            val failures = ArrayList<String>()
+            val stream = context.contentResolver.openInputStream(uri)
+                ?.let { BufferedInputStream(it) }
                 ?: throw IllegalArgumentException("Unable to open theme file")
-            val raw = source.bufferedReader().use { it.readText() }
-            val root = jsonParser.parseToJsonElement(raw).jsonObject
-            val name = root["name"]?.jsonPrimitive?.contentOrNull?.trim()
-                ?.takeIf { it.isNotEmpty() }
-                ?: throw IllegalArgumentException("Theme name is missing")
-            val type = root["type"]?.jsonPrimitive?.contentOrNull
-                ?: throw IllegalArgumentException("Theme type is missing")
-            require(type.equals("dark", true) || type.equals("light", true)) {
-                "Theme type must be dark or light"
-            }
-            val colors = root["colors"]?.jsonObject
-                ?: throw IllegalArgumentException("Theme colors are missing")
-            val tokenColors = root["tokenColors"]?.jsonArray
-                ?: throw IllegalArgumentException("Theme tokenColors are missing")
 
-            val safeName = name.replace(Regex("[^A-Za-z0-9._ -]"), "")
-                .trim().replace(Regex("\\s+"), "_")
-                .take(60)
-                .ifBlank { throw IllegalArgumentException("Invalid theme name") }
-            val id = safeName
-            val destination = File(themesDir, id + FileType.JSON)
-            val existing = loadImportedThemesInternal()
-            require(existing.none { it.name.equals(name, ignoreCase = true) }) {
-                "A theme named '$name' is already installed"
-            }
-            require(!AssetsTheme.entries.any { it.themeName.equals(name, ignoreCase = true) }) {
-                "A built-in theme named '$name' already exists"
-            }
-            require(!destination.exists()) { "Theme file already exists" }
-            require(AssetsTheme.find(id) == null) { "A theme with this identifier already exists" }
-
-            // Validate every color value before persisting the original theme JSON.
-            fun color(key: String, fallback: Int): Int {
-                val value = colors[key]?.jsonPrimitive?.contentOrNull ?: return fallback
-                return try { Color.parseColor(value) } catch (_: Exception) {
-                    throw IllegalArgumentException("Invalid color value for $key")
-                }
-            }
-            fun tokenColor(scope: String, fallback: Int): Int {
-                for (token in tokenColors) {
-                    val obj = token.jsonObject
-                    val scopes = obj["scope"]?.let { element ->
-                        runCatching { element.jsonArray.mapNotNull { it.jsonPrimitive.contentOrNull } }
-                            .getOrElse { listOfNotNull(element.jsonPrimitive.contentOrNull) }
-                    }.orEmpty()
-                    if (scopes.any { it.contains(scope, ignoreCase = true) }) {
-                        val value = obj["settings"]?.jsonObject
-                            ?.get("foreground")?.jsonPrimitive?.contentOrNull
-                        if (value != null) return try { Color.parseColor(value) } catch (_: Exception) {
-                            throw IllegalArgumentException("Invalid token color for $scope")
-                        }
+            val converted = stream.use { input ->
+                input.mark(2)
+                val header = ByteArray(2)
+                val read = input.read(header)
+                input.reset()
+                if (read == 2 && VsixThemeReader.isVsix(header)) {
+                    val content = VsixThemeReader.read(input)
+                    val results = content.themes.mapNotNull { theme ->
+                        runCatching { VsCodeThemeConverter.convert(theme.root) }
+                            .onFailure { error ->
+                                failures += "${theme.root["name"]}: ${error.message}"
+                            }
+                            .getOrNull()
                     }
+                    failures += content.failures
+                    results
+                } else {
+                    listOf(VsCodeThemeConverter.convert(input.bufferedReader().readText()))
                 }
-                return fallback
             }
-            val foreground = color("editor.foreground", Color.WHITE)
-            val background = color("editor.background", Color.BLACK)
-            val imported = ImportedTheme(
-                id = id,
-                name = name,
-                author = root["author"]?.jsonPrimitive?.contentOrNull ?: "Imported",
-                textColor = foreground,
-                backgroundColor = background,
-                numberColor = tokenColor("constant.numeric", color("editor.foreground", foreground)),
-                operatorColor = tokenColor("keyword.operator", foreground),
-                keywordColor = tokenColor("keyword", foreground),
-                variableColor = tokenColor("variable", foreground),
-                functionColor = tokenColor("entity.name.function", foreground),
-                stringColor = tokenColor("string", foreground),
-                commentColor = tokenColor("comment", foreground),
-            )
-            destination.writeText(raw)
+
+            val imported = ArrayList<ImportedTheme>()
+            for (theme in converted) {
+                try {
+                    imported += saveTheme(theme)
+                } catch (e: IllegalArgumentException) {
+                    failures += "${theme.name}: ${e.message}"
+                }
+            }
+            if (imported.isEmpty()) {
+                throw IllegalArgumentException(
+                    failures.firstOrNull() ?: "No themes found in this file"
+                )
+            }
             imported
         }
+    }
+
+    private fun saveTheme(converted: VsCodeThemeConverter.Result): ImportedTheme {
+        val name = converted.name
+        val id = name.replace(Regex("[^A-Za-z0-9._ -]"), "")
+            .trim().replace(Regex("\\s+"), "_")
+            .take(60)
+            .ifBlank { throw IllegalArgumentException("Invalid theme name") }
+        val destination = File(themesDir, id + FileType.JSON)
+        val existing = loadImportedThemesInternal()
+        require(existing.none { it.name.equals(name, ignoreCase = true) }) {
+            "A theme named '$name' is already installed"
+        }
+        require(!AssetsTheme.entries.any { it.themeName.equals(name, ignoreCase = true) }) {
+            "A built-in theme named '$name' already exists"
+        }
+        require(!destination.exists()) { "Theme file already exists" }
+        require(AssetsTheme.find(id) == null) { "A theme with this identifier already exists" }
+
+        themesDir.mkdirs()
+        destination.writeText(converted.json)
+        return converted.preview.copy(id = id)
     }
 
     override suspend fun loadImportedThemes(): List<ImportedTheme> =
@@ -175,45 +164,26 @@ internal class ThemeInteractorImpl(
             .orEmpty()
             .mapNotNull { file ->
                 runCatching {
-                    val root = jsonParser.parseToJsonElement(file.readText()).jsonObject
-                    val colors = root["colors"]?.jsonObject ?: return@runCatching null
-                    val tokens = root["tokenColors"]?.jsonArray ?: return@runCatching null
-                    val name = root["name"]?.jsonPrimitive?.contentOrNull ?: file.nameWithoutExtension
-                    // Reuse the same importer validation/mapping without writing the file.
-                    fun parseColor(value: String?, fallback: Int) =
-                        value?.let { runCatching { Color.parseColor(it) }.getOrNull() } ?: fallback
-                    fun tokenColor(scope: String, fallback: Int): Int {
-                        for (token in tokens) {
-                            val obj = token.jsonObject
-                            val scopes = obj["scope"]?.let { element ->
-                                runCatching { element.jsonArray.mapNotNull { it.jsonPrimitive.contentOrNull } }
-                                    .getOrElse { listOfNotNull(element.jsonPrimitive.contentOrNull) }
-                            }.orEmpty()
-                            if (scopes.any { it.contains(scope, true) }) {
-                                val value = obj["settings"]?.jsonObject?.get("foreground")
-                                    ?.jsonPrimitive?.contentOrNull
-                                return parseColor(value, fallback)
-                            }
-                        }
-                        return fallback
-                    }
-                    val fg = parseColor(colors["editor.foreground"]?.jsonPrimitive?.contentOrNull, Color.WHITE)
-                    val bg = parseColor(colors["editor.background"]?.jsonPrimitive?.contentOrNull, Color.BLACK)
-                    ImportedTheme(
+                    val root = VsCodeThemeConverter.parseRoot(readConvertedThemeFile(file))
+                    VsCodeThemeConverter.toImportedTheme(
                         id = file.nameWithoutExtension,
-                        name = name,
-                        author = root["author"]?.jsonPrimitive?.contentOrNull ?: "Imported",
-                        textColor = fg, backgroundColor = bg,
-                        numberColor = tokenColor("constant.numeric", fg),
-                        operatorColor = tokenColor("keyword.operator", fg),
-                        keywordColor = tokenColor("keyword", fg),
-                        variableColor = tokenColor("variable", fg),
-                        functionColor = tokenColor("entity.name.function", fg),
-                        stringColor = tokenColor("string", fg),
-                        commentColor = tokenColor("comment", fg),
+                        root = root,
+                        fileName = file.nameWithoutExtension,
                     )
                 }.getOrNull()
             }
+    }
+
+    /**
+     * Earlier builds stored VS Code files as-is. Convert such a file once, in place, so that
+     * both the app UI (global.*) and the editor (editor.*) get their colors.
+     */
+    private fun readConvertedThemeFile(file: File): String {
+        val raw = file.readText()
+        if (VsCodeThemeConverter.isConverted(raw)) return raw
+        val converted = VsCodeThemeConverter.convert(raw).json
+        file.writeText(converted)
+        return converted
     }
 
     override suspend fun removeImportedTheme(themeId: String) {
