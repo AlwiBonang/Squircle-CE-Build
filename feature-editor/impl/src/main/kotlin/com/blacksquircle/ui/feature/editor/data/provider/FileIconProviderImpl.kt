@@ -52,7 +52,7 @@ internal class FileIconProviderImpl : FileIconProvider {
             LanguageScope.MAKE -> UiR.drawable.ic_file_code
             LanguageScope.MARKDOWN -> UiR.drawable.ic_language_markdown
             LanguageScope.PERL -> UiR.drawable.ic_file_code
-            LanguageScope.PHP -> UiR.drawable.ic_language_php
+            LanguageScope.PHP, LanguageScope.PHP_HTML -> UiR.drawable.ic_language_php
             LanguageScope.PYTHON -> UiR.drawable.ic_language_python
             LanguageScope.RUBY -> UiR.drawable.ic_language_ruby
             LanguageScope.RUST -> UiR.drawable.ic_language_rust
