@@ -40,6 +40,11 @@ internal class PythonProvider(private val data: CompletionData) : ScriptProvider
     }
 }
 
+private val IMPORT_LINE = safeRegex("""^[ \t]*(?:import|from)[ \t]""")
+
+/** True when the text before the cursor is (the start of) an `import` / `from ... import` statement. */
+internal fun isPythonImportLine(before: String): Boolean = IMPORT_LINE.containsMatchIn(before)
+
 private sealed class PyTy
 private class PyInst(val name: String) : PyTy()
 private class PyClassRef(val name: String) : PyTy()

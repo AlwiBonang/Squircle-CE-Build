@@ -281,6 +281,20 @@ class PythonCompletionTest {
     }
 
     @Test
+    fun `import line detection`() {
+        check("import", isPythonImportLine("import sy"))
+        check("indented import", isPythonImportLine("    import "))
+        check("from", isPythonImportLine("from os import "))
+        check("assignment", !isPythonImportLine("imported = 1"))
+        check("call", !isPythonImportLine("print('import ')"))
+        check("variable named from_x", !isPythonImportLine("from_x = 1"))
+        check("sys is offered for 'import sy'", "sys" in labels("import sy|"))
+        check("sys is offered for 'import sys'", "sys" in labels("import sys|"))
+        check("nothing named system", "sys" !in labels("import system|"))
+        assertNoFailures()
+    }
+
+    @Test
     fun `contexts`() {
         check("def name", labels("def pri|").isEmpty())
         check("class name", labels("class Fo|").isEmpty())

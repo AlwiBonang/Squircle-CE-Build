@@ -17,6 +17,7 @@
 package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
 import android.os.Bundle
+import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import io.github.rosemoe.sora.lang.completion.CompletionCancelledException
 import io.github.rosemoe.sora.lang.completion.CompletionHelper
 import io.github.rosemoe.sora.lang.completion.CompletionPublisher
@@ -36,6 +37,8 @@ import timber.log.Timber
  * When the cursor is inside a path, only path suggestions are shown (a path is text, not code). Everywhere else the
  * request goes to [next] untouched, so the language's own completion (JS/PHP providers, identifiers, keywords)
  * behaves exactly as before.
+ *
+ * The exception is a Python `import` line, where the language provider is asked as well (module names).
  *
  * Items are plain [VsCodeCompletionItem]s: they are filtered, sorted, drawn and accepted by the same code as every
  * other suggestion.
@@ -69,13 +72,24 @@ internal class PathCompletionContributor(
             next.requireAutoComplete(scopeName, content, position, publisher, extraArguments, identifiers)
             return
         }
-        if (result.items.isEmpty()) return
 
-        val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
-        val filtered = filterCompletionItems(content, position, items)
-        if (filtered.isEmpty()) return
-        publisher.setComparator(createCompletionItemComparator(filtered))
-        publisher.addItems(filtered)
+        if (result.items.isNotEmpty()) {
+            val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
+            val filtered = filterCompletionItems(content, position, items)
+            if (filtered.isNotEmpty()) {
+                publisher.setComparator(createCompletionItemComparator(filtered))
+                publisher.addItems(filtered)
+            }
+        }
+
+        // `import os` / `from json import loads` name modules, not only files: project files are offered above,
+        // the language provider adds the standard library modules and the names inside them.
+        if (scope == LanguageScope.PYTHON) {
+            val line = content.getLine(position.line)
+            if (isPythonImportLine(line.substring(0, position.column.coerceIn(0, line.length)))) {
+                next.requireAutoComplete(scopeName, content, position, publisher, extraArguments, identifiers)
+            }
+        }
     }
 }
 
