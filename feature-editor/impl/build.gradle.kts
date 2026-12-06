@@ -51,12 +51,10 @@ dependencies {
     implementation(project(":feature-themes:api"))
     implementation(project(":filesystems:filesystem-local"))
     implementation(project(":filesystems:filesystem-saf"))
-    implementation(project(":treesitter-php"))
 
     implementation(libs.calvin.reorderable)
     implementation(libs.sora.editor)
     implementation(libs.sora.textmate)
-    implementation(libs.sora.treesitter)
 
     coreLibraryDesugaring(libs.android.tools.desugaring)
 
