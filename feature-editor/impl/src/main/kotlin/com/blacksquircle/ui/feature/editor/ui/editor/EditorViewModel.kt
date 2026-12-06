@@ -1092,6 +1092,18 @@ internal class EditorViewModel @Inject constructor(
         }
     }
 
+    fun onMoveUpClicked() {
+        viewModelScope.launch {
+            _viewEvent.send(EditorViewEvent.Command(EditorCommand.MoveUp))
+        }
+    }
+
+    fun onMoveDownClicked() {
+        viewModelScope.launch {
+            _viewEvent.send(EditorViewEvent.Command(EditorCommand.MoveDown))
+        }
+    }
+
     fun onExtraOptionsClicked() {
         _viewState.update {
             it.copy(showExtraKeys = !it.showExtraKeys)

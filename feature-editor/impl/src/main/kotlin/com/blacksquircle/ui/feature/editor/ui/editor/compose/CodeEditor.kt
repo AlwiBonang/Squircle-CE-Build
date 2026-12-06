@@ -175,6 +175,8 @@ internal fun CodeEditor(
                 is EditorCommand.NextWord -> view.nextWord()
                 is EditorCommand.StartOfLine -> view.startOfLine()
                 is EditorCommand.EndOfLine -> view.endOfLine()
+                is EditorCommand.MoveUp -> view.moveUp()
+                is EditorCommand.MoveDown -> view.moveDown()
 
                 is EditorCommand.Insert -> {
                     if (view.isFocused) {

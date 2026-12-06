@@ -159,6 +159,8 @@ internal fun EditorScreen(
         onCloseAllClicked = viewModel::onCloseAllClicked,
         onErrorActionClicked = viewModel::onErrorActionClicked,
         onExtraKeyClicked = viewModel::onExtraKeyClicked,
+        onMoveUpClicked = viewModel::onMoveUpClicked,
+        onMoveDownClicked = viewModel::onMoveDownClicked,
         onExtraOptionsClicked = viewModel::onExtraOptionsClicked,
     )
 
@@ -311,6 +313,8 @@ private fun EditorScreen(
     onCloseAllClicked: () -> Unit = {},
     onErrorActionClicked: (ErrorAction) -> Unit = {},
     onExtraKeyClicked: (Char) -> Unit = {},
+    onMoveUpClicked: () -> Unit = {},
+    onMoveDownClicked: () -> Unit = {},
     onExtraOptionsClicked: () -> Unit = {},
 ) {
     ScaffoldSuite(
@@ -347,16 +351,14 @@ private fun EditorScreen(
         bottomBar = {
             if (viewState.showExtendedKeyboard) {
                 ExtendedKeyboard(
-                    currentDocument = viewState.currentDocument,
-                    preset = viewState.settings.keyboardPreset,
                     showExtraKeys = viewState.showExtraKeys,
                     readOnly = viewState.settings.readOnly,
                     onExtraKeyClicked = onExtraKeyClicked,
                     onExtraOptionsClicked = onExtraOptionsClicked,
                     onSaveFileClicked = onSaveFileClicked,
                     onReadOnlyClicked = onReadOnlyClicked,
-                    onUndoClicked = onUndoClicked,
-                    onRedoClicked = onRedoClicked,
+                    onMoveUpClicked = onMoveUpClicked,
+                    onMoveDownClicked = onMoveDownClicked,
                 )
             }
         },

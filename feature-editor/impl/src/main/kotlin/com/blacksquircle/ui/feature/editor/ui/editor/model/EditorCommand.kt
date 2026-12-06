@@ -32,6 +32,8 @@ internal sealed class EditorCommand {
     data object NextWord : EditorCommand()
     data object StartOfLine : EditorCommand()
     data object EndOfLine : EditorCommand()
+    data object MoveUp : EditorCommand()
+    data object MoveDown : EditorCommand()
 
     data class Insert(val text: String) : EditorCommand()
     data object IndentOrTab : EditorCommand()

@@ -46,23 +46,18 @@ import com.blacksquircle.ui.ds.PreviewBackground
 import com.blacksquircle.ui.ds.SquircleTheme
 import com.blacksquircle.ui.ds.modifier.debounceClickable
 import com.blacksquircle.ui.feature.editor.R
-import com.blacksquircle.ui.feature.editor.ui.editor.model.DocumentState
 import com.blacksquircle.ui.ds.R as UiR
 
 private const val TypeIcon = "type_icon"
-private const val TypeKey = "type_key"
 private const val ItemOptions = "key_options"
 private const val ItemSaveFile = "key_save_file"
 private const val ItemReadOnly = "key_read_only"
-private const val ItemEditUndo = "key_edit_undo"
-private const val ItemEditRedo = "key_edit_redo"
+private const val ItemMoveUp = "key_move_up"
+private const val ItemMoveDown = "key_move_down"
 private const val ItemEditTab = "key_edit_tab"
-private const val ItemKey = "key_"
 
 @Composable
 internal fun ExtendedKeyboard(
-    currentDocument: DocumentState?,
-    preset: List<Char>,
     showExtraKeys: Boolean,
     readOnly: Boolean,
     modifier: Modifier = Modifier,
@@ -70,8 +65,8 @@ internal fun ExtendedKeyboard(
     onExtraOptionsClicked: () -> Unit = {},
     onSaveFileClicked: () -> Unit = {},
     onReadOnlyClicked: () -> Unit = {},
-    onUndoClicked: () -> Unit = {},
-    onRedoClicked: () -> Unit = {},
+    onMoveUpClicked: () -> Unit = {},
+    onMoveDownClicked: () -> Unit = {},
 ) {
     LazyRow(
         verticalAlignment = Alignment.CenterVertically,
@@ -128,32 +123,6 @@ internal fun ExtendedKeyboard(
                     modifier = Modifier.animateItem(),
                 )
             }
-            item(
-                key = ItemEditUndo,
-                contentType = TypeIcon,
-            ) {
-                ExtraKey(
-                    iconResId = UiR.drawable.ic_undo,
-                    text = stringResource(R.string.editor_menu_edit_undo),
-                    debounce = false,
-                    enabled = currentDocument?.canUndo ?: false,
-                    onClick = onUndoClicked,
-                    modifier = Modifier.animateItem(),
-                )
-            }
-            item(
-                key = ItemEditRedo,
-                contentType = TypeIcon,
-            ) {
-                ExtraKey(
-                    iconResId = UiR.drawable.ic_redo,
-                    text = stringResource(R.string.editor_menu_edit_redo),
-                    debounce = false,
-                    enabled = currentDocument?.canRedo ?: false,
-                    onClick = onRedoClicked,
-                    modifier = Modifier.animateItem(),
-                )
-            }
         }
         item(
             key = ItemEditTab,
@@ -166,14 +135,25 @@ internal fun ExtendedKeyboard(
                 modifier = Modifier.animateItem(),
             )
         }
-        items(
-            items = preset,
-            key = { ItemKey + it },
-            contentType = { TypeKey },
-        ) { char ->
+        item(
+            key = ItemMoveUp,
+            contentType = TypeIcon,
+        ) {
             ExtraKey(
-                text = char.toString(),
-                onClick = { onExtraKeyClicked(char) },
+                iconResId = UiR.drawable.ic_arrow_up,
+                text = stringResource(UiR.string.common_up),
+                onClick = onMoveUpClicked,
+                modifier = Modifier.animateItem(),
+            )
+        }
+        item(
+            key = ItemMoveDown,
+            contentType = TypeIcon,
+        ) {
+            ExtraKey(
+                iconResId = UiR.drawable.ic_arrow_down,
+                text = stringResource(UiR.string.common_down),
+                onClick = onMoveDownClicked,
                 modifier = Modifier.animateItem(),
             )
         }
@@ -238,8 +218,6 @@ private fun ExtraKey(
 private fun ExtendedKeyboardPreview() {
     PreviewBackground {
         ExtendedKeyboard(
-            currentDocument = null,
-            preset = "{}();,.=|&![]<>+-/*?:_".map { it },
             showExtraKeys = true,
             readOnly = false,
         )

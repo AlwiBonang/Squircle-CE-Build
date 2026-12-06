@@ -74,6 +74,28 @@ internal fun CodeEditor.nextWord() {
     moveOrExtendSelection(SelectionMovement.NEXT_WORD_BOUNDARY, false)
 }
 
+/**
+ * Moves the cursor one line up. While the completion popup is visible the same
+ * button moves the highlighted suggestion instead.
+ */
+internal fun CodeEditor.moveUp() {
+    val completion = getComponent<EditorAutoCompletion>()
+    if (completion.isShowing) {
+        completion.moveUp()
+    } else {
+        moveOrExtendSelection(SelectionMovement.UP, false)
+    }
+}
+
+internal fun CodeEditor.moveDown() {
+    val completion = getComponent<EditorAutoCompletion>()
+    if (completion.isShowing) {
+        completion.moveDown()
+    } else {
+        moveOrExtendSelection(SelectionMovement.DOWN, false)
+    }
+}
+
 internal fun CodeEditor.startOfLine() {
     moveOrExtendSelection(SelectionMovement.LINE_START, false)
 }
