@@ -189,7 +189,7 @@ internal object PathContextDetector {
         )
         LanguageScope.XML -> listOf({ b -> htmlAttr(b, XML_ATTRS) }, ::generic)
         LanguageScope.MARKDOWN -> listOf(::markdownLink, { b -> htmlAttr(b, HTML_ATTRS) }, ::generic)
-        LanguageScope.PHP, LanguageScope.PHP_HTML -> listOf(::phpCall, { b -> htmlAttr(b, HTML_ATTRS) }, ::cssUrl, ::generic)
+        LanguageScope.PHP -> listOf(::phpCall, { b -> htmlAttr(b, HTML_ATTRS) }, ::cssUrl, ::generic)
         LanguageScope.JAVASCRIPT, LanguageScope.TYPESCRIPT, LanguageScope.DART -> listOf(::jsModule, ::generic)
         LanguageScope.CSS -> listOf(::cssImport, ::cssUrl, ::generic)
         LanguageScope.PYTHON -> listOf(::pythonModule, { b -> callArg(b, CALLS.getValue(scope)) }, ::generic)

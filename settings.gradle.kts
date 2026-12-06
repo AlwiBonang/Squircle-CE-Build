@@ -37,7 +37,6 @@ dependencyResolutionManagement {
 
 include(":app", ":benchmark")
 
-include(":treesitter-html")
 include(":treesitter-php")
 
 include(

@@ -147,11 +147,11 @@ internal object FileAssociation {
         associations[".p6"] = LanguageScope.PERL
         associations[".pl6"] = LanguageScope.PERL
         associations[".pm6"] = LanguageScope.PERL
-        associations[".php"] = LanguageScope.PHP_HTML
-        associations[".php4"] = LanguageScope.PHP_HTML
-        associations[".php5"] = LanguageScope.PHP_HTML
-        associations[".phtml"] = LanguageScope.PHP_HTML
-        associations[".ctp"] = LanguageScope.PHP_HTML
+        associations[".php"] = LanguageScope.PHP
+        associations[".php4"] = LanguageScope.PHP
+        associations[".php5"] = LanguageScope.PHP
+        associations[".phtml"] = LanguageScope.PHP
+        associations[".ctp"] = LanguageScope.PHP
         associations[".txt"] = LanguageScope.TEXT
         associations[".log"] = LanguageScope.TEXT
         associations[".py"] = LanguageScope.PYTHON
