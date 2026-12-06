@@ -25,6 +25,8 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSourc
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
+import com.blacksquircle.ui.treesitter.html.HtmlLanguageSpec
+import com.blacksquircle.ui.treesitter.html.TsHtmlLanguage
 import io.github.rosemoe.sora.lang.EmptyLanguage
 import io.github.rosemoe.sora.lang.Language
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage
@@ -96,7 +98,7 @@ internal fun CodeEditor.createFromRegistry(
             return EmptyLanguage()
         }
         val editor = this
-        TextMateLanguage.create(language, codeCompletion).apply {
+        val textMate = TextMateLanguage.create(language, codeCompletion).apply {
             this.tabSize = tabSize
             newlineHandler.isEnabled = autoIndentation
             symbolPairs.setEnabled(autoClosePairs)
@@ -122,6 +124,16 @@ internal fun CodeEditor.createFromRegistry(
                 setCompletionContributor(languageCompletion)
             }
         }
+
+        // HTML is highlighted, folded and bracket-matched by tree-sitter. Completion, auto-indent
+        // and auto-close pairs stay with the TextMate language; if the grammar can't be loaded,
+        // plain TextMate is used.
+        if (language == LanguageScope.HTML) {
+            HtmlLanguageSpec.create(context)?.let { spec ->
+                return TsHtmlLanguage(spec, textMate)
+            }
+        }
+        textMate
     } catch (e: Exception) {
         context.showToast(text = "Couldn't load grammar from registry: ${e.message}")
         EmptyLanguage()

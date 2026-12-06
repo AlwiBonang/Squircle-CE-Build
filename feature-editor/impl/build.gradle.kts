@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":feature-themes:api"))
     implementation(project(":filesystems:filesystem-local"))
     implementation(project(":filesystems:filesystem-saf"))
+    implementation(project(":treesitter-html"))
     implementation(project(":treesitter-php"))
 
     implementation(libs.calvin.reorderable)
