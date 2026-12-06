@@ -16,7 +16,7 @@
 
 package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
-internal enum class Syntax { JS, PHP }
+internal enum class Syntax { JS, PHP, PYTHON }
 
 internal enum class LexState { CODE, COMMENT, STRING, HTML }
 
@@ -112,7 +112,70 @@ internal object LexicalScanner {
     private const val HEREDOC = 7
 
     fun scan(src: String, syntax: Syntax, cursor: Int, startInCode: Boolean = false): ScanResult {
-        return if (syntax == Syntax.JS) scanJs(src, cursor) else scanPhp(src, cursor, startInCode)
+        return when (syntax) {
+            Syntax.JS -> scanJs(src, cursor)
+            Syntax.PHP -> scanPhp(src, cursor, startInCode)
+            Syntax.PYTHON -> scanPython(src, cursor)
+        }
+    }
+
+    /**
+     * Python: `#` comments, single line strings and triple quoted strings (also with `r`/`b`/`f`/`u`
+     * prefixes). Delimiters stay in the masked text, contents (and string prefixes) become spaces.
+     */
+    private fun scanPython(s: String, cursor: Int): ScanResult {
+        val n = s.length
+        val out = s.toCharArray()
+        var mode = CODE
+        var quote = ' '
+        var triple = false
+        var cursorState = LexState.CODE
+        var i = 0
+        while (i < n) {
+            if (i == cursor) cursorState = stateOf(mode)
+            val c = s[i]
+            when (mode) {
+                CODE -> when {
+                    c == '#' -> {
+                        mode = LINE_COMMENT; out[i] = ' '
+                    }
+                    c == '\'' || c == '"' -> {
+                        // string prefix (r, b, f, u, rb, ...) directly before the quote
+                        var p = i
+                        while (p > 0 && i - p < 2 && s[p - 1] in "rRbBfFuU") p--
+                        if (p < i && !(p > 0 && (s[p - 1] == '_' || s[p - 1].isLetterOrDigit()))) {
+                            for (k in p until i) out[k] = ' '
+                        }
+                        quote = c
+                        triple = i + 2 < n && s[i + 1] == c && s[i + 2] == c
+                        mode = STR
+                        if (triple) {
+                            if (i + 1 == cursor || i + 2 == cursor) cursorState = LexState.STRING
+                            i += 2
+                        }
+                    }
+                }
+                LINE_COMMENT -> if (c == '\n') mode = CODE else out[i] = ' '
+                STR -> when {
+                    c == '\\' -> {
+                        out[i] = ' '
+                        if (i + 1 < n && s[i + 1] != '\n') out[i + 1] = ' '
+                        i++
+                    }
+                    triple && c == quote && i + 2 < n && s[i + 1] == quote && s[i + 2] == quote -> {
+                        if (i + 1 == cursor || i + 2 == cursor) cursorState = LexState.STRING
+                        i += 2
+                        mode = CODE
+                    }
+                    !triple && c == quote -> mode = CODE
+                    !triple && c == '\n' -> mode = CODE
+                    c != '\n' -> out[i] = ' '
+                }
+            }
+            i++
+        }
+        if (cursor >= n) cursorState = stateOf(mode)
+        return ScanResult(out, cursorState)
     }
 
     private fun stateOf(mode: Int): LexState = when (mode) {

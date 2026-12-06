@@ -1,0 +1,1279 @@
+# Completion data for Python. Format: see CompletionData in SuggestModel.kt
+# Signatures end with "-> type" so the provider can follow the result of a call.
+[global]
+K|and
+K|as
+K|assert
+K|async
+K|await
+K|break
+K|class
+K|continue
+K|def
+K|del
+K|elif
+K|else
+K|except
+K|finally
+K|for
+K|from
+K|global
+K|if
+K|import
+K|in
+K|is
+K|lambda
+K|match
+K|case
+K|nonlocal
+K|not
+K|or
+K|pass
+K|raise
+K|return
+K|try
+K|while
+K|with
+K|yield
+c|None|None|The sole value of NoneType.
+c|True|bool|Boolean true.
+c|False|bool|Boolean false.
+c|Ellipsis|ellipsis|The same as `...`.
+c|NotImplemented|NotImplementedType|Returned by binary special methods to signal an unsupported operand.
+c|__name__|str|Name of the current module; "__main__" when the file is run directly.
+c|__file__|str|Path of the current module file.
+c|__doc__|str|Docstring of the current module.
+F|abs|(x, /) -> int|Return the absolute value of a number.
+F|aiter|(async_iterable, /)|Return an async iterator for an async iterable.
+F|all|(iterable, /) -> bool|Return True if all elements of the iterable are true (or if it is empty).
+F|anext|(async_iterator, /)|Return the next item from an async iterator.
+F|any|(iterable, /) -> bool|Return True if any element of the iterable is true.
+F|ascii|(obj, /) -> str|Like repr(), but escape non-ASCII characters.
+F|bin|(number, /) -> str|Return the binary representation of an integer.
+F|breakpoint|(*args, **kws)|Drop into the debugger.
+F|callable|(obj, /) -> bool|Return whether the object is callable.
+F|chr|(i, /) -> str|Return the character with the given Unicode code point.
+F|compile|(source, filename, mode, flags=0, dont_inherit=False, optimize=-1)|Compile source into a code object.
+F|delattr|(obj, name, /)|Delete the named attribute from the object.
+F|dir|(object=None, /) -> list|List the names in the current scope or the attributes of an object.
+F|divmod|(x, y, /) -> tuple|Return the tuple (x // y, x % y).
+F|enumerate|(iterable, start=0)|Return an enumerate object yielding (index, value) pairs.
+F|eval|(source, /, globals=None, locals=None)|Evaluate a Python expression.
+F|exec|(source, /, globals=None, locals=None)|Execute Python code.
+F|filter|(function, iterable, /)|Return an iterator of the items for which function(item) is true.
+F|format|(value, format_spec='', /) -> str|Convert a value to a formatted representation.
+F|getattr|(object, name, default=None, /)|Return the named attribute of an object.
+F|globals|() -> dict|Return the dictionary of the current global symbol table.
+F|hasattr|(obj, name, /) -> bool|Return whether the object has the named attribute.
+F|hash|(obj, /) -> int|Return the hash value of the object.
+F|help|(request=None)|Invoke the built-in help system.
+F|hex|(number, /) -> str|Return the hexadecimal representation of an integer.
+F|id|(obj, /) -> int|Return the identity of an object.
+F|input|(prompt='', /) -> str|Read a string from standard input.
+F|isinstance|(obj, class_or_tuple, /) -> bool|Return whether an object is an instance of a class or of a subclass thereof.
+F|issubclass|(cls, class_or_tuple, /) -> bool|Return whether a class is a subclass of another class.
+F|iter|(object, sentinel=None, /)|Get an iterator from an object.
+F|len|(obj, /) -> int|Return the number of items in a container.
+F|locals|() -> dict|Return a dictionary containing the current local symbol table.
+F|map|(function, iterable, *iterables)|Return an iterator that applies function to every item of the iterable.
+F|max|(iterable, *, key=None, default=None)|Return the largest item in an iterable or the largest of two or more arguments.
+F|min|(iterable, *, key=None, default=None)|Return the smallest item in an iterable or the smallest of two or more arguments.
+F|next|(iterator, default=None, /)|Return the next item from the iterator.
+F|oct|(number, /) -> str|Return the octal representation of an integer.
+F|open|(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None) -> file|Open a file and return a file object.
+F|ord|(c, /) -> int|Return the Unicode code point of a character.
+F|pow|(base, exp, mod=None)|Equivalent to base**exp (with optional modulus).
+F|print|(*values, sep=' ', end='\n', file=None, flush=False)|Print values to a stream, or to sys.stdout by default.
+F|repr|(obj, /) -> str|Return the canonical string representation of an object.
+F|reversed|(sequence, /)|Return a reverse iterator over the values of a sequence.
+F|round|(number, ndigits=None) -> int|Round a number to a given precision in decimal digits.
+F|setattr|(obj, name, value, /)|Set the named attribute on the object.
+F|sorted|(iterable, /, *, key=None, reverse=False) -> list|Return a new sorted list from the items in the iterable.
+F|sum|(iterable, /, start=0)|Return the sum of a start value and the items of an iterable.
+F|super|()|Return a proxy object that delegates method calls to a parent or sibling class.
+F|vars|(object=None, /) -> dict|Return the __dict__ attribute of an object.
+F|zip|(*iterables, strict=False)|Iterate over several iterables in parallel, producing tuples.
+F|__import__|(name, globals=None, locals=None, fromlist=(), level=0)|Import a module by name.
+C|bool|class bool(x=False)|Boolean type; a subclass of int.
+C|bytearray|class bytearray(source=b'')|Mutable sequence of bytes.
+C|bytes|class bytes(source=b'')|Immutable sequence of bytes.
+C|classmethod|class classmethod(function)|Decorator that turns a method into a class method.
+C|complex|class complex(real=0, imag=0)|Complex number type.
+C|dict|class dict(**kwargs)|Mapping type.
+C|float|class float(x=0.0)|Floating point number type.
+C|frozenset|class frozenset(iterable=())|Immutable set type.
+C|int|class int(x=0)|Integer type.
+C|list|class list(iterable=())|Mutable sequence type.
+C|memoryview|class memoryview(object)|Memory view of a bytes-like object.
+C|object|class object()|The base class of all classes.
+C|property|class property(fget=None, fset=None, fdel=None, doc=None)|Property attribute decorator.
+C|range|class range(stop)|Immutable sequence of numbers.
+C|set|class set(iterable=())|Mutable set type.
+C|slice|class slice(stop)|Slice object.
+C|staticmethod|class staticmethod(function)|Decorator that turns a method into a static method.
+C|str|class str(object='')|Text string type.
+C|tuple|class tuple(iterable=())|Immutable sequence type.
+C|type|class type(object)|The type of all types.
+C|BaseException|class BaseException|Base class of all exceptions.
+C|Exception|class Exception|Base class of all non-exit exceptions.
+C|ArithmeticError|class ArithmeticError|Base class of arithmetic errors.
+C|AssertionError|class AssertionError|Raised when an assert statement fails.
+C|AttributeError|class AttributeError|Raised when an attribute reference or assignment fails.
+C|BlockingIOError|class BlockingIOError|Raised when an operation would block on a non-blocking object.
+C|BrokenPipeError|class BrokenPipeError|Raised when writing to a pipe whose other end has been closed.
+C|BufferError|class BufferError|Raised when a buffer related operation cannot be performed.
+C|ChildProcessError|class ChildProcessError|Raised when an operation on a child process failed.
+C|ConnectionAbortedError|class ConnectionAbortedError|Connection attempt aborted by the peer.
+C|ConnectionError|class ConnectionError|Base class of connection related errors.
+C|ConnectionRefusedError|class ConnectionRefusedError|Connection attempt refused by the peer.
+C|ConnectionResetError|class ConnectionResetError|Connection reset by the peer.
+C|EOFError|class EOFError|Raised when input() hits end-of-file without reading any data.
+C|FileExistsError|class FileExistsError|Raised when creating a file or directory that already exists.
+C|FileNotFoundError|class FileNotFoundError|Raised when a file or directory is requested but does not exist.
+C|FloatingPointError|class FloatingPointError|Floating point operation failed.
+C|GeneratorExit|class GeneratorExit|Raised when a generator or coroutine is closed.
+C|ImportError|class ImportError|Raised when the import statement has trouble loading a module.
+C|IndentationError|class IndentationError|Raised for incorrect indentation.
+C|IndexError|class IndexError|Raised when a sequence subscript is out of range.
+C|InterruptedError|class InterruptedError|System call interrupted by an incoming signal.
+C|IsADirectoryError|class IsADirectoryError|Raised when a file operation is requested on a directory.
+C|KeyError|class KeyError|Raised when a mapping key is not found.
+C|KeyboardInterrupt|class KeyboardInterrupt|Raised when the user hits the interrupt key.
+C|LookupError|class LookupError|Base class of IndexError and KeyError.
+C|MemoryError|class MemoryError|Raised when an operation runs out of memory.
+C|ModuleNotFoundError|class ModuleNotFoundError|Raised when a module could not be found.
+C|NameError|class NameError|Raised when a local or global name is not found.
+C|NotADirectoryError|class NotADirectoryError|Raised when a directory operation is requested on something that is not a directory.
+C|NotImplementedError|class NotImplementedError|Raised when an abstract method requires a derived class to override it.
+C|OSError|class OSError|Base class of operating system related errors.
+C|OverflowError|class OverflowError|Result too large to be represented.
+C|PermissionError|class PermissionError|Raised when an operation lacks the required permissions.
+C|ProcessLookupError|class ProcessLookupError|Raised when a given process does not exist.
+C|RecursionError|class RecursionError|Raised when the maximum recursion depth is exceeded.
+C|ReferenceError|class ReferenceError|Raised when a weak reference proxy is used after its referent was collected.
+C|RuntimeError|class RuntimeError|Raised when an error does not fall in any other category.
+C|StopAsyncIteration|class StopAsyncIteration|Signal the end from an asynchronous iterator.
+C|StopIteration|class StopIteration|Signal the end from an iterator.
+C|SyntaxError|class SyntaxError|Invalid syntax.
+C|SystemError|class SystemError|Internal error in the interpreter.
+C|SystemExit|class SystemExit|Request to exit from the interpreter.
+C|TabError|class TabError|Improper mixture of spaces and tabs.
+C|TimeoutError|class TimeoutError|Timeout expired.
+C|TypeError|class TypeError|Raised when an operation is applied to an object of an inappropriate type.
+C|UnboundLocalError|class UnboundLocalError|Local name referenced before it has been assigned.
+C|UnicodeDecodeError|class UnicodeDecodeError|Unicode decoding error.
+C|UnicodeEncodeError|class UnicodeEncodeError|Unicode encoding error.
+C|UnicodeError|class UnicodeError|Unicode related error.
+C|ValueError|class ValueError|Raised when an argument has the right type but an inappropriate value.
+C|ZeroDivisionError|class ZeroDivisionError|Raised when dividing or taking modulo by zero.
+C|Warning|class Warning|Base class of warning categories.
+C|DeprecationWarning|class DeprecationWarning|Warning about deprecated features.
+C|UserWarning|class UserWarning|Default category for warnings.
+C|RuntimeWarning|class RuntimeWarning|Warning about dubious runtime behavior.
+S|def|function definition|def ${1:name}(${2:args}):\n\t${0:pass}
+S|adef|async function definition|async def ${1:name}(${2:args}):\n\t${0:pass}
+S|class|class definition|class ${1:Name}:\n\tdef __init__(self${2:, args}):\n\t\t${0:pass}
+S|init|__init__ method|def __init__(self${1:, args}):\n\t${0:pass}
+S|if|if statement|if ${1:condition}:\n\t${0:pass}
+S|ifelse|if / else statement|if ${1:condition}:\n\t${2:pass}\nelse:\n\t${0:pass}
+S|elif|elif clause|elif ${1:condition}:\n\t${0:pass}
+S|else|else clause|else:\n\t${0:pass}
+S|for|for loop|for ${1:item} in ${2:iterable}:\n\t${0:pass}
+S|fori|for loop over a range|for ${1:i} in range(${2:n}):\n\t${0:pass}
+S|fore|for loop with enumerate|for ${1:i}, ${2:item} in enumerate(${3:iterable}):\n\t${0:pass}
+S|while|while loop|while ${1:condition}:\n\t${0:pass}
+S|try|try / except|try:\n\t${1:pass}\nexcept ${2:Exception} as ${3:e}:\n\t${0:raise}
+S|tryf|try / except / finally|try:\n\t${1:pass}\nexcept ${2:Exception} as ${3:e}:\n\t${4:raise}\nfinally:\n\t${0:pass}
+S|with|with statement|with ${1:expr} as ${2:name}:\n\t${0:pass}
+S|wopen|with open|with open(${1:path}, ${2:'r'}) as ${3:f}:\n\t${0:pass}
+S|main|if __name__ == "__main__"|if __name__ == "__main__":\n\t${0:main()}
+S|lambda|lambda expression|lambda ${1:x}: ${0:x}
+S|lc|list comprehension|[${1:x} for ${2:x} in ${3:iterable}]
+S|dc|dict comprehension|{${1:k}: ${2:v} for ${3:k}, ${4:v} in ${5:iterable}}
+S|prop|property|@property\ndef ${1:name}(self):\n\treturn self._${1:name}
+S|dataclass|dataclass|@dataclass\nclass ${1:Name}:\n\t${0:field}: ${2:str}
+S|imp|import|import ${0:module}
+S|from|from import|from ${1:module} import ${0:name}
+S|print|print call|print(${0})
+S|match|match statement|match ${1:subject}:\n\tcase ${2:pattern}:\n\t\t${0:pass}
+[inst:str]
+M|capitalize|() -> str|Return a copy with the first character capitalized.
+M|casefold|() -> str|Return a casefolded copy, suitable for caseless comparison.
+M|center|(width, fillchar=' ') -> str|Center the string in a field of the given width.
+M|count|(sub, start=None, end=None) -> int|Return the number of non-overlapping occurrences of a substring.
+M|encode|(encoding='utf-8', errors='strict') -> bytes|Encode the string using the given encoding.
+M|endswith|(suffix, start=None, end=None) -> bool|Return True if the string ends with the suffix.
+M|expandtabs|(tabsize=8) -> str|Replace tabs with spaces.
+M|find|(sub, start=None, end=None) -> int|Return the lowest index of the substring, or -1.
+M|format|(*args, **kwargs) -> str|Return a formatted version of the string.
+M|format_map|(mapping) -> str|Like format(), using a mapping.
+M|index|(sub, start=None, end=None) -> int|Like find(), but raise ValueError when not found.
+M|isalnum|() -> bool|Return True if all characters are alphanumeric.
+M|isalpha|() -> bool|Return True if all characters are alphabetic.
+M|isascii|() -> bool|Return True if all characters are ASCII.
+M|isdecimal|() -> bool|Return True if all characters are decimal characters.
+M|isdigit|() -> bool|Return True if all characters are digits.
+M|isidentifier|() -> bool|Return True if the string is a valid identifier.
+M|islower|() -> bool|Return True if all cased characters are lowercase.
+M|isnumeric|() -> bool|Return True if all characters are numeric characters.
+M|isprintable|() -> bool|Return True if all characters are printable.
+M|isspace|() -> bool|Return True if all characters are whitespace.
+M|istitle|() -> bool|Return True if the string is titlecased.
+M|isupper|() -> bool|Return True if all cased characters are uppercase.
+M|join|(iterable, /) -> str|Concatenate the strings of the iterable, using this string as separator.
+M|ljust|(width, fillchar=' ') -> str|Left-justify the string in a field of the given width.
+M|lower|() -> str|Return a lowercased copy.
+M|lstrip|(chars=None) -> str|Return a copy with leading whitespace removed.
+M|partition|(sep) -> tuple|Split the string at the first occurrence of sep.
+M|removeprefix|(prefix) -> str|Return a copy without the given prefix.
+M|removesuffix|(suffix) -> str|Return a copy without the given suffix.
+M|replace|(old, new, count=-1) -> str|Return a copy with all occurrences of old replaced by new.
+M|rfind|(sub, start=None, end=None) -> int|Return the highest index of the substring, or -1.
+M|rindex|(sub, start=None, end=None) -> int|Like rfind(), but raise ValueError when not found.
+M|rjust|(width, fillchar=' ') -> str|Right-justify the string in a field of the given width.
+M|rpartition|(sep) -> tuple|Split the string at the last occurrence of sep.
+M|rsplit|(sep=None, maxsplit=-1) -> list|Split the string from the right.
+M|rstrip|(chars=None) -> str|Return a copy with trailing whitespace removed.
+M|split|(sep=None, maxsplit=-1) -> list|Split the string into a list of substrings.
+M|splitlines|(keepends=False) -> list|Split the string at line boundaries.
+M|startswith|(prefix, start=None, end=None) -> bool|Return True if the string starts with the prefix.
+M|strip|(chars=None) -> str|Return a copy with leading and trailing whitespace removed.
+M|swapcase|() -> str|Swap uppercase and lowercase characters.
+M|title|() -> str|Return a titlecased copy.
+M|translate|(table, /) -> str|Replace each character using the given translation table.
+M|upper|() -> str|Return an uppercased copy.
+M|zfill|(width, /) -> str|Pad a numeric string with zeros on the left.
+
+[inst:list]
+M|append|(object, /)|Append an object to the end of the list.
+M|clear|()|Remove all items from the list.
+M|copy|() -> list|Return a shallow copy of the list.
+M|count|(value, /) -> int|Return the number of occurrences of value.
+M|extend|(iterable, /)|Extend the list by appending the elements of the iterable.
+M|index|(value, start=0, stop=None, /) -> int|Return the first index of value.
+M|insert|(index, object, /)|Insert an object before the index.
+M|pop|(index=-1, /)|Remove and return the item at index (default last).
+M|remove|(value, /)|Remove the first occurrence of value.
+M|reverse|()|Reverse the list in place.
+M|sort|(*, key=None, reverse=False)|Sort the list in place.
+
+[inst:tuple]
+M|count|(value, /) -> int|Return the number of occurrences of value.
+M|index|(value, start=0, stop=None, /) -> int|Return the first index of value.
+
+[inst:dict]
+M|clear|()|Remove all items from the dictionary.
+M|copy|() -> dict|Return a shallow copy of the dictionary.
+M|fromkeys|(iterable, value=None, /) -> dict|Create a new dictionary with keys from the iterable.
+M|get|(key, default=None, /)|Return the value for key if key is in the dictionary, else default.
+M|items|()|Return a view of the (key, value) pairs.
+M|keys|()|Return a view of the keys.
+M|pop|(key, default=None, /)|Remove the key and return its value, or default.
+M|popitem|()|Remove and return the last inserted (key, value) pair.
+M|setdefault|(key, default=None, /)|Return the value for key, inserting default if it is missing.
+M|update|(other=(), /, **kwds)|Update the dictionary from another mapping or iterable of pairs.
+M|values|()|Return a view of the values.
+
+[inst:set]
+M|add|(element, /)|Add an element to the set.
+M|clear|()|Remove all elements from the set.
+M|copy|() -> set|Return a shallow copy of the set.
+M|difference|(*others) -> set|Return the difference of the sets.
+M|difference_update|(*others)|Remove all elements of the others from this set.
+M|discard|(element, /)|Remove an element if it is a member.
+M|intersection|(*others) -> set|Return the intersection of the sets.
+M|intersection_update|(*others)|Keep only elements found in all the sets.
+M|isdisjoint|(other, /) -> bool|Return True if the sets have no elements in common.
+M|issubset|(other, /) -> bool|Return True if every element is in other.
+M|issuperset|(other, /) -> bool|Return True if every element of other is in this set.
+M|pop|()|Remove and return an arbitrary element.
+M|remove|(element, /)|Remove an element; raise KeyError if it is missing.
+M|symmetric_difference|(other, /) -> set|Return the symmetric difference of the sets.
+M|symmetric_difference_update|(other, /)|Update this set with the symmetric difference.
+M|union|(*others) -> set|Return the union of the sets.
+M|update|(*others)|Update the set with the union of the others.
+
+[inst:frozenset]
+@extends set
+
+[inst:int]
+M|as_integer_ratio|() -> tuple|Return a pair of integers whose ratio equals the integer.
+M|bit_count|() -> int|Number of ones in the binary representation of the absolute value.
+M|bit_length|() -> int|Number of bits necessary to represent the integer in binary.
+M|conjugate|() -> int|Return the integer itself.
+M|from_bytes|(bytes, byteorder='big', *, signed=False) -> int|Return the integer represented by the given bytes.
+M|to_bytes|(length=1, byteorder='big', *, signed=False) -> bytes|Return an array of bytes representing the integer.
+P|denominator|int|The denominator of the rational number.
+P|imag|int|The imaginary part.
+P|numerator|int|The numerator of the rational number.
+P|real|int|The real part.
+
+[inst:float]
+M|as_integer_ratio|() -> tuple|Return a pair of integers whose ratio equals the float.
+M|conjugate|() -> float|Return the float itself.
+M|fromhex|(string, /) -> float|Create a float from a hexadecimal string.
+M|hex|() -> str|Return a hexadecimal representation of the float.
+M|is_integer|() -> bool|Return True if the float is an integer.
+P|imag|float|The imaginary part.
+P|real|float|The real part.
+
+[inst:bytes]
+M|count|(sub, start=None, end=None) -> int|Return the number of non-overlapping occurrences.
+M|decode|(encoding='utf-8', errors='strict') -> str|Decode the bytes using the given encoding.
+M|endswith|(suffix, start=None, end=None) -> bool|Return True if the bytes end with the suffix.
+M|find|(sub, start=None, end=None) -> int|Return the lowest index of the subsequence, or -1.
+M|fromhex|(string, /) -> bytes|Create bytes from a hexadecimal string.
+M|hex|(sep=None, bytes_per_sep=1) -> str|Return a hexadecimal representation.
+M|join|(iterable_of_bytes, /) -> bytes|Concatenate bytes objects using this one as separator.
+M|replace|(old, new, count=-1) -> bytes|Return a copy with occurrences replaced.
+M|split|(sep=None, maxsplit=-1) -> list|Split the bytes into a list.
+M|startswith|(prefix, start=None, end=None) -> bool|Return True if the bytes start with the prefix.
+M|strip|(bytes=None) -> bytes|Strip leading and trailing bytes.
+
+[inst:bytearray]
+@extends bytes
+M|append|(item, /)|Append a single byte.
+M|extend|(iterable_of_ints, /)|Append all the items from the iterable.
+
+[inst:file]
+M|close|()|Close the file.
+M|fileno|() -> int|Return the underlying file descriptor.
+M|flush|()|Flush the write buffers.
+M|read|(size=-1, /) -> str|Read and return at most size characters (the whole file by default).
+M|readable|() -> bool|Return whether the file can be read.
+M|readline|(size=-1, /) -> str|Read and return one line.
+M|readlines|(hint=-1, /) -> list|Read and return a list of lines.
+M|seek|(offset, whence=0, /) -> int|Change the stream position.
+M|seekable|() -> bool|Return whether the file supports random access.
+M|tell|() -> int|Return the current stream position.
+M|truncate|(pos=None, /) -> int|Resize the file to the given size.
+M|writable|() -> bool|Return whether the file can be written.
+M|write|(text, /) -> int|Write the text and return the number of characters written.
+M|writelines|(lines, /)|Write a list of lines.
+P|closed|bool|True if the file is closed.
+P|encoding|str|Encoding of the file.
+P|mode|str|Mode the file was opened with.
+P|name|str|Name of the file.
+
+[inst:range]
+M|count|(value, /) -> int|Return the number of occurrences of value.
+M|index|(value, /) -> int|Return the index of value.
+P|start|int|First value.
+P|step|int|Step between values.
+P|stop|int|Stop value.
+
+[inst:BaseException]
+M|add_note|(note, /)|Add a note to the exception.
+M|with_traceback|(tb, /)|Set the traceback and return the exception.
+P|args|tuple|Arguments given to the exception constructor.
+
+[inst:Exception]
+@extends BaseException
+
+[inst:ArithmeticError]
+@extends Exception
+
+[inst:LookupError]
+@extends Exception
+
+[inst:KeyError]
+@extends LookupError
+
+[inst:IndexError]
+@extends LookupError
+
+[inst:ValueError]
+@extends Exception
+
+[inst:TypeError]
+@extends Exception
+
+[inst:RuntimeError]
+@extends Exception
+
+[inst:OSError]
+@extends Exception
+P|errno|int|Numeric error code.
+P|filename|str|File name related to the error.
+P|strerror|str|Error message from the operating system.
+
+[inst:FileNotFoundError]
+@extends OSError
+
+[inst:PermissionError]
+@extends OSError
+
+[inst:FileExistsError]
+@extends OSError
+
+[inst:TimeoutError]
+@extends OSError
+
+[inst:ConnectionError]
+@extends OSError
+
+[inst:ImportError]
+@extends Exception
+P|name|str|Name of the module that failed to import.
+P|path|str|Path of the module.
+
+[inst:ModuleNotFoundError]
+@extends ImportError
+
+[inst:AttributeError]
+@extends Exception
+P|name|str|Attribute name.
+P|obj|object|Object the attribute was looked up on.
+
+[inst:ZeroDivisionError]
+@extends ArithmeticError
+
+[inst:StopIteration]
+@extends Exception
+P|value|object|Value of the generator return.
+
+[inst:SystemExit]
+@extends BaseException
+P|code|int|Exit status.
+
+[inst:KeyboardInterrupt]
+@extends BaseException
+
+[ns:os]
+N|path|Common pathname manipulations.
+c|name|str|Name of the operating system dependent module imported.
+c|sep|str|Path separator.
+c|linesep|str|Line separator.
+c|curdir|str|String used to refer to the current directory.
+c|pardir|str|String used to refer to the parent directory.
+c|devnull|str|Path of the null device.
+P|environ|dict|Mapping of the environment variables.
+F|getcwd|() -> str|Return the current working directory.
+F|chdir|(path)|Change the current working directory.
+F|listdir|(path='.') -> list|Return a list with the names of the entries in a directory.
+F|scandir|(path='.')|Return an iterator of os.DirEntry objects for the given directory.
+F|walk|(top, topdown=True, onerror=None, followlinks=False)|Generate the file names in a directory tree.
+F|mkdir|(path, mode=0o777)|Create a directory.
+F|makedirs|(name, mode=0o777, exist_ok=False)|Create a directory and all intermediate ones.
+F|remove|(path)|Remove a file.
+F|unlink|(path)|Remove a file.
+F|rmdir|(path)|Remove an empty directory.
+F|removedirs|(name)|Remove directories recursively.
+F|rename|(src, dst)|Rename a file or directory.
+F|replace|(src, dst)|Rename a file or directory, overwriting the destination.
+F|stat|(path)|Get the status of a file or file descriptor.
+F|getenv|(key, default=None) -> str|Return the value of the environment variable key.
+F|putenv|(key, value)|Set an environment variable.
+F|system|(command) -> int|Execute the command in a subshell.
+F|getpid|() -> int|Return the current process id.
+F|cpu_count|() -> int|Return the number of CPUs in the system.
+F|urandom|(size) -> bytes|Return random bytes.
+F|kill|(pid, sig)|Send a signal to a process.
+F|chmod|(path, mode)|Change the mode of a path.
+F|access|(path, mode) -> bool|Use the real uid/gid to test for access to a path.
+F|symlink|(src, dst)|Create a symbolic link.
+F|readlink|(path) -> str|Return the target of a symbolic link.
+F|fspath|(path) -> str|Return the file system representation of the path.
+F|get_terminal_size|(fd=1)|Return the size of the terminal window.
+c|F_OK|int|Existence test for access().
+c|R_OK|int|Readability test for access().
+c|W_OK|int|Writability test for access().
+c|X_OK|int|Executability test for access().
+
+[ns:os.path]
+c|sep|str|Path separator.
+F|abspath|(path) -> str|Return an absolute version of a path.
+F|basename|(p) -> str|Return the final component of a path.
+F|commonpath|(paths) -> str|Return the longest common sub-path of the paths.
+F|dirname|(p) -> str|Return the directory component of a path.
+F|exists|(path) -> bool|Return True if the path exists.
+F|expanduser|(path) -> str|Replace an initial ~ with the user's home directory.
+F|expandvars|(path) -> str|Expand environment variables of the form $var and ${var}.
+F|getatime|(filename) -> float|Return the last access time of a file.
+F|getmtime|(filename) -> float|Return the last modification time of a file.
+F|getsize|(filename) -> int|Return the size of a file in bytes.
+F|isabs|(s) -> bool|Return True if the path is absolute.
+F|isdir|(s) -> bool|Return True if the path is an existing directory.
+F|isfile|(path) -> bool|Return True if the path is an existing regular file.
+F|islink|(path) -> bool|Return True if the path is a symbolic link.
+F|join|(path, *paths) -> str|Join one or more path components.
+F|normpath|(path) -> str|Normalize a path.
+F|realpath|(filename) -> str|Return the canonical path of the filename.
+F|relpath|(path, start=None) -> str|Return a relative version of a path.
+F|samefile|(f1, f2) -> bool|Return True if both paths point to the same file.
+F|split|(p) -> tuple|Split a path into (head, tail).
+F|splitext|(p) -> tuple|Split a path into (root, ext).
+
+[ns:sys]
+P|argv|list|Command line arguments.
+P|path|list|Module search path.
+P|modules|dict|Mapping of the loaded modules.
+P|platform|str|Platform identifier.
+P|version|str|Version of the Python interpreter.
+P|version_info|tuple|Version of the Python interpreter as a tuple.
+P|executable|str|Absolute path of the Python interpreter.
+P|stdin|file|Standard input stream.
+P|stdout|file|Standard output stream.
+P|stderr|file|Standard error stream.
+P|maxsize|int|Largest supported length of containers.
+P|byteorder|str|Native byte order.
+F|exit|(status=0)|Exit from Python by raising SystemExit.
+F|getsizeof|(object, default=None) -> int|Return the size of an object in bytes.
+F|getrecursionlimit|() -> int|Return the current recursion limit.
+F|setrecursionlimit|(limit)|Set the maximum depth of the interpreter stack.
+F|exc_info|() -> tuple|Return information about the exception being handled.
+F|getdefaultencoding|() -> str|Return the default string encoding.
+
+[ns:math]
+c|pi|float|The mathematical constant pi.
+c|e|float|The mathematical constant e.
+c|tau|float|The mathematical constant tau (2 * pi).
+c|inf|float|Positive infinity.
+c|nan|float|Not a number.
+F|acos|(x) -> float|Arc cosine of x in radians.
+F|acosh|(x) -> float|Inverse hyperbolic cosine of x.
+F|asin|(x) -> float|Arc sine of x in radians.
+F|asinh|(x) -> float|Inverse hyperbolic sine of x.
+F|atan|(x) -> float|Arc tangent of x in radians.
+F|atan2|(y, x) -> float|Arc tangent of y / x in radians.
+F|atanh|(x) -> float|Inverse hyperbolic tangent of x.
+F|ceil|(x) -> int|Return the ceiling of x as an integer.
+F|comb|(n, k) -> int|Number of ways to choose k items from n.
+F|copysign|(x, y) -> float|Return x with the sign of y.
+F|cos|(x) -> float|Cosine of x in radians.
+F|cosh|(x) -> float|Hyperbolic cosine of x.
+F|degrees|(x) -> float|Convert angle x from radians to degrees.
+F|dist|(p, q) -> float|Euclidean distance between two points.
+F|erf|(x) -> float|Error function at x.
+F|exp|(x) -> float|Return e raised to the power x.
+F|expm1|(x) -> float|Return exp(x) - 1.
+F|fabs|(x) -> float|Absolute value of x as a float.
+F|factorial|(n) -> int|Return n factorial.
+F|floor|(x) -> int|Return the floor of x as an integer.
+F|fmod|(x, y) -> float|Return fmod(x, y), as defined by the platform C library.
+F|frexp|(x) -> tuple|Return the mantissa and exponent of x.
+F|fsum|(iterable) -> float|Accurate floating point sum of values.
+F|gamma|(x) -> float|Gamma function at x.
+F|gcd|(*integers) -> int|Greatest common divisor of the integers.
+F|hypot|(*coordinates) -> float|Euclidean norm of the coordinates.
+F|isclose|(a, b, *, rel_tol=1e-09, abs_tol=0.0) -> bool|Determine whether two floats are close in value.
+F|isfinite|(x) -> bool|Return True if x is neither infinite nor a NaN.
+F|isinf|(x) -> bool|Return True if x is a positive or negative infinity.
+F|isnan|(x) -> bool|Return True if x is a NaN.
+F|isqrt|(n) -> int|Integer square root of a non-negative integer.
+F|lcm|(*integers) -> int|Least common multiple of the integers.
+F|ldexp|(x, i) -> float|Return x * (2**i).
+F|lgamma|(x) -> float|Natural logarithm of the absolute value of the gamma function.
+F|log|(x, base=None) -> float|Logarithm of x to the given base (natural by default).
+F|log10|(x) -> float|Base 10 logarithm of x.
+F|log1p|(x) -> float|Natural logarithm of 1 + x.
+F|log2|(x) -> float|Base 2 logarithm of x.
+F|modf|(x) -> tuple|Return the fractional and integer parts of x.
+F|perm|(n, k=None) -> int|Number of ways to choose k items from n, with order.
+F|pow|(x, y) -> float|Return x raised to the power y.
+F|prod|(iterable, *, start=1)|Calculate the product of all the elements.
+F|radians|(x) -> float|Convert angle x from degrees to radians.
+F|remainder|(x, y) -> float|IEEE 754 style remainder of x with respect to y.
+F|sin|(x) -> float|Sine of x in radians.
+F|sinh|(x) -> float|Hyperbolic sine of x.
+F|sqrt|(x) -> float|Return the square root of x.
+F|tan|(x) -> float|Tangent of x in radians.
+F|tanh|(x) -> float|Hyperbolic tangent of x.
+F|trunc|(x) -> int|Truncate x to the nearest integer toward 0.
+
+[ns:random]
+F|betavariate|(alpha, beta) -> float|Beta distribution.
+F|choice|(seq)|Choose a random element from a non-empty sequence.
+F|choices|(population, weights=None, *, cum_weights=None, k=1) -> list|Return a k sized list of elements chosen with replacement.
+F|expovariate|(lambd=1.0) -> float|Exponential distribution.
+F|gauss|(mu=0.0, sigma=1.0) -> float|Gaussian distribution.
+F|getrandbits|(k) -> int|Return an int with k random bits.
+F|normalvariate|(mu=0.0, sigma=1.0) -> float|Normal distribution.
+F|randint|(a, b) -> int|Return a random integer N such that a <= N <= b.
+F|random|() -> float|Return the next random floating point number in [0.0, 1.0).
+F|randrange|(start, stop=None, step=1) -> int|Choose a random item from range(start, stop, step).
+F|sample|(population, k, *, counts=None) -> list|Choose k unique random elements from a population.
+F|seed|(a=None, version=2)|Initialize the random number generator.
+F|shuffle|(x)|Shuffle list x in place.
+F|triangular|(low=0.0, high=1.0, mode=None) -> float|Triangular distribution.
+F|uniform|(a, b) -> float|Return a random floating point number N such that a <= N <= b.
+
+[ns:json]
+F|dump|(obj, fp, *, skipkeys=False, ensure_ascii=True, indent=None, sort_keys=False)|Serialize obj as a JSON formatted stream to fp.
+F|dumps|(obj, *, skipkeys=False, ensure_ascii=True, indent=None, sort_keys=False) -> str|Serialize obj to a JSON formatted string.
+F|load|(fp, *, cls=None, object_hook=None)|Deserialize a JSON document from a file object.
+F|loads|(s, *, cls=None, object_hook=None)|Deserialize a JSON document from a string.
+C|JSONDecodeError|class JSONDecodeError|Raised when the data being deserialized is not a valid JSON document.
+C|JSONEncoder|class JSONEncoder|Extensible JSON encoder.
+C|JSONDecoder|class JSONDecoder|Simple JSON decoder.
+
+[ns:re]
+c|IGNORECASE|int|Perform case-insensitive matching.
+c|I|int|Short for IGNORECASE.
+c|MULTILINE|int|Make ^ and $ match at line boundaries.
+c|M|int|Short for MULTILINE.
+c|DOTALL|int|Make . match any character, including a newline.
+c|S|int|Short for DOTALL.
+c|VERBOSE|int|Allow comments and whitespace in the pattern.
+c|X|int|Short for VERBOSE.
+c|ASCII|int|Make \w, \b, \s and \d match only ASCII characters.
+F|compile|(pattern, flags=0) -> re.Pattern|Compile a regular expression pattern into a pattern object.
+F|escape|(pattern) -> str|Escape special characters in a string.
+F|findall|(pattern, string, flags=0) -> list|Return all non-overlapping matches as a list.
+F|finditer|(pattern, string, flags=0)|Return an iterator of match objects over all non-overlapping matches.
+F|fullmatch|(pattern, string, flags=0) -> re.Match|Match the whole string against the pattern.
+F|match|(pattern, string, flags=0) -> re.Match|Match the pattern at the beginning of the string.
+F|search|(pattern, string, flags=0) -> re.Match|Scan through the string looking for the first match.
+F|split|(pattern, string, maxsplit=0, flags=0) -> list|Split the string by the occurrences of the pattern.
+F|sub|(pattern, repl, string, count=0, flags=0) -> str|Replace the occurrences of the pattern in the string.
+F|subn|(pattern, repl, string, count=0, flags=0) -> tuple|Like sub(), returning (new_string, number_of_subs_made).
+C|Match|class Match|Match object returned by successful matches.
+C|Pattern|class Pattern|Compiled regular expression object.
+C|error|class error|Exception raised for invalid patterns.
+
+[ns:re.Match]
+[inst:re.Match]
+M|end|(group=0) -> int|Return the index of the end of the match.
+M|expand|(template) -> str|Return the string obtained by template substitution.
+M|group|(*groups) -> str|Return one or more subgroups of the match.
+M|groupdict|(default=None) -> dict|Return a dictionary of all named subgroups.
+M|groups|(default=None) -> tuple|Return a tuple of all the subgroups of the match.
+M|span|(group=0) -> tuple|Return the (start, end) of the match.
+M|start|(group=0) -> int|Return the index of the start of the match.
+P|pos|int|The value of pos passed to search() or match().
+P|re|re.Pattern|The pattern object of the match.
+P|string|str|The string passed to match() or search().
+P|lastindex|int|Integer index of the last matched capturing group.
+
+[inst:re.Pattern]
+M|findall|(string, pos=0, endpos=None) -> list|Return all non-overlapping matches as a list.
+M|finditer|(string, pos=0, endpos=None)|Return an iterator over all non-overlapping matches.
+M|fullmatch|(string, pos=0, endpos=None) -> re.Match|Match the whole string.
+M|match|(string, pos=0, endpos=None) -> re.Match|Match at the beginning of the string.
+M|search|(string, pos=0, endpos=None) -> re.Match|Scan through the string for the first match.
+M|split|(string, maxsplit=0) -> list|Split the string by the occurrences of the pattern.
+M|sub|(repl, string, count=0) -> str|Replace the occurrences of the pattern in the string.
+M|subn|(repl, string, count=0) -> tuple|Like sub(), returning the number of substitutions as well.
+P|flags|int|Regex matching flags.
+P|groups|int|Number of capturing groups in the pattern.
+P|pattern|str|The pattern string from which the pattern object was compiled.
+
+[ns:time]
+F|asctime|(t=None) -> str|Convert a time tuple to a string.
+F|ctime|(secs=None) -> str|Convert a time in seconds since the epoch to a string.
+F|gmtime|(secs=None)|Convert seconds since the epoch to a struct_time in UTC.
+F|localtime|(secs=None)|Convert seconds since the epoch to a struct_time in local time.
+F|mktime|(t) -> float|Convert a struct_time in local time to seconds since the epoch.
+F|monotonic|() -> float|Return the value of a monotonic clock, in seconds.
+F|perf_counter|() -> float|Return the value of a performance counter, in seconds.
+F|process_time|() -> float|Return the sum of the system and user CPU time of the process.
+F|sleep|(secs)|Delay execution for a given number of seconds.
+F|strftime|(format, t=None) -> str|Convert a time tuple to a string according to a format.
+F|strptime|(string, format='%a %b %d %H:%M:%S %Y')|Parse a string to a time tuple according to a format.
+F|time|() -> float|Return the current time in seconds since the epoch.
+F|time_ns|() -> int|Return the current time in nanoseconds since the epoch.
+
+[ns:datetime]
+C|datetime|class datetime|Combination of a date and a time.
+C|date|class date|A date (year, month, day).
+C|time|class time|A time of day.
+C|timedelta|class timedelta|Difference between two dates or times.
+C|timezone|class timezone|Fixed offset from UTC.
+c|MINYEAR|int|Smallest year number allowed in a date or datetime object.
+c|MAXYEAR|int|Largest year number allowed in a date or datetime object.
+c|UTC|timezone|The UTC timezone.
+
+[ns:datetime.datetime]
+M|combine|(date, time, tzinfo=None) -> datetime.datetime|Combine a date and a time into a datetime.
+M|fromisoformat|(date_string) -> datetime.datetime|Create a datetime from an ISO 8601 string.
+M|fromtimestamp|(timestamp, tz=None) -> datetime.datetime|Create a datetime from a POSIX timestamp.
+M|now|(tz=None) -> datetime.datetime|Return the current local date and time.
+M|strptime|(date_string, format) -> datetime.datetime|Parse a string into a datetime according to a format.
+M|today|() -> datetime.datetime|Return the current local datetime.
+M|utcnow|() -> datetime.datetime|Return the current UTC date and time (naive).
+c|min|datetime.datetime|The earliest representable datetime.
+c|max|datetime.datetime|The latest representable datetime.
+
+[inst:datetime.datetime]
+P|year|int|Year.
+P|month|int|Month (1-12).
+P|day|int|Day of the month.
+P|hour|int|Hour (0-23).
+P|minute|int|Minute (0-59).
+P|second|int|Second (0-59).
+P|microsecond|int|Microsecond.
+P|tzinfo|object|Time zone info object.
+M|astimezone|(tz=None) -> datetime.datetime|Return the datetime converted to another time zone.
+M|ctime|() -> str|Return a string representing the date and time.
+M|date|() -> datetime.date|Return the date part.
+M|isocalendar|() -> tuple|Return (ISO year, ISO week number, ISO weekday).
+M|isoformat|(sep='T', timespec='auto') -> str|Return the date and time in ISO 8601 format.
+M|isoweekday|() -> int|Return the day of the week (Monday is 1, Sunday is 7).
+M|replace|(year=None, month=None, day=None, hour=None, minute=None, second=None, microsecond=None, tzinfo=None) -> datetime.datetime|Return a datetime with the given fields replaced.
+M|strftime|(format) -> str|Return a string representing the date and time, controlled by a format.
+M|time|() -> datetime.time|Return the time part.
+M|timestamp|() -> float|Return the POSIX timestamp.
+M|timetuple|()|Return a struct_time of the datetime.
+M|utcoffset|() -> datetime.timedelta|Return the UTC offset.
+M|weekday|() -> int|Return the day of the week (Monday is 0, Sunday is 6).
+
+[ns:datetime.date]
+M|fromisoformat|(date_string) -> datetime.date|Create a date from an ISO 8601 string.
+M|fromtimestamp|(timestamp) -> datetime.date|Create a date from a POSIX timestamp.
+M|today|() -> datetime.date|Return the current local date.
+
+[inst:datetime.date]
+P|year|int|Year.
+P|month|int|Month (1-12).
+P|day|int|Day of the month.
+M|ctime|() -> str|Return a string representing the date.
+M|isocalendar|() -> tuple|Return (ISO year, ISO week number, ISO weekday).
+M|isoformat|() -> str|Return the date in ISO 8601 format.
+M|isoweekday|() -> int|Return the day of the week (Monday is 1, Sunday is 7).
+M|replace|(year=None, month=None, day=None) -> datetime.date|Return a date with the given fields replaced.
+M|strftime|(format) -> str|Return a string representing the date, controlled by a format.
+M|weekday|() -> int|Return the day of the week (Monday is 0, Sunday is 6).
+
+[inst:datetime.time]
+P|hour|int|Hour (0-23).
+P|minute|int|Minute (0-59).
+P|second|int|Second (0-59).
+P|microsecond|int|Microsecond.
+M|isoformat|(timespec='auto') -> str|Return the time in ISO 8601 format.
+M|replace|(hour=None, minute=None, second=None, microsecond=None, tzinfo=None) -> datetime.time|Return a time with the given fields replaced.
+M|strftime|(format) -> str|Return a string representing the time, controlled by a format.
+
+[inst:datetime.timedelta]
+P|days|int|Number of days.
+P|seconds|int|Number of seconds (0 to 86399).
+P|microseconds|int|Number of microseconds.
+M|total_seconds|() -> float|Return the total number of seconds in the duration.
+
+[ns:collections]
+C|Counter|class Counter(iterable=None)|Dict subclass for counting hashable items.
+C|OrderedDict|class OrderedDict|Dict subclass that remembers the order entries were added.
+C|defaultdict|class defaultdict(default_factory=None)|Dict subclass that calls a factory function to supply missing values.
+C|deque|class deque(iterable=(), maxlen=None)|List-like container with fast appends and pops on either end.
+C|namedtuple|class namedtuple(typename, field_names)|Factory for tuple subclasses with named fields.
+C|ChainMap|class ChainMap(*maps)|Group multiple dicts into a single view.
+
+[inst:collections.Counter]
+@extends dict
+M|elements|()|Iterate over elements repeating each as many times as its count.
+M|most_common|(n=None) -> list|List the n most common elements and their counts.
+M|subtract|(iterable=None, /, **kwds)|Subtract counts of the iterable from this counter.
+M|total|() -> int|Sum of the counts.
+
+[inst:collections.defaultdict]
+@extends dict
+P|default_factory|object|Factory used to supply missing values.
+
+[inst:collections.OrderedDict]
+@extends dict
+M|move_to_end|(key, last=True)|Move an existing key to either end.
+
+[inst:collections.deque]
+M|append|(x, /)|Add x to the right side of the deque.
+M|appendleft|(x, /)|Add x to the left side of the deque.
+M|clear|()|Remove all elements from the deque.
+M|copy|() -> collections.deque|Return a shallow copy of the deque.
+M|count|(x, /) -> int|Count the number of deque elements equal to x.
+M|extend|(iterable, /)|Extend the right side of the deque with elements from the iterable.
+M|extendleft|(iterable, /)|Extend the left side of the deque with elements from the iterable.
+M|index|(x, start=0, stop=None, /) -> int|Return the position of x in the deque.
+M|insert|(i, x, /)|Insert x into the deque at position i.
+M|pop|()|Remove and return an element from the right side.
+M|popleft|()|Remove and return an element from the left side.
+M|remove|(value, /)|Remove the first occurrence of value.
+M|reverse|()|Reverse the elements of the deque in place.
+M|rotate|(n=1, /)|Rotate the deque n steps to the right.
+P|maxlen|int|Maximum size of the deque, or None.
+
+[ns:itertools]
+F|accumulate|(iterable, func=None, *, initial=None)|Return running totals.
+F|chain|(*iterables)|Chain several iterables into one.
+F|combinations|(iterable, r)|Return r length subsequences of elements from the iterable.
+F|combinations_with_replacement|(iterable, r)|Like combinations(), allowing repeated elements.
+F|compress|(data, selectors)|Filter data, keeping the elements whose selector is true.
+F|count|(start=0, step=1)|Return evenly spaced values starting with start.
+F|cycle|(iterable)|Repeat the elements of an iterable indefinitely.
+F|dropwhile|(predicate, iterable)|Drop items while the predicate is true.
+F|filterfalse|(predicate, iterable)|Keep items for which the predicate is false.
+F|groupby|(iterable, key=None)|Group consecutive items by key.
+F|islice|(iterable, stop)|Slice an iterator.
+F|pairwise|(iterable)|Return successive overlapping pairs.
+F|permutations|(iterable, r=None)|Return successive r length permutations.
+F|product|(*iterables, repeat=1)|Cartesian product of the iterables.
+F|repeat|(object, times=None)|Repeat an object, endlessly or the given number of times.
+F|starmap|(function, iterable)|Apply a function to argument tuples taken from the iterable.
+F|takewhile|(predicate, iterable)|Take items while the predicate is true.
+F|tee|(iterable, n=2)|Return n independent iterators from a single iterable.
+F|zip_longest|(*iterables, fillvalue=None)|Zip iterables, filling missing values.
+
+[ns:functools]
+F|cache|(user_function)|Unbounded cache decorator.
+F|cmp_to_key|(mycmp)|Convert a comparison function to a key function.
+F|lru_cache|(maxsize=128, typed=False)|Least-recently-used cache decorator.
+F|partial|(func, /, *args, **keywords)|Create a function with some arguments frozen.
+F|reduce|(function, iterable, initial=None)|Apply a function of two arguments cumulatively to the items.
+F|singledispatch|(func)|Single-dispatch generic function decorator.
+F|total_ordering|(cls)|Fill in missing ordering methods of a class.
+F|wraps|(wrapped, assigned=(), updated=())|Decorator that copies the metadata of the wrapped function.
+C|cached_property|class cached_property(func)|Transform a method into a property that is computed once.
+
+[ns:pathlib]
+C|Path|class Path(*pathsegments)|Concrete path of the current system.
+C|PurePath|class PurePath(*pathsegments)|Path that does no I/O.
+C|PosixPath|class PosixPath(*pathsegments)|Path on POSIX systems.
+C|WindowsPath|class WindowsPath(*pathsegments)|Path on Windows.
+
+[ns:pathlib.Path]
+M|cwd|() -> pathlib.Path|Return the current working directory as a path.
+M|home|() -> pathlib.Path|Return the home directory of the user.
+
+[inst:pathlib.Path]
+P|name|str|Final path component.
+P|stem|str|Final path component without its suffix.
+P|suffix|str|File extension of the final component.
+P|suffixes|list|List of the file extensions of the final component.
+P|parent|pathlib.Path|Logical parent of the path.
+P|parents|list|Sequence of the logical ancestors of the path.
+P|parts|tuple|Tuple of the path components.
+P|anchor|str|Drive and root of the path.
+M|absolute|() -> pathlib.Path|Return an absolute version of the path.
+M|as_posix|() -> str|Return the path with forward slashes.
+M|chmod|(mode)|Change the mode of the path.
+M|exists|() -> bool|Return whether the path exists.
+M|expanduser|() -> pathlib.Path|Return the path with ~ expanded.
+M|glob|(pattern)|Iterate over the files matching the pattern.
+M|is_absolute|() -> bool|Return whether the path is absolute.
+M|is_dir|() -> bool|Return whether the path is a directory.
+M|is_file|() -> bool|Return whether the path is a regular file.
+M|is_symlink|() -> bool|Return whether the path is a symbolic link.
+M|iterdir|()|Iterate over the entries of the directory.
+M|joinpath|(*other) -> pathlib.Path|Combine the path with the given segments.
+M|mkdir|(mode=0o777, parents=False, exist_ok=False)|Create a new directory at this path.
+M|open|(mode='r', buffering=-1, encoding=None, errors=None, newline=None) -> file|Open the file pointed to by the path.
+M|read_bytes|() -> bytes|Return the contents of the file as bytes.
+M|read_text|(encoding=None, errors=None) -> str|Return the contents of the file as a string.
+M|relative_to|(*other) -> pathlib.Path|Return the path relative to the given one.
+M|rename|(target) -> pathlib.Path|Rename the path to the target.
+M|resolve|(strict=False) -> pathlib.Path|Make the path absolute, resolving symlinks.
+M|rglob|(pattern)|Recursively iterate over the files matching the pattern.
+M|rmdir|()|Remove the empty directory.
+M|stat|()|Return the result of os.stat() for the path.
+M|touch|(mode=0o666, exist_ok=True)|Create the file at this path.
+M|unlink|(missing_ok=False)|Remove the file or symbolic link.
+M|with_name|(name) -> pathlib.Path|Return the path with the file name replaced.
+M|with_stem|(stem) -> pathlib.Path|Return the path with the stem replaced.
+M|with_suffix|(suffix) -> pathlib.Path|Return the path with the suffix replaced.
+M|write_bytes|(data) -> int|Write bytes to the file.
+M|write_text|(data, encoding=None, errors=None, newline=None) -> int|Write text to the file.
+
+[ns:subprocess]
+c|PIPE|int|Special value that indicates a pipe should be created.
+c|STDOUT|int|Special value that merges stderr into stdout.
+c|DEVNULL|int|Special value that discards the output.
+F|call|(args, *, stdin=None, stdout=None, stderr=None, shell=False, cwd=None, timeout=None) -> int|Run a command and return its return code.
+F|check_call|(args, **kwargs) -> int|Run a command, raising CalledProcessError on a non-zero exit code.
+F|check_output|(args, **kwargs)|Run a command and return its output.
+F|getoutput|(cmd) -> str|Return the output of a shell command.
+F|run|(args, *, stdin=None, input=None, capture_output=False, shell=False, cwd=None, timeout=None, check=False, text=None, env=None) -> subprocess.CompletedProcess|Run a command and wait for it to complete.
+C|Popen|class Popen(args, **kwargs)|Execute a child program in a new process.
+C|CalledProcessError|class CalledProcessError|Raised when a process returns a non-zero exit status.
+C|TimeoutExpired|class TimeoutExpired|Raised when a timeout expires while waiting for a child process.
+C|CompletedProcess|class CompletedProcess|Result of run().
+
+[inst:subprocess.CompletedProcess]
+P|args|object|The arguments used to launch the process.
+P|returncode|int|Exit status of the child process.
+P|stdout|str|Captured stdout.
+P|stderr|str|Captured stderr.
+M|check_returncode|()|Raise CalledProcessError if the exit status is non-zero.
+
+[ns:shutil]
+F|copy|(src, dst)|Copy a file to a file or directory.
+F|copy2|(src, dst)|Like copy(), also preserving metadata.
+F|copyfile|(src, dst)|Copy the contents of a file.
+F|copytree|(src, dst, symlinks=False, ignore=None, dirs_exist_ok=False)|Recursively copy a directory tree.
+F|disk_usage|(path)|Return disk usage statistics of the path.
+F|make_archive|(base_name, format, root_dir=None, base_dir=None)|Create an archive file.
+F|move|(src, dst)|Recursively move a file or directory.
+F|rmtree|(path, ignore_errors=False)|Recursively delete a directory tree.
+F|unpack_archive|(filename, extract_dir=None, format=None)|Unpack an archive.
+F|which|(cmd, mode=1, path=None) -> str|Return the path to an executable.
+
+[ns:string]
+c|ascii_letters|str|The concatenation of ascii_lowercase and ascii_uppercase.
+c|ascii_lowercase|str|The lowercase letters a-z.
+c|ascii_uppercase|str|The uppercase letters A-Z.
+c|digits|str|The digits 0-9.
+c|hexdigits|str|The hexadecimal digits.
+c|octdigits|str|The octal digits.
+c|printable|str|Printable ASCII characters.
+c|punctuation|str|ASCII punctuation characters.
+c|whitespace|str|ASCII whitespace characters.
+C|Template|class Template(template)|String template with $-based substitutions.
+F|capwords|(s, sep=None) -> str|Capitalize the words of a string.
+
+[ns:logging]
+c|DEBUG|int|Debug level (10).
+c|INFO|int|Info level (20).
+c|WARNING|int|Warning level (30).
+c|ERROR|int|Error level (40).
+c|CRITICAL|int|Critical level (50).
+F|basicConfig|(*, filename=None, filemode='a', format=None, datefmt=None, level=None, stream=None, handlers=None)|Do basic configuration for the logging system.
+F|critical|(msg, *args, **kwargs)|Log a message with severity CRITICAL on the root logger.
+F|debug|(msg, *args, **kwargs)|Log a message with severity DEBUG on the root logger.
+F|error|(msg, *args, **kwargs)|Log a message with severity ERROR on the root logger.
+F|exception|(msg, *args, exc_info=True, **kwargs)|Log a message with severity ERROR, including exception information.
+F|getLogger|(name=None) -> logging.Logger|Return a logger with the specified name.
+F|info|(msg, *args, **kwargs)|Log a message with severity INFO on the root logger.
+F|warning|(msg, *args, **kwargs)|Log a message with severity WARNING on the root logger.
+C|Logger|class Logger|Logger instances represent a single logging channel.
+C|Formatter|class Formatter(fmt=None, datefmt=None)|Format log records.
+C|Handler|class Handler|Base class of log handlers.
+C|StreamHandler|class StreamHandler(stream=None)|Handler that writes to a stream.
+C|FileHandler|class FileHandler(filename)|Handler that writes to a file.
+
+[inst:logging.Logger]
+M|addHandler|(hdlr)|Add the handler to this logger.
+M|critical|(msg, *args, **kwargs)|Log a message with severity CRITICAL.
+M|debug|(msg, *args, **kwargs)|Log a message with severity DEBUG.
+M|error|(msg, *args, **kwargs)|Log a message with severity ERROR.
+M|exception|(msg, *args, exc_info=True, **kwargs)|Log a message with severity ERROR, including exception information.
+M|info|(msg, *args, **kwargs)|Log a message with severity INFO.
+M|setLevel|(level)|Set the logging level of this logger.
+M|warning|(msg, *args, **kwargs)|Log a message with severity WARNING.
+P|level|int|Level of this logger.
+P|name|str|Name of this logger.
+
+[ns:argparse]
+C|Namespace|class Namespace(**kwargs)|Simple object holding the parsed attributes.
+C|ArgumentParser|class ArgumentParser(prog=None, usage=None, description=None, epilog=None)|Object for parsing command line strings into Python objects.
+c|SUPPRESS|str|Suppress the attribute or help text.
+
+[inst:argparse.ArgumentParser]
+M|add_argument|(*name_or_flags, action=None, nargs=None, const=None, default=None, type=None, choices=None, required=None, help=None, metavar=None, dest=None)|Define how a single command line argument should be parsed.
+M|add_mutually_exclusive_group|(required=False)|Create a mutually exclusive argument group.
+M|add_subparsers|(**kwargs)|Add subcommands to the parser.
+M|error|(message)|Print a usage message and exit.
+M|parse_args|(args=None, namespace=None) -> argparse.Namespace|Convert argument strings to objects.
+M|parse_known_args|(args=None, namespace=None) -> tuple|Like parse_args(), returning the unrecognized arguments as well.
+M|print_help|(file=None)|Print the help message.
+M|print_usage|(file=None)|Print the usage message.
+
+[ns:csv]
+F|reader|(csvfile, dialect='excel', **fmtparams)|Return a reader object that iterates over the lines of the file.
+F|writer|(csvfile, dialect='excel', **fmtparams)|Return a writer object that writes rows to the file.
+C|DictReader|class DictReader(f, fieldnames=None)|Read rows into dictionaries.
+C|DictWriter|class DictWriter(f, fieldnames)|Write dictionaries as rows.
+c|QUOTE_ALL|int|Quote all fields.
+c|QUOTE_MINIMAL|int|Quote fields only when needed.
+c|QUOTE_NONE|int|Never quote fields.
+c|QUOTE_NONNUMERIC|int|Quote all non-numeric fields.
+
+[ns:copy]
+F|copy|(x)|Return a shallow copy of x.
+F|deepcopy|(x, memo=None)|Return a deep copy of x.
+
+[ns:glob]
+F|glob|(pathname, *, root_dir=None, recursive=False) -> list|Return a list of paths matching the pattern.
+F|iglob|(pathname, *, root_dir=None, recursive=False)|Return an iterator of paths matching the pattern.
+F|escape|(pathname) -> str|Escape all special characters.
+
+[ns:hashlib]
+F|md5|(data=b'')|Return a new MD5 hash object.
+F|sha1|(data=b'')|Return a new SHA-1 hash object.
+F|sha256|(data=b'')|Return a new SHA-256 hash object.
+F|sha512|(data=b'')|Return a new SHA-512 hash object.
+F|new|(name, data=b'')|Return a new hash object using the named algorithm.
+F|pbkdf2_hmac|(hash_name, password, salt, iterations, dklen=None) -> bytes|PKCS#5 password-based key derivation function 2.
+
+[ns:base64]
+F|b64decode|(s, altchars=None, validate=False) -> bytes|Decode a Base64 encoded string.
+F|b64encode|(s, altchars=None) -> bytes|Encode bytes using Base64.
+F|b32decode|(s, casefold=False, map01=None) -> bytes|Decode a Base32 encoded string.
+F|b32encode|(s) -> bytes|Encode bytes using Base32.
+F|b16decode|(s, casefold=False) -> bytes|Decode a Base16 encoded string.
+F|b16encode|(s) -> bytes|Encode bytes using Base16.
+F|urlsafe_b64decode|(s) -> bytes|Decode a URL-safe Base64 encoded string.
+F|urlsafe_b64encode|(s) -> bytes|Encode bytes using the URL-safe Base64 alphabet.
+
+[ns:uuid]
+F|uuid1|(node=None, clock_seq=None)|Generate a UUID from the host ID and the current time.
+F|uuid4|()|Generate a random UUID.
+F|uuid5|(namespace, name)|Generate a UUID from the SHA-1 hash of a namespace and a name.
+C|UUID|class UUID(hex=None)|Universally unique identifier.
+
+[ns:threading]
+F|current_thread|() -> threading.Thread|Return the current Thread object.
+F|active_count|() -> int|Return the number of Thread objects currently alive.
+F|enumerate|() -> list|Return a list of all Thread objects currently alive.
+C|Thread|class Thread(group=None, target=None, name=None, args=(), kwargs=None, *, daemon=None)|Thread of control.
+C|Lock|class Lock|Primitive lock.
+C|RLock|class RLock|Reentrant lock.
+C|Event|class Event|Event for thread synchronization.
+C|Condition|class Condition(lock=None)|Condition variable.
+C|Semaphore|class Semaphore(value=1)|Semaphore.
+C|Timer|class Timer(interval, function, args=None, kwargs=None)|Thread that runs a function after an interval.
+
+[inst:threading.Thread]
+M|is_alive|() -> bool|Return whether the thread is alive.
+M|join|(timeout=None)|Wait until the thread terminates.
+M|run|()|Method representing the thread's activity.
+M|start|()|Start the thread's activity.
+P|daemon|bool|Whether the thread is a daemon thread.
+P|name|str|Name of the thread.
+P|ident|int|Thread identifier.
+
+[ns:urllib]
+N|parse|Parse URLs.
+N|request|Open URLs.
+N|error|Exceptions raised by urllib.request.
+
+[ns:urllib.parse]
+F|quote|(string, safe='/', encoding=None, errors=None) -> str|Replace special characters using %xx escapes.
+F|quote_plus|(string, safe='', encoding=None, errors=None) -> str|Like quote(), also replacing spaces with plus signs.
+F|unquote|(string, encoding='utf-8', errors='replace') -> str|Replace %xx escapes with their single-character equivalent.
+F|urlencode|(query, doseq=False, safe='', encoding=None, errors=None) -> str|Encode a mapping or sequence of pairs as a query string.
+F|urljoin|(base, url, allow_fragments=True) -> str|Join a base URL and a possibly relative URL.
+F|urlparse|(url, scheme='', allow_fragments=True)|Parse a URL into six components.
+F|urlsplit|(url, scheme='', allow_fragments=True)|Parse a URL into five components.
+F|parse_qs|(qs, keep_blank_values=False) -> dict|Parse a query string into a dictionary.
+
+[ns:urllib.request]
+F|urlopen|(url, data=None, timeout=None)|Open a URL.
+F|urlretrieve|(url, filename=None)|Download a URL to a local file.
+C|Request|class Request(url, data=None, headers={}, method=None)|An abstraction of a URL request.
+
+[ns:tempfile]
+F|gettempdir|() -> str|Return the name of the directory used for temporary files.
+F|mkdtemp|(suffix=None, prefix=None, dir=None) -> str|Create a temporary directory.
+F|mkstemp|(suffix=None, prefix=None, dir=None, text=False) -> tuple|Create a temporary file.
+F|NamedTemporaryFile|(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None, delete=True) -> file|Create a temporary file with a visible name.
+F|TemporaryFile|(mode='w+b', buffering=-1, encoding=None, newline=None, suffix=None, prefix=None, dir=None) -> file|Create an unnamed temporary file.
+C|TemporaryDirectory|class TemporaryDirectory(suffix=None, prefix=None, dir=None)|Temporary directory removed on exit.
+
+[ns:enum]
+C|Enum|class Enum|Base class for enumerations.
+C|IntEnum|class IntEnum|Enum whose members are also integers.
+C|Flag|class Flag|Base class for flags that can be combined with bitwise operators.
+C|IntFlag|class IntFlag|Flag whose members are also integers.
+C|StrEnum|class StrEnum|Enum whose members are also strings.
+F|auto|()|Generate the next value of an enumeration member.
+F|unique|(enumeration)|Class decorator ensuring only one name is bound to any value.
+
+[ns:dataclasses]
+F|asdict|(obj, *, dict_factory=dict) -> dict|Convert a dataclass instance to a dict.
+F|astuple|(obj, *, tuple_factory=tuple) -> tuple|Convert a dataclass instance to a tuple.
+F|dataclass|(cls=None, /, *, init=True, repr=True, eq=True, order=False, frozen=False)|Decorator that adds generated special methods to a class.
+F|field|(*, default=None, default_factory=None, init=True, repr=True)|Customize a dataclass field.
+F|fields|(class_or_instance) -> tuple|Return a tuple of the fields of a dataclass.
+F|replace|(obj, /, **changes)|Create a new object of the same type with some fields replaced.
+
+[ns:typing]
+C|Any|class Any|Special type that is compatible with every type.
+C|Callable|class Callable|Callable type.
+C|Dict|class Dict|Generic alias of dict.
+C|List|class List|Generic alias of list.
+C|Optional|class Optional|Optional type.
+C|Set|class Set|Generic alias of set.
+C|Tuple|class Tuple|Generic alias of tuple.
+C|Union|class Union|Union type.
+C|Iterable|class Iterable|Generic alias of collections.abc.Iterable.
+C|Iterator|class Iterator|Generic alias of collections.abc.Iterator.
+C|Sequence|class Sequence|Generic alias of collections.abc.Sequence.
+C|Mapping|class Mapping|Generic alias of collections.abc.Mapping.
+C|Protocol|class Protocol|Base class for protocol classes.
+C|TypedDict|class TypedDict|Dictionary with a fixed set of keys.
+C|NamedTuple|class NamedTuple|Typed version of collections.namedtuple().
+C|Literal|class Literal|Literal type.
+C|TypeVar|class TypeVar(name)|Type variable.
+C|Generic|class Generic|Abstract base class for generic types.
+C|ClassVar|class ClassVar|Special type construct to mark class variables.
+C|Final|class Final|Special type construct to indicate final names.
+c|TYPE_CHECKING|bool|True only when type checkers analyze the code.
+F|cast|(typ, val)|Cast a value to a type (no-op at run time).
+F|overload|(func)|Decorator for overloaded functions.
+
+[ns:statistics]
+F|mean|(data) -> float|Arithmetic mean of the data.
+F|median|(data)|Median (middle value) of the data.
+F|mode|(data)|Most common value of the data.
+F|stdev|(data, xbar=None) -> float|Sample standard deviation.
+F|pstdev|(data, mu=None) -> float|Population standard deviation.
+F|variance|(data, xbar=None) -> float|Sample variance.
+F|pvariance|(data, mu=None) -> float|Population variance.
+
+[ns:textwrap]
+F|dedent|(text) -> str|Remove any common leading whitespace from every line.
+F|fill|(text, width=70, **kwargs) -> str|Wrap a paragraph of text into a single string.
+F|indent|(text, prefix, predicate=None) -> str|Add a prefix to the beginning of selected lines.
+F|shorten|(text, width, **kwargs) -> str|Collapse and truncate text to fit the given width.
+F|wrap|(text, width=70, **kwargs) -> list|Wrap a paragraph of text into a list of lines.
+
+[ns:platform]
+F|machine|() -> str|Return the machine type.
+F|node|() -> str|Return the network name of the computer.
+F|platform|() -> str|Return a single string identifying the underlying platform.
+F|python_version|() -> str|Return the Python version as a string.
+F|release|() -> str|Return the system release.
+F|system|() -> str|Return the system name.
+
+[ns:traceback]
+F|format_exc|(limit=None, chain=True) -> str|Return the exception being handled as a string.
+F|print_exc|(limit=None, file=None, chain=True)|Print the exception being handled.
+F|print_stack|(f=None, limit=None, file=None)|Print the current stack.
+F|format_exception|(exc, /, value=None, tb=None) -> list|Format the exception and traceback.
+
+[ns:heapq]
+F|heapify|(x)|Transform a list into a heap, in place.
+F|heappop|(heap)|Pop and return the smallest item from the heap.
+F|heappush|(heap, item)|Push an item onto the heap.
+F|heappushpop|(heap, item)|Push an item, then pop and return the smallest.
+F|heapreplace|(heap, item)|Pop and return the smallest item, then push the new one.
+F|merge|(*iterables, key=None, reverse=False)|Merge sorted inputs into a single sorted output.
+F|nlargest|(n, iterable, key=None) -> list|Return the n largest elements.
+F|nsmallest|(n, iterable, key=None) -> list|Return the n smallest elements.
+
+[ns:bisect]
+F|bisect|(a, x, lo=0, hi=None, *, key=None) -> int|Alias of bisect_right.
+F|bisect_left|(a, x, lo=0, hi=None, *, key=None) -> int|Return the insertion point of x in the sorted list a (leftmost).
+F|bisect_right|(a, x, lo=0, hi=None, *, key=None) -> int|Return the insertion point of x in the sorted list a (rightmost).
+F|insort|(a, x, lo=0, hi=None, *, key=None)|Insert x in the sorted list a.
+
+[ns:asyncio]
+F|run|(main, *, debug=None)|Run a coroutine and return the result.
+F|sleep|(delay, result=None)|Block for delay seconds (awaitable).
+F|gather|(*aws, return_exceptions=False)|Run awaitables concurrently.
+F|create_task|(coro, *, name=None)|Wrap a coroutine in a Task and schedule it.
+F|wait_for|(aw, timeout)|Wait for an awaitable with a timeout.
+F|get_event_loop|()|Return the running event loop.
+C|Queue|class Queue(maxsize=0)|Asynchronous FIFO queue.
+C|Lock|class Lock|Mutex lock for coroutines.
+C|Event|class Event|Event for coroutines.
+C|Semaphore|class Semaphore(value=1)|Semaphore for coroutines.
+C|TimeoutError|class TimeoutError|The operation exceeded the given deadline.
+
+[ns:pickle]
+F|dump|(obj, file, protocol=None)|Write the pickled representation of obj to the open file.
+F|dumps|(obj, protocol=None) -> bytes|Return the pickled representation of obj as bytes.
+F|load|(file)|Read a pickled object from the open file.
+F|loads|(data)|Read a pickled object from bytes.
+
+[ns:sqlite3]
+F|connect|(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True)|Open a connection to an SQLite database.
+c|PARSE_DECLTYPES|int|Parse declared column types.
+C|Error|class Error|Base class of the sqlite3 exceptions.
+C|Row|class Row|Row factory giving access to columns by name.
+
+[ns:__modules__]
+N|abc|Abstract base classes.
+N|argparse|Command line option and argument parsing.
+N|array|Efficient arrays of numeric values.
+N|ast|Abstract syntax trees.
+N|asyncio|Asynchronous I/O.
+N|atexit|Exit handlers.
+N|base64|Base16, Base32, Base64 data encodings.
+N|bisect|Array bisection algorithm.
+N|builtins|Built-in objects.
+N|calendar|Calendar related functions.
+N|cmath|Mathematical functions for complex numbers.
+N|collections|Container datatypes.
+N|collections.abc|Abstract base classes for containers.
+N|concurrent|Concurrent execution.
+N|concurrent.futures|Launching parallel tasks.
+N|configparser|Configuration file parser.
+N|contextlib|Utilities for with-statement contexts.
+N|copy|Shallow and deep copy operations.
+N|csv|CSV file reading and writing.
+N|ctypes|Foreign function library.
+N|dataclasses|Data classes.
+N|datetime|Basic date and time types.
+N|decimal|Decimal fixed point and floating point arithmetic.
+N|difflib|Helpers for computing deltas.
+N|email|Email and MIME handling package.
+N|enum|Support for enumerations.
+N|errno|Standard errno system symbols.
+N|fnmatch|Unix filename pattern matching.
+N|fractions|Rational numbers.
+N|ftplib|FTP protocol client.
+N|functools|Higher-order functions and operations on callable objects.
+N|gc|Garbage collector interface.
+N|getpass|Portable password input.
+N|glob|Unix style pathname pattern expansion.
+N|gzip|Support for gzip files.
+N|hashlib|Secure hashes and message digests.
+N|heapq|Heap queue algorithm.
+N|hmac|Keyed-hashing for message authentication.
+N|html|HyperText Markup Language support.
+N|http|HTTP modules.
+N|http.client|HTTP protocol client.
+N|http.server|HTTP servers.
+N|imaplib|IMAP4 protocol client.
+N|importlib|The implementation of import.
+N|inspect|Inspect live objects.
+N|io|Core tools for working with streams.
+N|ipaddress|IPv4/IPv6 manipulation library.
+N|itertools|Functions creating iterators for efficient looping.
+N|json|JSON encoder and decoder.
+N|keyword|Testing for Python keywords.
+N|locale|Internationalization services.
+N|logging|Logging facility for Python.
+N|logging.handlers|Logging handlers.
+N|lzma|Compression using the LZMA algorithm.
+N|math|Mathematical functions.
+N|mimetypes|Map filenames to MIME types.
+N|multiprocessing|Process-based parallelism.
+N|numbers|Numeric abstract base classes.
+N|operator|Standard operators as functions.
+N|os|Miscellaneous operating system interfaces.
+N|os.path|Common pathname manipulations.
+N|pathlib|Object-oriented filesystem paths.
+N|pickle|Python object serialization.
+N|platform|Access to underlying platform's identifying data.
+N|pprint|Data pretty printer.
+N|queue|A synchronized queue class.
+N|random|Generate pseudo-random numbers.
+N|re|Regular expression operations.
+N|sched|Event scheduler.
+N|secrets|Generate secure random numbers.
+N|select|Waiting for I/O completion.
+N|shlex|Simple lexical analysis.
+N|shutil|High-level file operations.
+N|signal|Set handlers for asynchronous events.
+N|smtplib|SMTP protocol client.
+N|socket|Low-level networking interface.
+N|sqlite3|DB-API 2.0 interface for SQLite databases.
+N|ssl|TLS/SSL wrapper for socket objects.
+N|statistics|Mathematical statistics functions.
+N|string|Common string operations.
+N|struct|Interpret bytes as packed binary data.
+N|subprocess|Subprocess management.
+N|sys|System-specific parameters and functions.
+N|tarfile|Read and write tar archive files.
+N|tempfile|Generate temporary files and directories.
+N|textwrap|Text wrapping and filling.
+N|threading|Thread-based parallelism.
+N|time|Time access and conversions.
+N|timeit|Measure execution time of small code snippets.
+N|tkinter|Python interface to Tcl/Tk.
+N|traceback|Print or retrieve a stack traceback.
+N|types|Dynamic type creation and names for built-in types.
+N|typing|Support for type hints.
+N|unittest|Unit testing framework.
+N|unittest.mock|Mock object library.
+N|urllib|URL handling modules.
+N|urllib.error|Exceptions raised by urllib.request.
+N|urllib.parse|Parse URLs into components.
+N|urllib.request|Extensible library for opening URLs.
+N|uuid|UUID objects.
+N|venv|Creation of virtual environments.
+N|warnings|Warning control.
+N|weakref|Weak references.
+N|webbrowser|Convenient web-browser controller.
+N|xml|XML processing modules.
+N|xml.etree.ElementTree|The ElementTree XML API.
+N|zipfile|Work with ZIP archives.
+N|zlib|Compression compatible with gzip.
