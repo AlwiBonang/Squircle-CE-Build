@@ -1168,7 +1168,207 @@ c|PARSE_DECLTYPES|int|Parse declared column types.
 C|Error|class Error|Base class of the sqlite3 exceptions.
 C|Row|class Row|Row factory giving access to columns by name.
 
+[ns:requests]
+F|get|(url, params=None, **kwargs) -> requests.Response|Send a GET request.
+F|post|(url, data=None, json=None, **kwargs) -> requests.Response|Send a POST request.
+F|put|(url, data=None, **kwargs) -> requests.Response|Send a PUT request.
+F|patch|(url, data=None, **kwargs) -> requests.Response|Send a PATCH request.
+F|delete|(url, **kwargs) -> requests.Response|Send a DELETE request.
+F|head|(url, **kwargs) -> requests.Response|Send a HEAD request.
+F|options|(url, **kwargs) -> requests.Response|Send an OPTIONS request.
+F|request|(method, url, **kwargs) -> requests.Response|Construct and send a request.
+C|Session|class Session()|Session that persists cookies and settings across requests.
+C|Response|class Response|The response to an HTTP request.
+C|RequestException|class RequestException|Base exception for all requests errors.
+C|HTTPError|class HTTPError|An HTTP error occurred.
+C|ConnectionError|class ConnectionError|A connection error occurred.
+C|Timeout|class Timeout|The request timed out.
+C|TooManyRedirects|class TooManyRedirects|Too many redirects.
+c|codes|object|Lookup table of HTTP status codes.
+
+[inst:requests.Response]
+P|status_code|int|HTTP status code.
+P|text|str|Content of the response, decoded as text.
+P|content|bytes|Content of the response in bytes.
+P|headers|dict|Response headers.
+P|cookies|dict|Cookies sent back by the server.
+P|url|str|Final URL of the response.
+P|encoding|str|Encoding used to decode text.
+P|ok|bool|True if status_code is less than 400.
+P|reason|str|Textual reason of the status code.
+P|elapsed|datetime.timedelta|Time between sending the request and the response.
+M|json|(**kwargs)|Return the JSON-decoded body of the response.
+M|raise_for_status|()|Raise HTTPError if the status code is 4xx or 5xx.
+M|iter_content|(chunk_size=1, decode_unicode=False)|Iterate over the response data in chunks.
+M|iter_lines|(chunk_size=512, decode_unicode=False, delimiter=None)|Iterate over the response data one line at a time.
+M|close|()|Release the connection back to the pool.
+
+[inst:requests.Session]
+P|headers|dict|Headers sent with every request.
+P|cookies|dict|Cookies persisted across requests.
+P|auth|tuple|Default authentication.
+P|proxies|dict|Proxies for each request.
+P|verify|bool|SSL verification flag.
+M|get|(url, **kwargs) -> requests.Response|Send a GET request.
+M|post|(url, data=None, json=None, **kwargs) -> requests.Response|Send a POST request.
+M|put|(url, data=None, **kwargs) -> requests.Response|Send a PUT request.
+M|patch|(url, data=None, **kwargs) -> requests.Response|Send a PATCH request.
+M|delete|(url, **kwargs) -> requests.Response|Send a DELETE request.
+M|head|(url, **kwargs) -> requests.Response|Send a HEAD request.
+M|request|(method, url, **kwargs) -> requests.Response|Send a request.
+M|close|()|Close all adapters and the session.
+
+[ns:numpy]
+N|random|Random sampling.
+c|pi|float|The constant pi.
+c|e|float|Euler's number.
+c|nan|float|Not a number.
+c|inf|float|Positive infinity.
+F|array|(object, dtype=None) -> numpy.ndarray|Create an array.
+F|zeros|(shape, dtype=float) -> numpy.ndarray|Array of zeros.
+F|ones|(shape, dtype=float) -> numpy.ndarray|Array of ones.
+F|empty|(shape, dtype=float) -> numpy.ndarray|Uninitialized array.
+F|full|(shape, fill_value, dtype=None) -> numpy.ndarray|Array filled with a value.
+F|eye|(N, M=None, k=0) -> numpy.ndarray|Identity matrix.
+F|arange|(start, stop=None, step=1) -> numpy.ndarray|Evenly spaced values within an interval.
+F|linspace|(start, stop, num=50) -> numpy.ndarray|Evenly spaced numbers over an interval.
+F|reshape|(a, newshape) -> numpy.ndarray|Give a new shape to an array.
+F|concatenate|(arrays, axis=0) -> numpy.ndarray|Join arrays along an axis.
+F|stack|(arrays, axis=0) -> numpy.ndarray|Join arrays along a new axis.
+F|dot|(a, b)|Dot product of two arrays.
+F|sum|(a, axis=None)|Sum of array elements.
+F|mean|(a, axis=None)|Arithmetic mean.
+F|median|(a, axis=None)|Median.
+F|std|(a, axis=None)|Standard deviation.
+F|var|(a, axis=None)|Variance.
+F|min|(a, axis=None)|Minimum value.
+F|max|(a, axis=None)|Maximum value.
+F|argmin|(a, axis=None)|Index of the minimum value.
+F|argmax|(a, axis=None)|Index of the maximum value.
+F|sqrt|(x)|Square root.
+F|exp|(x)|Exponential.
+F|log|(x)|Natural logarithm.
+F|sin|(x)|Sine.
+F|cos|(x)|Cosine.
+F|abs|(x)|Absolute value.
+F|round|(a, decimals=0)|Round to the given number of decimals.
+F|sort|(a, axis=-1) -> numpy.ndarray|Return a sorted copy of an array.
+F|unique|(ar)|Find the unique elements of an array.
+F|where|(condition, x=None, y=None)|Elements chosen from x or y depending on condition.
+F|isnan|(x)|Test for NaN.
+F|transpose|(a) -> numpy.ndarray|Reverse the axes of an array.
+F|save|(file, arr)|Save an array to a .npy file.
+F|load|(file)|Load arrays from a .npy file.
+F|loadtxt|(fname, delimiter=None)|Load data from a text file.
+C|ndarray|class ndarray|N-dimensional array.
+
+[ns:numpy.random]
+F|rand|(*shape)|Random values in a given shape.
+F|randn|(*shape)|Samples from the standard normal distribution.
+F|randint|(low, high=None, size=None)|Random integers.
+F|choice|(a, size=None, replace=True)|Random sample from an array.
+F|shuffle|(x)|Shuffle an array in place.
+F|seed|(seed=None)|Seed the generator.
+F|uniform|(low=0.0, high=1.0, size=None)|Samples from a uniform distribution.
+F|normal|(loc=0.0, scale=1.0, size=None)|Samples from a normal distribution.
+
+[inst:numpy.ndarray]
+P|shape|tuple|Tuple of array dimensions.
+P|ndim|int|Number of dimensions.
+P|size|int|Number of elements.
+P|dtype|object|Data type of the elements.
+P|T|numpy.ndarray|Transposed array.
+M|sum|(axis=None)|Sum of the elements.
+M|mean|(axis=None)|Mean of the elements.
+M|std|(axis=None)|Standard deviation.
+M|min|(axis=None)|Minimum value.
+M|max|(axis=None)|Maximum value.
+M|argmax|(axis=None)|Index of the maximum value.
+M|argmin|(axis=None)|Index of the minimum value.
+M|reshape|(*shape) -> numpy.ndarray|Return an array with a new shape.
+M|flatten|() -> numpy.ndarray|Return a flattened copy.
+M|astype|(dtype) -> numpy.ndarray|Copy of the array cast to a type.
+M|copy|() -> numpy.ndarray|Return a copy of the array.
+M|tolist|() -> list|Return the array as a Python list.
+M|transpose|() -> numpy.ndarray|Return the transposed array.
+M|sort|(axis=-1)|Sort the array in place.
+M|dot|(b)|Dot product.
+M|cumsum|(axis=None) -> numpy.ndarray|Cumulative sum.
+
+[ns:pandas]
+F|read_csv|(filepath_or_buffer, sep=',', header='infer', index_col=None, nrows=None) -> pandas.DataFrame|Read a CSV file into a DataFrame.
+F|read_excel|(io, sheet_name=0) -> pandas.DataFrame|Read an Excel file into a DataFrame.
+F|read_json|(path_or_buf) -> pandas.DataFrame|Read a JSON file into a DataFrame.
+F|read_sql|(sql, con) -> pandas.DataFrame|Read a SQL query into a DataFrame.
+F|concat|(objs, axis=0, ignore_index=False) -> pandas.DataFrame|Concatenate pandas objects.
+F|merge|(left, right, how='inner', on=None) -> pandas.DataFrame|Merge DataFrames.
+F|to_datetime|(arg, format=None)|Convert argument to datetime.
+F|isna|(obj)|Detect missing values.
+F|notna|(obj)|Detect non-missing values.
+C|DataFrame|class DataFrame(data=None, index=None, columns=None)|Two-dimensional tabular data.
+C|Series|class Series(data=None, index=None, name=None)|One-dimensional labeled array.
+
+[inst:pandas.DataFrame]
+P|shape|tuple|Number of rows and columns.
+P|columns|object|Column labels.
+P|index|object|Row labels.
+P|dtypes|pandas.Series|Data type of each column.
+P|values|numpy.ndarray|Underlying numpy array.
+P|loc|object|Label-based indexer.
+P|iloc|object|Position-based indexer.
+M|head|(n=5) -> pandas.DataFrame|First n rows.
+M|tail|(n=5) -> pandas.DataFrame|Last n rows.
+M|info|()|Print a concise summary.
+M|describe|() -> pandas.DataFrame|Summary statistics.
+M|copy|() -> pandas.DataFrame|Make a copy.
+M|drop|(labels=None, axis=0, columns=None) -> pandas.DataFrame|Drop rows or columns.
+M|dropna|(axis=0) -> pandas.DataFrame|Remove missing values.
+M|fillna|(value=None) -> pandas.DataFrame|Fill missing values.
+M|rename|(columns=None) -> pandas.DataFrame|Rename columns or index.
+M|sort_values|(by, ascending=True) -> pandas.DataFrame|Sort by values.
+M|reset_index|(drop=False) -> pandas.DataFrame|Reset the index.
+M|set_index|(keys) -> pandas.DataFrame|Set the index from columns.
+M|groupby|(by)|Group by columns.
+M|apply|(func, axis=0)|Apply a function along an axis.
+M|merge|(right, how='inner', on=None) -> pandas.DataFrame|Merge with another DataFrame.
+M|to_csv|(path_or_buf=None, index=True)|Write to a CSV file.
+M|to_excel|(excel_writer, index=True)|Write to an Excel file.
+M|to_dict|(orient='dict') -> dict|Convert to a dictionary.
+M|to_numpy|() -> numpy.ndarray|Convert to a numpy array.
+M|isna|() -> pandas.DataFrame|Detect missing values.
+M|sum|(axis=0) -> pandas.Series|Sum of the values.
+M|mean|(axis=0) -> pandas.Series|Mean of the values.
+M|count|() -> pandas.Series|Count non-NA cells.
+M|unique|() -> numpy.ndarray|Unique values.
+
+[inst:pandas.Series]
+P|values|numpy.ndarray|Underlying numpy array.
+P|index|object|Index labels.
+P|dtype|object|Data type.
+P|shape|tuple|Shape of the data.
+M|head|(n=5) -> pandas.Series|First n elements.
+M|tail|(n=5) -> pandas.Series|Last n elements.
+M|unique|() -> numpy.ndarray|Unique values.
+M|value_counts|() -> pandas.Series|Count unique values.
+M|sum|()|Sum of the values.
+M|mean|()|Mean of the values.
+M|min|()|Minimum value.
+M|max|()|Maximum value.
+M|apply|(func) -> pandas.Series|Apply a function to each element.
+M|map|(arg) -> pandas.Series|Map values using a mapping.
+M|astype|(dtype) -> pandas.Series|Cast to a type.
+M|isna|() -> pandas.Series|Detect missing values.
+M|fillna|(value=None) -> pandas.Series|Fill missing values.
+M|dropna|() -> pandas.Series|Remove missing values.
+M|sort_values|(ascending=True) -> pandas.Series|Sort by values.
+M|tolist|() -> list|Return as a Python list.
+M|to_numpy|() -> numpy.ndarray|Convert to a numpy array.
+
 [ns:__modules__]
+N|requests|HTTP library (third party).
+N|numpy|Numerical arrays (third party).
+N|numpy.random|Random sampling in numpy.
+N|pandas|Data analysis (third party).
 N|abc|Abstract base classes.
 N|argparse|Command line option and argument parsing.
 N|array|Efficient arrays of numeric values.
