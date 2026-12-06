@@ -127,6 +127,8 @@ internal class FilesHeaderViewModel @Inject constructor(
                     R.string.settings_icon_pack_import_success,
                     imported.name,
                     imported.iconCount,
+                    imported.fileRules,
+                    imported.folderRules,
                 )
             } catch (e: CancellationException) {
                 throw e

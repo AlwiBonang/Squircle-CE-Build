@@ -168,6 +168,7 @@ internal class IconPackImporter(private val context: Context) {
                     rootFolderExpanded = icon(json.optString("rootFolderExpanded", "")),
                     fileNames = iconMap(json.optJSONObject("fileNames")),
                     fileExtensions = iconMap(json.optJSONObject("fileExtensions")),
+                    languageIds = iconMap(json.optJSONObject("languageIds")),
                     folderNames = iconMap(json.optJSONObject("folderNames")),
                     folderNamesExpanded = iconMap(json.optJSONObject("folderNamesExpanded")),
                 )
@@ -183,7 +184,15 @@ internal class IconPackImporter(private val context: Context) {
                 )
             }
 
-            val info = IconPackInfo(id = id, name = name, iconCount = iconCount)
+            val info = IconPackInfo(
+                id = id,
+                name = name,
+                iconCount = iconCount,
+                fileRules = listOf(base.file, light.file).count { it != null } +
+                    base.fileNames.size + base.fileExtensions.size + base.languageIds.size,
+                folderRules = listOf(base.folder, base.folderExpanded).count { it != null } +
+                    base.folderNames.size + base.folderNamesExpanded.size,
+            )
             IconPackFormat.write(stagingDir, info, base, light)
 
             val targetDir = File(packsDir, id)

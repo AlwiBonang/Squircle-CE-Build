@@ -11,6 +11,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.blacksquircle.ui.feature.editor.api.model.EditorOutlineItem
 import com.blacksquircle.ui.filesystem.base.model.FileModel
 import com.blacksquircle.ui.ds.SquircleTheme
+import com.blacksquircle.ui.ds.iconpack.PackIcon
 import com.blacksquircle.ui.ds.R as UiR
 
 @Composable
@@ -31,6 +33,7 @@ internal fun ExplorerBottomSections(
 ) {
     var outlineExpanded by rememberSaveable { mutableStateOf(false) }
     var recentExpanded by rememberSaveable { mutableStateOf(false) }
+    val iconPack = rememberActiveIconPack()
 
     Column(
         modifier = modifier
@@ -98,11 +101,19 @@ internal fun ExplorerBottomSections(
                             .padding(start = 28.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            painter = painterResource(UiR.drawable.ic_file),
-                            contentDescription = null,
-                            tint = SquircleTheme.colors.colorTextAndIconSecondary,
-                        )
+                        val iconPath = remember(iconPack, file.name) { iconPack.file(file.name) }
+                        val builtInIcon: @Composable () -> Unit = {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_file),
+                                contentDescription = null,
+                                tint = SquircleTheme.colors.colorTextAndIconSecondary,
+                            )
+                        }
+                        if (iconPath != null) {
+                            PackIcon(path = iconPath, fallback = builtInIcon)
+                        } else {
+                            builtInIcon()
+                        }
                         Text(
                             text = file.name,
                             color = SquircleTheme.colors.colorTextAndIconPrimary,

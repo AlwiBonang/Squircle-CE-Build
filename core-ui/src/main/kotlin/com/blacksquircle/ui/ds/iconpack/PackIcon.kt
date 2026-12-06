@@ -19,6 +19,7 @@ package com.blacksquircle.ui.ds.iconpack
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.util.Log
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
@@ -125,6 +126,7 @@ internal object PackIconLoader {
                 else -> decodeRaster(file, sizePx)
             }
         } catch (e: Exception) {
+            Log.w("PackIcon", "Can't render icon ${file.name}: ${e.message}")
             null
         }
         if (bitmap == null) return null

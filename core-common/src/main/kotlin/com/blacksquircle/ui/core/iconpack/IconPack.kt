@@ -27,6 +27,10 @@ data class IconPackInfo(
     val id: String,
     val name: String,
     val iconCount: Int,
+    /** Number of rules that map files to icons (default icon, names, extensions). */
+    val fileRules: Int = 0,
+    /** Number of rules that map folders to icons (default icon, names). */
+    val folderRules: Int = 0,
 )
 
 /**
@@ -43,6 +47,7 @@ internal data class IconSet(
     val rootFolderExpanded: String? = null,
     val fileNames: Map<String, String> = emptyMap(),
     val fileExtensions: Map<String, String> = emptyMap(),
+    val languageIds: Map<String, String> = emptyMap(),
     val folderNames: Map<String, String> = emptyMap(),
     val folderNamesExpanded: Map<String, String> = emptyMap(),
 )
@@ -94,6 +99,9 @@ class IconPack internal constructor(
             val extension = lower.substring(dot + 1)
             lookup(sets) { it.fileExtensions[extension] }?.let { return it }
             dot = lower.indexOf('.', dot + 1)
+        }
+        LanguageIds.guess(lower)?.let { languageId ->
+            lookup(sets) { it.languageIds[languageId] }?.let { return it }
         }
         return lookup(sets) { it.file }
     }
@@ -153,6 +161,8 @@ internal object IconPackFormat {
             .put("id", info.id)
             .put("name", info.name)
             .put("iconCount", info.iconCount)
+            .put("fileRules", info.fileRules)
+            .put("folderRules", info.folderRules)
         File(dir, INFO_FILE).writeText(infoJson.toString())
 
         val packJson = JSONObject()
@@ -171,6 +181,8 @@ internal object IconPackFormat {
                 id = json.getString("id"),
                 name = json.getString("name"),
                 iconCount = json.optInt("iconCount", 0),
+                fileRules = json.optInt("fileRules", 0),
+                folderRules = json.optInt("folderRules", 0),
             )
         } catch (e: Exception) {
             null
@@ -201,6 +213,7 @@ internal object IconPackFormat {
         rootFolderExpanded?.let { json.put("rootFolderExpanded", it) }
         json.put("fileNames", fileNames.toJson())
         json.put("fileExtensions", fileExtensions.toJson())
+        json.put("languageIds", languageIds.toJson())
         json.put("folderNames", folderNames.toJson())
         json.put("folderNamesExpanded", folderNamesExpanded.toJson())
         return json
@@ -216,6 +229,7 @@ internal object IconPackFormat {
             rootFolderExpanded = stringOrNull("rootFolderExpanded"),
             fileNames = optJSONObject("fileNames").toStringMap(),
             fileExtensions = optJSONObject("fileExtensions").toStringMap(),
+            languageIds = optJSONObject("languageIds").toStringMap(),
             folderNames = optJSONObject("folderNames").toStringMap(),
             folderNamesExpanded = optJSONObject("folderNamesExpanded").toStringMap(),
         )

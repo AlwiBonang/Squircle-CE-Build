@@ -68,6 +68,7 @@ internal fun ExplorerPanelToolbar(
     var workspaceExpanded by rememberSaveable { mutableStateOf(false) }
     var menuExpanded by rememberSaveable { mutableStateOf(false) }
     var projectInfo by rememberSaveable { mutableStateOf<WorkspaceModel?>(null) }
+    val iconPack = rememberActiveIconPack()
 
     Column(
         modifier = modifier
@@ -131,14 +132,14 @@ internal fun ExplorerPanelToolbar(
                 .padding(horizontal = 10.dp, vertical = 0.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(UiR.drawable.ic_folder),
-                contentDescription = null,
+            FolderIcon(
+                iconPack = iconPack,
+                isExpanded = false,
+                size = 20.dp,
                 tint = SquircleTheme.colors.colorTextAndIconSecondary,
-                modifier = Modifier.size(20.dp),
             )
             Text(
-                text = "Workspace: ${selectedWorkspace?.name ?: "Storage"}",
+                text = "Workspace:${selectedWorkspace?.name ?: "Storage"}",
                 color = SquircleTheme.colors.colorTextAndIconPrimary,
                 style = SquircleTheme.typography.text14Medium,
                 modifier = Modifier
@@ -176,15 +177,12 @@ internal fun ExplorerPanelToolbar(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Icon(
-                                painter = painterResource(
-                                    if (isSelected) UiR.drawable.ic_folder_open
-                                    else UiR.drawable.ic_folder
-                                ),
-                                contentDescription = null,
+                            FolderIcon(
+                                iconPack = iconPack,
+                                isExpanded = isSelected,
+                                size = 22.dp,
                                 tint = if (isSelected) SquircleTheme.colors.colorPrimary
                                 else SquircleTheme.colors.colorTextAndIconSecondary,
-                                modifier = Modifier.size(22.dp),
                             )
                             Column(
                                 modifier = Modifier.weight(1f).padding(start = 12.dp),

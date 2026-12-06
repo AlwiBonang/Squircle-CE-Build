@@ -25,22 +25,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.util.fastAny
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.blacksquircle.ui.core.iconpack.IconPack
-import com.blacksquircle.ui.core.internal.provideCoreApi
-import com.blacksquircle.ui.ds.SquircleTheme
 import com.blacksquircle.ui.feature.explorer.ui.explorer.model.FileNode
-import kotlinx.coroutines.flow.MutableStateFlow
-
-private val NoIconPack = MutableStateFlow<IconPack?>(null)
 
 @Composable
 internal fun FileExplorer(
@@ -53,14 +43,7 @@ internal fun FileExplorer(
 ) {
     val hapticFeedback = LocalHapticFeedback.current
 
-    // Icon pack selected in Settings -> Files. Previews have no application component.
-    val context = LocalContext.current
-    val isPreview = LocalInspectionMode.current
-    val iconPackManager = remember(context, isPreview) {
-        if (isPreview) null else context.provideCoreApi().provideIconPackManager()
-    }
-    val iconPack by (iconPackManager?.activePack ?: NoIconPack).collectAsStateWithLifecycle()
-    val isLightTheme = !SquircleTheme.colors.isDark
+    val iconPack = rememberActiveIconPack()
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val viewportWidth = maxWidth
@@ -77,18 +60,17 @@ internal fun FileExplorer(
                 val isSelected = selectedNodes.fastAny { it.key == fileNode.key }
                 val iconPath = remember(
                     iconPack,
-                    isLightTheme,
                     fileNode.file.name,
                     fileNode.isDirectory,
                     fileNode.isExpanded,
                     fileNode.isRoot,
                 ) {
-                    iconPack?.resolve(
+                    iconPack.pack?.resolve(
                         name = fileNode.file.name,
                         isDirectory = fileNode.isDirectory,
                         isExpanded = fileNode.isExpanded,
                         isRoot = fileNode.isRoot,
-                        isLight = isLightTheme,
+                        isLight = iconPack.isLight,
                     )
                 }
                 FileItem(
