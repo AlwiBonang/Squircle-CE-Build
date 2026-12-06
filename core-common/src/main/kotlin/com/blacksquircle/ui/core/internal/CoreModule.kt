@@ -21,6 +21,7 @@ import androidx.room.Room
 import com.blacksquircle.ui.core.database.AppDatabase
 import com.blacksquircle.ui.core.database.AppDatabaseImpl
 import com.blacksquircle.ui.core.database.utils.Migrations
+import com.blacksquircle.ui.core.iconpack.IconPackManager
 import com.blacksquircle.ui.core.settings.SettingsManager
 import dagger.Module
 import dagger.Provides
@@ -37,6 +38,12 @@ object CoreModule {
     @Singleton
     fun provideSettingsManager(context: Context): SettingsManager {
         return SettingsManager(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideIconPackManager(context: Context, settingsManager: SettingsManager): IconPackManager {
+        return IconPackManager(context, settingsManager)
     }
 
     @Provides

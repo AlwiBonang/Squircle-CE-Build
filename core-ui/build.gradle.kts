@@ -33,6 +33,7 @@ dependencies {
 
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.caverock.androidsvg)
     implementation(libs.skydoves.colorpicker.compose)
 
     api(libs.androidx.activity.compose)

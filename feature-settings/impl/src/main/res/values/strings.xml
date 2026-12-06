@@ -134,6 +134,17 @@
     <string name="settings_sort_by_name">Sort by Name</string>
     <string name="settings_sort_by_size">Sort by Size</string>
     <string name="settings_sort_by_date">Sort by Date</string>
+    <string name="settings_icon_pack_title">Icon pack</string>
+    <string name="settings_icon_pack_default">Default (Squircle)</string>
+    <string name="settings_icon_pack_import_title">Import icon pack</string>
+    <string name="settings_icon_pack_import_subtitle">Select a .vsix or .zip of a VS Code icon theme, such as VSCode Icons or Material Icon Theme</string>
+    <string name="settings_icon_pack_importing">Importing icon pack…</string>
+    <string name="settings_icon_pack_import_success">Icon pack \"%1$s\" imported (%2$d icons)</string>
+    <string name="settings_icon_pack_import_failed">Failed to import icon pack: %1$s</string>
+    <string name="settings_icon_pack_delete_title">Delete icon pack</string>
+    <string name="settings_icon_pack_delete_subtitle">Remove the selected icon pack from this device</string>
+    <string name="settings_icon_pack_delete_message">Delete the icon pack \"%1$s\"? You can import it again later.</string>
+    <string name="settings_icon_pack_deleted">Icon pack deleted</string>
 
     <string name="settings_category_environment">Environment</string>
     <string name="settings_terminal_runtime_title">Terminal</string>

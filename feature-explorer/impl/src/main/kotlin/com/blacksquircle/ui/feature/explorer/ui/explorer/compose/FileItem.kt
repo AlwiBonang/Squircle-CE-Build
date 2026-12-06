@@ -36,6 +36,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.blacksquircle.ui.ds.PreviewBackground
 import com.blacksquircle.ui.ds.SquircleTheme
+import com.blacksquircle.ui.ds.iconpack.PackIcon
 import com.blacksquircle.ui.ds.modifier.debounceClickable
 import com.blacksquircle.ui.ds.progress.CircularProgress
 import com.blacksquircle.ui.ds.progress.CircularProgressSizeDefaults
@@ -56,6 +57,7 @@ internal fun FileItem(
     fileNode: FileNode,
     modifier: Modifier = Modifier,
     isSelected: Boolean = false,
+    iconPath: String? = null,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = {},
 ) {
@@ -115,29 +117,41 @@ internal fun FileItem(
             }
         }
 
-        val icon = when {
-            fileNode.isDirectory -> UiR.drawable.ic_folder
-            fileNode.file.type == FileType.ARCHIVE -> UiR.drawable.ic_folder_zip
-            fileNode.file.type == FileType.IMAGE -> UiR.drawable.ic_file_image
-            fileNode.file.type == FileType.AUDIO -> UiR.drawable.ic_file_music
-            fileNode.file.type == FileType.VIDEO -> UiR.drawable.ic_file_video
-            else -> if (fileNode.displayIcon != -1) {
-                fileNode.displayIcon
-            } else {
-                UiR.drawable.ic_file
+        val defaultIcon: @Composable () -> Unit = {
+            val icon = when {
+                fileNode.isDirectory -> UiR.drawable.ic_folder
+                fileNode.file.type == FileType.ARCHIVE -> UiR.drawable.ic_folder_zip
+                fileNode.file.type == FileType.IMAGE -> UiR.drawable.ic_file_image
+                fileNode.file.type == FileType.AUDIO -> UiR.drawable.ic_file_music
+                fileNode.file.type == FileType.VIDEO -> UiR.drawable.ic_file_video
+                else -> if (fileNode.displayIcon != -1) {
+                    fileNode.displayIcon
+                } else {
+                    UiR.drawable.ic_file
+                }
             }
+            val tint = when {
+                fileNode.isDirectory -> SquircleTheme.colors.colorTextAndIconAdditional
+                fileNode.file.type == FileType.ARCHIVE -> SquircleTheme.colors.colorTextAndIconAdditional
+                else -> SquircleTheme.colors.colorTextAndIconSecondary
+            }
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = tint.copy(alpha = if (fileNode.isHidden) 0.45f else 1f),
+                modifier = Modifier.size(24.dp)
+            )
         }
-        val tint = when {
-            fileNode.isDirectory -> SquircleTheme.colors.colorTextAndIconAdditional
-            fileNode.file.type == FileType.ARCHIVE -> SquircleTheme.colors.colorTextAndIconAdditional
-            else -> SquircleTheme.colors.colorTextAndIconSecondary
+        if (iconPath != null) {
+            // Icon from an imported icon pack, drawn in its own colors
+            PackIcon(
+                path = iconPath,
+                alpha = if (fileNode.isHidden) 0.45f else 1f,
+                fallback = defaultIcon,
+            )
+        } else {
+            defaultIcon()
         }
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null,
-            tint = tint.copy(alpha = if (fileNode.isHidden) 0.45f else 1f),
-            modifier = Modifier.size(24.dp)
-        )
 
         Spacer(Modifier.width(8.dp))
 

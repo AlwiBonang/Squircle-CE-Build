@@ -80,6 +80,7 @@ class SettingsManager(private val context: Context) {
         const val KEY_COMPACT_PACKAGES = "compact_packages"
         const val KEY_FOLDERS_ON_TOP = "folders_on_top"
         const val KEY_SORT_MODE = "sort_mode"
+        const val KEY_ICON_PACK = "icon_pack"
 
         // Terminal
         const val KEY_TERMINAL_RUNTIME = "terminal_runtime"
@@ -212,6 +213,10 @@ class SettingsManager(private val context: Context) {
     var sortMode: String
         get() = sharedPreferences.getString(KEY_SORT_MODE, "sort_by_name") ?: "sort_by_name"
         set(value) = sharedPreferences.edit().putString(KEY_SORT_MODE, value).apply()
+    /** Id of the selected explorer icon pack. Empty string means the built-in icons. */
+    var iconPack: String
+        get() = sharedPreferences.getString(KEY_ICON_PACK, "") ?: ""
+        set(value) = sharedPreferences.edit().putString(KEY_ICON_PACK, value).apply()
     var workspace: String
         get() = sharedPreferences.getString(KEY_WORKSPACE, "local") ?: "local"
         set(value) = sharedPreferences.edit().putString(KEY_WORKSPACE, value).apply()

@@ -16,6 +16,8 @@
 
 package com.blacksquircle.ui.feature.settings
 
+import com.blacksquircle.ui.core.iconpack.IconPackManager
+import com.blacksquircle.ui.core.provider.resources.StringProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.settings.ui.files.FilesHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.files.FilesHeaderViewState
@@ -40,7 +42,9 @@ class FilesHeaderViewModelTest {
     @get:Rule
     val timberConsoleRule = TimberConsoleRule()
 
+    private val stringProvider = mockk<StringProvider>(relaxed = true)
     private val settingsManager = mockk<SettingsManager>(relaxed = true)
+    private val iconPackManager = mockk<IconPackManager>(relaxed = true)
     private val navigator = mockk<Navigator>(relaxed = true)
 
     @Test
@@ -190,8 +194,12 @@ class FilesHeaderViewModelTest {
     }
 
     private fun createViewModel(): FilesHeaderViewModel {
+        every { iconPackManager.activePackId() } returns ""
+        every { iconPackManager.listPacks() } returns emptyList()
         return FilesHeaderViewModel(
+            stringProvider = stringProvider,
             settingsManager = settingsManager,
+            iconPackManager = iconPackManager,
             navigator = navigator
         )
     }

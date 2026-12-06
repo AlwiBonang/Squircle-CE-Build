@@ -18,6 +18,7 @@ package com.blacksquircle.ui.core.internal
 
 import android.content.Context
 import com.blacksquircle.ui.core.database.AppDatabase
+import com.blacksquircle.ui.core.iconpack.IconPackManager
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.provider.resources.StringProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
@@ -29,6 +30,7 @@ interface CoreApi {
     fun provideDispatcherProvider(): DispatcherProvider
     fun provideStringProvider(): StringProvider
     fun provideSettingsManager(): SettingsManager
+    fun provideIconPackManager(): IconPackManager
     fun provideAppDatabase(): AppDatabase
     fun provideJson(): Json
     fun provideRetrofit(): Retrofit

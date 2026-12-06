@@ -17,6 +17,7 @@
 package com.blacksquircle.ui.feature.settings.ui.files
 
 import androidx.compose.runtime.Immutable
+import com.blacksquircle.ui.core.iconpack.IconPackInfo
 import com.blacksquircle.ui.core.mvi.ViewState
 
 @Immutable
@@ -30,4 +31,7 @@ internal data class FilesHeaderViewState(
     val compactPackages: Boolean,
     val foldersOnTop: Boolean,
     val sortMode: String,
+    val iconPack: String = "",
+    val iconPacks: List<IconPackInfo> = emptyList(),
+    val iconPackImporting: Boolean = false,
 ) : ViewState

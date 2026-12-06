@@ -16,12 +16,18 @@
 
 package com.blacksquircle.ui.feature.settings.ui.files
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.blacksquircle.ui.core.iconpack.IconPackImportException
+import com.blacksquircle.ui.core.iconpack.IconPackManager
 import com.blacksquircle.ui.core.mvi.ViewEvent
+import com.blacksquircle.ui.core.provider.resources.StringProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.settings.R
 import com.blacksquircle.ui.navigation.api.Navigator
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,12 +35,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import java.nio.charset.Charset
 import javax.inject.Inject
 import javax.inject.Provider
 
 internal class FilesHeaderViewModel @Inject constructor(
+    private val stringProvider: StringProvider,
     private val settingsManager: SettingsManager,
+    private val iconPackManager: IconPackManager,
     private val navigator: Navigator,
 ) : ViewModel() {
 
@@ -104,6 +113,44 @@ internal class FilesHeaderViewModel @Inject constructor(
         }
     }
 
+    fun onIconPackSelected(iconPackId: String) {
+        iconPackManager.selectPack(iconPackId)
+        _viewState.value = updateViewState()
+    }
+
+    fun onIconPackImported(uri: Uri) {
+        viewModelScope.launch {
+            _viewState.value = _viewState.value.copy(iconPackImporting = true)
+            val message = try {
+                val imported = iconPackManager.importPack(uri).first()
+                stringProvider.getString(
+                    R.string.settings_icon_pack_import_success,
+                    imported.name,
+                    imported.iconCount,
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: IconPackImportException) {
+                stringProvider.getString(R.string.settings_icon_pack_import_failed, e.message.orEmpty())
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to import icon pack")
+                stringProvider.getString(R.string.settings_icon_pack_import_failed, e.message.orEmpty())
+            }
+            _viewState.value = updateViewState()
+            _viewEvent.send(ViewEvent.Toast(message))
+        }
+    }
+
+    fun onIconPackDeleted() {
+        val iconPackId = iconPackManager.activePackId()
+        if (iconPackId.isEmpty()) return
+        viewModelScope.launch {
+            iconPackManager.deletePack(iconPackId)
+            _viewState.value = updateViewState()
+            _viewEvent.send(ViewEvent.Toast(stringProvider.getString(R.string.settings_icon_pack_deleted)))
+        }
+    }
+
     private fun updateViewState(): FilesHeaderViewState {
         return FilesHeaderViewState(
             encodingAutoDetect = settingsManager.encodingAutoDetect,
@@ -116,6 +163,8 @@ internal class FilesHeaderViewModel @Inject constructor(
             foldersOnTop = settingsManager.foldersOnTop,
             compactPackages = settingsManager.compactPackages,
             sortMode = settingsManager.sortMode,
+            iconPack = iconPackManager.activePackId(),
+            iconPacks = iconPackManager.listPacks(),
         )
     }
 

@@ -21,20 +21,30 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.blacksquircle.ui.core.contract.ContractResult
+import com.blacksquircle.ui.core.contract.MimeType
+import com.blacksquircle.ui.core.contract.rememberOpenFileContract
 import com.blacksquircle.ui.core.extensions.daggerViewModel
 import com.blacksquircle.ui.core.extensions.openStorageSettings
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.ds.PreviewBackground
+import com.blacksquircle.ui.ds.SquircleTheme
+import com.blacksquircle.ui.ds.dialog.AlertDialog
 import com.blacksquircle.ui.ds.divider.HorizontalDivider
 import com.blacksquircle.ui.ds.preference.ListPreference
 import com.blacksquircle.ui.ds.preference.Preference
@@ -55,6 +65,11 @@ internal fun FilesHeaderScreen(
 ) {
     val context = LocalContext.current
     val viewState by viewModel.viewState.collectAsStateWithLifecycle()
+    val iconPackLauncher = rememberOpenFileContract { result ->
+        if (result is ContractResult.Success) {
+            viewModel.onIconPackImported(result.uri)
+        }
+    }
     FilesHeaderScreen(
         viewState = viewState,
         onBackClicked = viewModel::onBackClicked,
@@ -67,6 +82,9 @@ internal fun FilesHeaderScreen(
         onCompactPackagesChanged = viewModel::onCompactPackagesChanged,
         onFoldersOnTopChanged = viewModel::onFoldersOnTopChanged,
         onSortModeChanged = viewModel::onSortModeChanged,
+        onIconPackSelected = viewModel::onIconPackSelected,
+        onIconPackImportClicked = { iconPackLauncher.launch(arrayOf(MimeType.ANY)) },
+        onIconPackDeleted = viewModel::onIconPackDeleted,
     )
 
     LaunchedEffect(Unit) {
@@ -91,7 +109,12 @@ private fun FilesHeaderScreen(
     onCompactPackagesChanged: (Boolean) -> Unit = {},
     onFoldersOnTopChanged: (Boolean) -> Unit = {},
     onSortModeChanged: (String) -> Unit = {},
+    onIconPackSelected: (String) -> Unit = {},
+    onIconPackImportClicked: () -> Unit = {},
+    onIconPackDeleted: () -> Unit = {},
 ) {
+    var showDeleteIconPackDialog by rememberSaveable { mutableStateOf(false) }
+
     ScaffoldSuite(
         topBar = {
             Toolbar(
@@ -185,7 +208,62 @@ private fun FilesHeaderScreen(
                 selectedValue = viewState.sortMode,
                 onValueSelected = onSortModeChanged,
             )
+            // New arrays on every recomposition on purpose: ListPreference updates its subtitle by them.
+            val defaultIconPackName = stringResource(R.string.settings_icon_pack_default)
+            ListPreference(
+                title = stringResource(R.string.settings_icon_pack_title),
+                entryNameAsSubtitle = true,
+                entries = (listOf(defaultIconPackName) + viewState.iconPacks.map { it.name })
+                    .toTypedArray(),
+                entryValues = (listOf("") + viewState.iconPacks.map { it.id })
+                    .toTypedArray(),
+                selectedValue = viewState.iconPack,
+                onValueSelected = onIconPackSelected,
+            )
+            Preference(
+                title = stringResource(R.string.settings_icon_pack_import_title),
+                subtitle = if (viewState.iconPackImporting) {
+                    stringResource(R.string.settings_icon_pack_importing)
+                } else {
+                    stringResource(R.string.settings_icon_pack_import_subtitle)
+                },
+                enabled = !viewState.iconPackImporting,
+                onClick = onIconPackImportClicked,
+            )
+            if (viewState.iconPack.isNotEmpty()) {
+                Preference(
+                    title = stringResource(R.string.settings_icon_pack_delete_title),
+                    subtitle = stringResource(R.string.settings_icon_pack_delete_subtitle),
+                    onClick = { showDeleteIconPackDialog = true },
+                )
+            }
         }
+    }
+
+    if (showDeleteIconPackDialog) {
+        val iconPackName = viewState.iconPacks
+            .firstOrNull { it.id == viewState.iconPack }
+            ?.name
+            .orEmpty()
+        AlertDialog(
+            title = stringResource(R.string.settings_icon_pack_delete_title),
+            content = {
+                Text(
+                    text = stringResource(R.string.settings_icon_pack_delete_message, iconPackName),
+                    color = SquircleTheme.colors.colorTextAndIconSecondary,
+                    style = SquircleTheme.typography.text16Regular,
+                )
+            },
+            confirmButton = stringResource(android.R.string.ok),
+            dismissButton = stringResource(android.R.string.cancel),
+            onConfirmClicked = {
+                showDeleteIconPackDialog = false
+                onIconPackDeleted()
+            },
+            onDismissClicked = { showDeleteIconPackDialog = false },
+            onDismiss = { showDeleteIconPackDialog = false },
+            properties = DialogProperties(),
+        )
     }
 }
 

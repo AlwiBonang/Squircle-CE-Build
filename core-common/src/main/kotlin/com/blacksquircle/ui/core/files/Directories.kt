@@ -54,6 +54,15 @@ object Directories {
         return directory
     }
 
+    /** /data/data/com.blacksquircle.ui/files/icon_packs */
+    fun iconPacksDir(context: Context): File {
+        val directory = File(context.filesDir, "icon_packs")
+        if (!directory.exists()) {
+            directory.mkdirs()
+        }
+        return directory
+    }
+
     /** /data/data/com.blacksquircle.ui/files/themes */
     fun themesDir(context: Context): File {
         val directory = File(context.filesDir, "themes")
