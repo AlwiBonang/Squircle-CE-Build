@@ -250,6 +250,22 @@
     }
   },
   {
+    "name": "php-html-b",
+    "displayName": "PHP (HTML) B",
+    "scopeName": "text.html.phpmin",
+    "grammar": "languages/php-html-b/syntaxes/php-html-b.tmLanguage.json",
+    "languageConfiguration": "languages/html/language-configuration.json",
+    "embeddedLanguages": {
+      "text.html": "html",
+      "source.php": "php",
+      "source.sql": "sql",
+      "text.xml": "xml",
+      "source.js": "javascript",
+      "source.json": "json",
+      "source.css": "css"
+    }
+  },
+  {
     "name": "php",
     "displayName": "PHP",
     "scopeName": "source.php",
