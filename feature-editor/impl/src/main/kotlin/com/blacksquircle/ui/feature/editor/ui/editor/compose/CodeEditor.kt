@@ -36,6 +36,8 @@ import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
 import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
 import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
+import com.blacksquircle.ui.feature.editor.ui.editor.view.moveDown
+import com.blacksquircle.ui.feature.editor.ui.editor.view.moveUp
 import com.blacksquircle.ui.feature.editor.ui.editor.view.nextWord
 import com.blacksquircle.ui.feature.editor.ui.editor.view.previousWord
 import com.blacksquircle.ui.feature.editor.ui.editor.view.selectLine
