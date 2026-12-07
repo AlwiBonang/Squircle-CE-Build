@@ -21,6 +21,7 @@ import android.net.Uri
 import com.blacksquircle.ui.core.contract.FileType
 import com.blacksquircle.ui.core.files.Directories
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
+import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
 import com.blacksquircle.ui.feature.themes.api.model.ColorScheme
 import com.blacksquircle.ui.feature.themes.api.model.ImportedTheme
@@ -31,19 +32,28 @@ import com.blacksquircle.ui.feature.themes.data.model.AssetsTheme
 import com.blacksquircle.ui.feature.themes.data.model.ExternalTheme
 import io.github.rosemoe.sora.langs.textmate.registry.ThemeRegistry
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromStream
 import org.eclipse.tm4e.core.registry.IThemeSource
 import java.io.BufferedInputStream
+import java.io.ByteArrayInputStream
 import java.io.File
 
-@OptIn(ExperimentalSerializationApi::class)
 internal class ThemeInteractorImpl(
     private val dispatcherProvider: DispatcherProvider,
     private val jsonParser: Json,
-    private val context: Context
+    private val context: Context,
+    private val settingsManager: SettingsManager,
 ) : ThemeInteractor {
+
+    /** Applies the "italic text" setting before the theme reaches the TextMate registry. */
+    private fun themeSource(text: String, fileName: String): IThemeSource {
+        val effective = if (settingsManager.fontItalic) text else VsCodeThemeConverter.stripItalics(text)
+        return IThemeSource.fromInputStream(
+            /* stream = */ ByteArrayInputStream(effective.toByteArray(Charsets.UTF_8)),
+            /* fileName = */ fileName,
+            /* charset = */ Charsets.UTF_8,
+        )
+    }
 
     private val themesDir: File
         get() = Directories.themesDir(context)
@@ -56,27 +66,24 @@ internal class ThemeInteractorImpl(
             val assetsTheme = AssetsTheme.find(themeId)
             if (assetsTheme != null) {
                 val relativePath = assetsTheme.themeUri.substring(ASSET_PATH.length)
-                val themeSource = IThemeSource.fromInputStream(
-                    /* stream = */ context.assets.open(relativePath),
-                    /* fileName = */ relativePath.substringAfterLast(File.separator),
-                    /* charset = */ Charsets.UTF_8
+                val text = context.assets.open(relativePath)
+                    .bufferedReader().use { it.readText() }
+                themeRegistry.loadTheme(
+                    themeSource(text, relativePath.substringAfterLast(File.separator)),
+                    true,
                 )
-                themeRegistry.loadTheme(themeSource, true)
 
-                val externalTheme = jsonParser
-                    .decodeFromStream<ExternalTheme>(context.assets.open(relativePath))
+                val externalTheme = jsonParser.decodeFromString<ExternalTheme>(text)
                 return@withContext ThemeMapper.toColorScheme(externalTheme)
             }
 
             /** Couldn't find in assets, look in [themesDir] */
             val themeFile = File(themesDir, themeId + FileType.JSON)
             if (themeFile.exists()) {
-                readConvertedThemeFile(themeFile)
-                val themeSource = IThemeSource.fromFile(themeFile)
-                themeRegistry.loadTheme(themeSource, true)
+                val text = readConvertedThemeFile(themeFile)
+                themeRegistry.loadTheme(themeSource(text, themeFile.name), true)
 
-                val externalTheme = jsonParser
-                    .decodeFromStream<ExternalTheme>(themeFile.inputStream())
+                val externalTheme = jsonParser.decodeFromString<ExternalTheme>(text)
                 return@withContext ThemeMapper.toColorScheme(externalTheme)
             }
 

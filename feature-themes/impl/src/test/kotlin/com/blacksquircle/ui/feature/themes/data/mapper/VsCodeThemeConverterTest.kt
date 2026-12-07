@@ -89,4 +89,22 @@ class VsCodeThemeConverterTest {
             assertTrue(e.message.orEmpty().contains("include"))
         }
     }
+
+    @Test
+    fun `stripItalics removes only italic from font styles`() {
+        val raw = """
+            {"tokenColors":[
+              {"scope":"a","settings":{"foreground":"#111111","fontStyle":"italic"}},
+              {"scope":"b","settings":{"fontStyle":"bold italic"}},
+              {"scope":"c","settings":{"foreground":"#222222"}}
+            ]}
+        """.trimIndent()
+        val tokens = VsCodeThemeConverter.parseRoot(VsCodeThemeConverter.stripItalics(raw))["tokenColors"]
+            as kotlinx.serialization.json.JsonArray
+        fun style(i: Int) = tokens[i].jsonObject["settings"]!!.jsonObject["fontStyle"]?.jsonPrimitive?.content
+
+        assertEquals("", style(0))
+        assertEquals("bold", style(1))
+        assertEquals(null, style(2))
+    }
 }

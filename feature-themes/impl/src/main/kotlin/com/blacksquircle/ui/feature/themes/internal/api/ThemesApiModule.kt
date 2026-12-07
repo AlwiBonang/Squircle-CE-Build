@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.themes.internal.api
 
 import android.content.Context
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
+import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
 import com.blacksquircle.ui.feature.themes.data.interactor.ThemeInteractorImpl
 import com.blacksquircle.ui.feature.themes.ui.ThemesEntryProvider
@@ -37,11 +38,13 @@ object ThemesApiModule {
         dispatcherProvider: DispatcherProvider,
         jsonParser: Json,
         context: Context,
+        settingsManager: SettingsManager,
     ): ThemeInteractor {
         return ThemeInteractorImpl(
             dispatcherProvider = dispatcherProvider,
             jsonParser = jsonParser,
             context = context,
+            settingsManager = settingsManager,
         )
     }
 

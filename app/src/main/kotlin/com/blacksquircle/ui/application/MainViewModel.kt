@@ -23,6 +23,7 @@ import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_EDITOR_THEME
+import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_FONT_ITALIC
 import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_FULLSCREEN_MODE
 import com.blacksquircle.ui.feature.editor.api.interactor.EditorInteractor
 import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
@@ -112,6 +113,10 @@ internal class MainViewModel @Inject constructor(
         settingsManager.registerListener(KEY_EDITOR_THEME) {
             loadTheme()
         }
+        settingsManager.registerListener(KEY_FONT_ITALIC) {
+            // Italic is baked into the TextMate theme, so reload it.
+            loadTheme()
+        }
         settingsManager.registerListener(KEY_FULLSCREEN_MODE) {
             viewModelScope.launch {
                 _viewState.update {
@@ -123,6 +128,7 @@ internal class MainViewModel @Inject constructor(
 
     private fun unregisterOnPreferenceChangeListeners() {
         settingsManager.unregisterListener(KEY_EDITOR_THEME)
+        settingsManager.unregisterListener(KEY_FONT_ITALIC)
         settingsManager.unregisterListener(KEY_FULLSCREEN_MODE)
     }
 

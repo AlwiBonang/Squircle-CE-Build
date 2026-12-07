@@ -124,6 +124,7 @@ internal fun CodeEditor(
                 editor.tabWidth = settings.tabWidth
                 editor.typefaceText = settings.fontType
                 editor.typefaceLineNumber = settings.fontType
+                editor.isLigatureEnabled = settings.ligatures
                 editor.isDisableSoftKbdIfHardKbdAvailable = !settings.softKeyboard
                 editor.setShowInvisibleChars(settings.showInvisibleChars)
                 appliedState.settings = settings

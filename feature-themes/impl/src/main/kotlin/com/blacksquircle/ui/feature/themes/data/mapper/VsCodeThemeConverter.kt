@@ -242,6 +242,32 @@ internal object VsCodeThemeConverter {
         )
     }
 
+    /**
+     * Removes `italic` from the `fontStyle` of every token rule. An emptied value is kept as ""
+     * so that it still resets a style inherited from an earlier rule. Returns [raw] unchanged
+     * if the text cannot be parsed.
+     */
+    fun stripItalics(raw: String): String {
+        return runCatching {
+            val root = parseRoot(raw)
+            val tokens = root["tokenColors"] as? JsonArray ?: return raw
+            val fixedTokens = tokens.map { token ->
+                val rule = token as? JsonObject ?: return@map token
+                val settings = rule["settings"] as? JsonObject ?: return@map token
+                val style = settings["fontStyle"]?.stringOrNull() ?: return@map token
+                val kept = style.split(' ', '\t').filter { it.isNotEmpty() && it != "italic" }
+                val fixedSettings = LinkedHashMap<String, JsonElement>(settings)
+                fixedSettings["fontStyle"] = JsonPrimitive(kept.joinToString(" "))
+                val fixedRule = LinkedHashMap<String, JsonElement>(rule)
+                fixedRule["settings"] = JsonObject(fixedSettings)
+                JsonObject(fixedRule)
+            }
+            val fixedRoot = LinkedHashMap<String, JsonElement>(root)
+            fixedRoot["tokenColors"] = JsonArray(fixedTokens)
+            Json.encodeToString(JsonObject.serializer(), JsonObject(fixedRoot))
+        }.getOrDefault(raw)
+    }
+
     fun parseRoot(raw: String): JsonObject {
         val element = try {
             Json.parseToJsonElement(stripJsonc(raw))

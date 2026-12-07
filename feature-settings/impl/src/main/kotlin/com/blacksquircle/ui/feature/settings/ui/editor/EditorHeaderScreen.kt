@@ -60,6 +60,8 @@ internal fun EditorHeaderScreen(
         onBackClicked = viewModel::onBackClicked,
         onFontSizeChanged = viewModel::onFontSizeChanged,
         onFontTypeClicked = viewModel::onFontTypeClicked,
+        onFontItalicChanged = viewModel::onFontItalicChanged,
+        onFontLigaturesChanged = viewModel::onFontLigaturesChanged,
         onWordWrapChanged = viewModel::onWordWrapChanged,
         onStickyScrollChanged = viewModel::onStickyScrollChanged,
         onCodeCompletionChanged = viewModel::onCodeCompletionChanged,
@@ -94,6 +96,8 @@ private fun EditorHeaderScreen(
     onBackClicked: () -> Unit = {},
     onFontSizeChanged: (Int) -> Unit = {},
     onFontTypeClicked: () -> Unit = {},
+    onFontItalicChanged: (Boolean) -> Unit = {},
+    onFontLigaturesChanged: (Boolean) -> Unit = {},
     onWordWrapChanged: (Boolean) -> Unit = {},
     onStickyScrollChanged: (Boolean) -> Unit = {},
     onCodeCompletionChanged: (Boolean) -> Unit = {},
@@ -144,6 +148,18 @@ private fun EditorHeaderScreen(
                 title = stringResource(R.string.settings_font_type_title),
                 subtitle = stringResource(R.string.settings_font_type_subtitle),
                 onClick = onFontTypeClicked,
+            )
+            SwitchPreference(
+                title = stringResource(R.string.settings_font_italic_title),
+                subtitle = stringResource(R.string.settings_font_italic_subtitle),
+                checked = viewState.fontItalic,
+                onCheckedChange = onFontItalicChanged,
+            )
+            SwitchPreference(
+                title = stringResource(R.string.settings_font_ligatures_title),
+                subtitle = stringResource(R.string.settings_font_ligatures_subtitle),
+                checked = viewState.fontLigatures,
+                onCheckedChange = onFontLigaturesChanged,
             )
             HorizontalDivider()
             PreferenceGroup(

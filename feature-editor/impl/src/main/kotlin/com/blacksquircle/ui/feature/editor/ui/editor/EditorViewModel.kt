@@ -1495,6 +1495,7 @@ internal class EditorViewModel @Inject constructor(
     private suspend fun loadSettings(): EditorSettings = EditorSettings(
         fontSize = settingsManager.fontSize.toFloat(),
         fontType = fontsInteractor.loadFont(settingsManager.fontType),
+        ligatures = settingsManager.fontLigatures,
         wordWrap = settingsManager.wordWrap,
         stickyScroll = settingsManager.stickyScroll,
         codeCompletion = settingsManager.codeCompletion,

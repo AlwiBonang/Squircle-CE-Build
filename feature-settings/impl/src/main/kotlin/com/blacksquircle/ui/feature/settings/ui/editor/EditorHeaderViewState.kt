@@ -22,6 +22,8 @@ import com.blacksquircle.ui.core.mvi.ViewState
 @Immutable
 internal data class EditorHeaderViewState(
     val fontSize: Int,
+    val fontItalic: Boolean = true,
+    val fontLigatures: Boolean = true,
     val wordWrap: Boolean,
     val stickyScroll: Boolean,
     val codeCompletion: Boolean,

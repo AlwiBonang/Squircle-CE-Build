@@ -25,6 +25,7 @@ import com.blacksquircle.ui.feature.shortcuts.api.model.Keybinding
 internal data class EditorSettings(
     val fontSize: Float = 14f,
     val fontType: Typeface = TypefaceProvider.DEFAULT,
+    val ligatures: Boolean = true,
     val wordWrap: Boolean = false,
     val stickyScroll: Boolean = false,
     val codeCompletion: Boolean = true,

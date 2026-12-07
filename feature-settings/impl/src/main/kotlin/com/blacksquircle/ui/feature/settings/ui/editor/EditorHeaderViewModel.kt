@@ -59,6 +59,20 @@ internal class EditorHeaderViewModel @Inject constructor(
         navigator.navigate(FontsRoute)
     }
 
+    fun onFontItalicChanged(fontItalic: Boolean) {
+        viewModelScope.launch {
+            settingsManager.fontItalic = fontItalic
+            _viewState.value = updateViewState()
+        }
+    }
+
+    fun onFontLigaturesChanged(fontLigatures: Boolean) {
+        viewModelScope.launch {
+            settingsManager.fontLigatures = fontLigatures
+            _viewState.value = updateViewState()
+        }
+    }
+
     fun onWordWrapChanged(wordWrap: Boolean) {
         viewModelScope.launch {
             settingsManager.wordWrap = wordWrap
@@ -174,6 +188,8 @@ internal class EditorHeaderViewModel @Inject constructor(
     private fun updateViewState(): EditorHeaderViewState {
         return EditorHeaderViewState(
             fontSize = settingsManager.fontSize,
+            fontItalic = settingsManager.fontItalic,
+            fontLigatures = settingsManager.fontLigatures,
             wordWrap = settingsManager.wordWrap,
             stickyScroll = settingsManager.stickyScroll,
             codeCompletion = settingsManager.codeCompletion,

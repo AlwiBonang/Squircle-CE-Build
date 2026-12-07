@@ -35,6 +35,8 @@ class SettingsManager(private val context: Context) {
         // Font
         const val KEY_FONT_SIZE = "font_size"
         const val KEY_FONT_TYPE = "font_type_internal"
+        const val KEY_FONT_ITALIC = "font_italic"
+        const val KEY_FONT_LIGATURES = "font_ligatures"
 
         // Editor
         const val KEY_WORD_WRAP = "word_wrap"
@@ -121,6 +123,13 @@ class SettingsManager(private val context: Context) {
     var fontType: String
         get() = sharedPreferences.getString(KEY_FONT_TYPE, "jetbrains_mono") ?: "jetbrains_mono"
         set(value) = sharedPreferences.edit().putString(KEY_FONT_TYPE, value).apply()
+
+    var fontItalic: Boolean
+        get() = sharedPreferences.getBoolean(KEY_FONT_ITALIC, true)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_FONT_ITALIC, value).apply()
+    var fontLigatures: Boolean
+        get() = sharedPreferences.getBoolean(KEY_FONT_LIGATURES, true)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_FONT_LIGATURES, value).apply()
 
     var wordWrap: Boolean
         get() = sharedPreferences.getBoolean(KEY_WORD_WRAP, false)

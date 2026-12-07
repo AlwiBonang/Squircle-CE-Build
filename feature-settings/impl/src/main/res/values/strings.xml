@@ -52,6 +52,10 @@
     <string name="settings_font_size_title">Editor font size</string>
     <string name="settings_font_size_subtitle">Specify the default font size of editor</string>
     <string name="settings_font_type_title">Editor font type</string>
+    <string name="settings_font_italic_title">Italic text</string>
+    <string name="settings_font_italic_subtitle">Show italic style from the theme (e.g. class names, comments)</string>
+    <string name="settings_font_ligatures_title">Font ligatures</string>
+    <string name="settings_font_ligatures_subtitle">Join symbols like === and => into one glyph (needs a font with ligatures)</string>
     <string name="settings_font_type_subtitle">Specify the default font type of editor</string>
 
     <string name="settings_category_editor">Editor</string>

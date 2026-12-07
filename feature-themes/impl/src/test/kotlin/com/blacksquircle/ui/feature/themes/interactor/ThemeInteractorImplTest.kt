@@ -49,6 +49,7 @@ class ThemeInteractorImplTest {
         dispatcherProvider = dispatcherProvider,
         jsonParser = jsonParser,
         context = context,
+        settingsManager = mockk(relaxed = true),
     )
 
     @Before
