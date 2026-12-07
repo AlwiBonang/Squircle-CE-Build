@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.view
 
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathContextDetector
@@ -27,6 +28,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoComple
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
 import io.github.rosemoe.sora.lang.EmptyLanguage
 import io.github.rosemoe.sora.lang.Language
+import io.github.rosemoe.sora.langs.textmate.CompletionContributor
 import io.github.rosemoe.sora.langs.textmate.TextMateLanguage
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.widget.CodeEditor
@@ -130,6 +132,16 @@ internal fun CodeEditor.createFromRegistry(
             val languageCompletion = ScriptProviders.create(editor.context, language)
                 ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
 
+            // Emmet abbreviations come first in HTML (and in the HTML parts of PHP files).
+            var completion: CompletionContributor? = languageCompletion
+            if (codeCompletion && EmmetCompletionContributor.supports(language)) {
+                completion = EmmetCompletionContributor.create(
+                    scope = language,
+                    manualTrigger = manualTrigger,
+                    next = completion ?: IdentifierCompletionContributor(this),
+                )
+            }
+
             // File paths are offered on top of whatever the language already completes.
             if (pathCompletion != null && codeCompletion && PathContextDetector.supports(language)) {
                 setCompletionContributor(
@@ -137,11 +149,11 @@ internal fun CodeEditor.createFromRegistry(
                         scope = language,
                         paths = pathCompletion,
                         manualTrigger = manualTrigger,
-                        next = languageCompletion ?: IdentifierCompletionContributor(this),
+                        next = completion ?: IdentifierCompletionContributor(this),
                     ),
                 )
-            } else if (languageCompletion != null) {
-                setCompletionContributor(languageCompletion)
+            } else if (completion != null) {
+                setCompletionContributor(completion)
             }
         }
     } catch (e: Exception) {
