@@ -23,6 +23,7 @@ import com.blacksquircle.ui.core.mvi.ViewState
 internal data class CodeHeaderViewState(
     val autoIndentation: Boolean,
     val autoClosePairs: Boolean,
+    val autoCloseTags: Boolean,
     val useSpacesInsteadOfTabs: Boolean,
     val tabWidth: Int,
 ) : ViewState

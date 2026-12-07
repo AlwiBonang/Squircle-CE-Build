@@ -1512,6 +1512,7 @@ internal class EditorViewModel @Inject constructor(
         softKeyboard = settingsManager.softKeyboard,
         autoIndentation = settingsManager.autoIndentation,
         autoClosePairs = settingsManager.autoClosePairs,
+        autoCloseTags = settingsManager.autoCloseTags,
         useSpacesInsteadOfTabs = settingsManager.useSpacesInsteadOfTabs,
         tabWidth = settingsManager.tabWidth,
         keybindings = shortcutsInteractor.loadShortcuts(),

@@ -1,0 +1,423 @@
+--- core-common/src/main/kotlin/com/blacksquircle/ui/core/settings/SettingsManager.kt	2026-12-07 22:52:52.375471934 +0000
++++ core-common/src/main/kotlin/com/blacksquircle/ui/core/settings/SettingsManager.kt	2026-12-07 22:52:52.442433615 +0000
+@@ -63,6 +63,7 @@
+         // Code Style
+         const val KEY_AUTO_INDENTATION = "auto_indentation"
+         const val KEY_AUTO_CLOSE_PAIRS = "auto_close_pairs"
++        const val KEY_AUTO_CLOSE_TAGS = "auto_close_tags"
+ 
+         // Tab Options
+         const val KEY_USE_SPACES_NOT_TABS = "use_spaces_not_tabs"
+@@ -188,6 +189,9 @@
+     var autoClosePairs: Boolean
+         get() = sharedPreferences.getBoolean(KEY_AUTO_CLOSE_PAIRS, true)
+         set(value) = sharedPreferences.edit().putBoolean(KEY_AUTO_CLOSE_PAIRS, value).apply()
++    var autoCloseTags: Boolean
++        get() = sharedPreferences.getBoolean(KEY_AUTO_CLOSE_TAGS, false)
++        set(value) = sharedPreferences.edit().putBoolean(KEY_AUTO_CLOSE_TAGS, value).apply()
+ 
+     var useSpacesInsteadOfTabs: Boolean
+         get() = sharedPreferences.getBoolean(KEY_USE_SPACES_NOT_TABS, true)
+--- feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/EditorViewModel.kt	2026-12-07 22:52:52.384711352 +0000
++++ feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/EditorViewModel.kt	2026-12-07 22:52:52.442910102 +0000
+@@ -1512,6 +1512,7 @@
+         softKeyboard = settingsManager.softKeyboard,
+         autoIndentation = settingsManager.autoIndentation,
+         autoClosePairs = settingsManager.autoClosePairs,
++        autoCloseTags = settingsManager.autoCloseTags,
+         useSpacesInsteadOfTabs = settingsManager.useSpacesInsteadOfTabs,
+         tabWidth = settingsManager.tabWidth,
+         keybindings = shortcutsInteractor.loadShortcuts(),
+--- feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion/HtmlAutoClose.kt	1970-01-01 00:00:00.000000000 +0000
++++ feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion/HtmlAutoClose.kt	2026-12-07 22:53:11.339772527 +0000
+@@ -0,0 +1,78 @@
++/*
++ * Copyright Squircle CE contributors.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.blacksquircle.ui.feature.editor.ui.editor.completion
++
++import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
++
++/** Works out which closing tag to add after the user typed the `>` of an opening tag. */
++internal object HtmlAutoClose {
++
++    fun supports(scope: String): Boolean = scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML
++
++    fun isPhp(scope: String): Boolean = scope == LanguageScope.PHP_HTML
++
++    /**
++     * @param before the text in front of the cursor, ending with the `>` that has just been typed
++     * @param after the rest of the line behind the cursor
++     * @param php `true` for files that mix HTML with `<?php ... ?>`
++     * @return e.g. `</div>`, or `null` when the `>` doesn't end an opening tag (void and self-closing tags, closing
++     * tags, text, scripts, PHP code, quoted attribute values) or the closing tag is already there
++     */
++    fun closingTag(before: String, after: String, php: Boolean): String? {
++        if (!before.endsWith(">")) return null
++        val head = before.substring(0, before.length - 1)
++        if (head.isEmpty() || head.endsWith("/")) return null
++
++        val cursor = HtmlContext.analyze(head, php) ?: return null
++        val name = when (cursor.slot) {
++            HtmlSlot.TAG_NAME -> cursor.prefix
++            HtmlSlot.ATTR_NAME -> originalName(head, cursor.tag)
++            HtmlSlot.ATTR_VALUE -> if (cursor.quoted) return null else originalName(head, cursor.tag)
++            HtmlSlot.CLOSE_TAG -> return null
++        }
++        if (name.isEmpty() || name.lowercase() in HtmlData.VOID) return null
++        if (after.startsWith("</$name", ignoreCase = true)) return null
++        return "</$name>"
++    }
++
++    /** The tag name as it was typed (`linearGradient`), [lowered] when it can't be found. */
++    private fun originalName(head: String, lowered: String): String {
++        val masked = maskPhp(head)
++        var start = masked.lastIndexOf('<')
++        while (start >= 0 && !(start + 1 < masked.length && masked[start + 1].isLetter())) {
++            start = if (start > 0) masked.lastIndexOf('<', start - 1) else -1
++        }
++        if (start < 0) return lowered
++        var end = start + 1
++        while (end < masked.length && (masked[end].isLetterOrDigit() || masked[end] == '-' || masked[end] == ':' || masked[end] == '_')) end++
++        val name = head.substring(start + 1, end)
++        return if (name.lowercase() == lowered) name else lowered
++    }
++
++    private fun maskPhp(text: String): String {
++        if (!text.contains("<?")) return text
++        val sb = StringBuilder(text)
++        var i = text.indexOf("<?")
++        while (i >= 0) {
++            val end = text.indexOf("?>", i + 2)
++            val stop = if (end < 0) text.length else end + 2
++            for (k in i until stop) sb.setCharAt(k, '_')
++            i = text.indexOf("<?", stop)
++        }
++        return sb.toString()
++    }
++}
+--- feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/compose/CodeEditor.kt	2026-12-07 22:52:52.388739287 +0000
++++ feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/compose/CodeEditor.kt	2026-12-07 22:52:52.443127947 +0000
+@@ -33,6 +33,7 @@
+ import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
+ import com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor
+ import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
++import com.blacksquircle.ui.feature.editor.ui.editor.view.autoCloseTag
+ import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
+ import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
+ import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
+@@ -68,6 +69,8 @@
+     val contentChangedState = rememberUpdatedState(onContentChanged)
+     val shortcutPressedState = rememberUpdatedState(onShortcutPressed)
+     val locationState = rememberUpdatedState(documentLocation)
++    val autoCloseTagsState = rememberUpdatedState(settings.autoCloseTags)
++    val languageState = rememberUpdatedState(language)
+     // Called from Sora's completion thread; the location may change (rename, save as) while the editor lives.
+     val pathSource = remember(pathCompletion) {
+         pathCompletion?.let { service ->
+@@ -89,6 +92,9 @@
+                 if (event.action != ContentChangeEvent.ACTION_SET_NEW_TEXT) {
+                     contentChangedState.value()
+                 }
++                if (autoCloseTagsState.value) {
++                    autoCloseTag(event, languageState.value)
++                }
+             }
+             subscribeAlways<KeyBindingEvent> { event ->
+                 if (event.action == KeyEvent.ACTION_DOWN) {
+--- feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/model/EditorSettings.kt	2026-12-07 22:52:52.380646416 +0000
++++ feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/model/EditorSettings.kt	2026-12-07 22:52:52.442654102 +0000
+@@ -42,6 +42,7 @@
+     val softKeyboard: Boolean = false,
+     val autoIndentation: Boolean = true,
+     val autoClosePairs: Boolean = true,
++    val autoCloseTags: Boolean = false,
+     val useSpacesInsteadOfTabs: Boolean = true,
+     val tabWidth: Int = 4,
+     val keybindings: List<Keybinding> = emptyList(),
+--- feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/view/AutoCloseTag.kt	1970-01-01 00:00:00.000000000 +0000
++++ feature-editor/impl/src/main/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/view/AutoCloseTag.kt	2026-12-07 22:53:11.342181884 +0000
+@@ -0,0 +1,63 @@
++/*
++ * Copyright Squircle CE contributors.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.blacksquircle.ui.feature.editor.ui.editor.view
++
++import com.blacksquircle.ui.feature.editor.ui.editor.completion.HtmlAutoClose
++import io.github.rosemoe.sora.event.ContentChangeEvent
++import io.github.rosemoe.sora.widget.CodeEditor
++import timber.log.Timber
++
++private const val MAX_LINES = 3000
++
++/**
++ * Adds the closing tag when the user types the `>` of an opening tag in an HTML (or PHP + HTML) file:
++ * `<div class="a">|` becomes `<div class="a">|</div>`, with the cursor staying between the tags.
++ *
++ * Sora forbids changing the content while it reports a change, so the tag is added right after.
++ */
++internal fun CodeEditor.autoCloseTag(event: ContentChangeEvent, scope: String) {
++    if (event.action != ContentChangeEvent.ACTION_INSERT || event.isCausedByUndoManager) return
++    if (event.changedText.length != 1 || event.changedText[0] != '>') return
++    if (!HtmlAutoClose.supports(scope)) return
++
++    val line = event.changeEnd.line
++    val column = event.changeEnd.column
++    val php = HtmlAutoClose.isPhp(scope)
++    post {
++        try {
++            val content = text
++            if (line >= content.lineCount) return@post
++            // The user kept typing, or moved the cursor, in the meantime.
++            if (cursor.isSelected || cursor.leftLine != line || cursor.leftColumn != column) return@post
++
++            val current = content.getLineString(line)
++            if (column == 0 || column > current.length || current[column - 1] != '>') return@post
++
++            val sb = StringBuilder()
++            for (i in (line - MAX_LINES).coerceAtLeast(0) until line) {
++                sb.append(content.getLineString(i)).append('\n')
++            }
++            sb.append(current, 0, column)
++
++            val closing = HtmlAutoClose.closingTag(sb.toString(), current.substring(column), php) ?: return@post
++            content.insert(line, column, closing)
++            setSelection(line, column)
++        } catch (e: Exception) {
++            Timber.e(e, "Couldn't add the closing tag")
++        }
++    }
++}
+--- feature-editor/impl/src/test/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion/HtmlAutoCloseTest.kt	1970-01-01 00:00:00.000000000 +0000
++++ feature-editor/impl/src/test/kotlin/com/blacksquircle/ui/feature/editor/ui/editor/completion/HtmlAutoCloseTest.kt	2026-12-07 22:53:11.343711098 +0000
+@@ -0,0 +1,82 @@
++/*
++ * Copyright Squircle CE contributors.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.blacksquircle.ui.feature.editor.ui.editor.completion
++
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++/** Behaviour checks of the closing tag that is added after typing `>`. */
++class HtmlAutoCloseTest {
++
++    private val failures = ArrayList<String>()
++
++    private fun closing(before: String, expected: String?, after: String = "", php: Boolean = false) {
++        val actual = HtmlAutoClose.closingTag(before, after, php)
++        if (actual != expected) failures += "closingTag <$before> expected <$expected> but was <$actual>"
++    }
++
++    @Test
++    fun `opening tags are closed`() {
++        closing("<div>", "</div>")
++        closing("<div class=\"a\">", "</div>")
++        closing("<input disabled><div>", "</div>")
++        closing("<p>text <b>", "</b>")
++        closing("<SVG viewBox=\"0 0 1 1\">", "</SVG>")
++        closing("<linearGradient id=x>", "</linearGradient>")
++        closing("<my-element>", "</my-element>")
++        assertTrue(failures.joinToString("\n"), failures.isEmpty())
++    }
++
++    @Test
++    fun `nothing is added when the tag needs no closing tag`() {
++        closing("<br>", null)
++        closing("<img src=\"a.png\">", null)
++        closing("<input type=\"text\" disabled>", null)
++        closing("<div/>", null)
++        closing("<div class=\"a\" />", null)
++        closing("</div>", null)
++        closing("<>", null)
++        closing("<!DOCTYPE html>", null)
++        assertTrue(failures.joinToString("\n"), failures.isEmpty())
++    }
++
++    @Test
++    fun `nothing is added outside of a tag`() {
++        closing("a -> b >", null)
++        closing("1 > ", null)
++        closing("<a title=\"x>", null)
++        closing("<script>if (a >", null)
++        closing("<style>a >", null)
++        closing("<!-- note >", null)
++        assertTrue(failures.joinToString("\n"), failures.isEmpty())
++    }
++
++    @Test
++    fun `existing closing tag is kept`() {
++        closing("<div>", null, after = "</div>")
++        closing("<div>", "</div>", after = "</span>")
++        assertTrue(failures.joinToString("\n"), failures.isEmpty())
++    }
++
++    @Test
++    fun `php files`() {
++        closing("<?php if (\$a >", null, php = true)
++        closing("<?php ?>\n<div>", "</div>", php = true)
++        closing("<a href=\"<?= \$url ?>\">", "</a>", php = true)
++        assertTrue(failures.joinToString("\n"), failures.isEmpty())
++    }
++}
+--- feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderScreen.kt	2026-12-07 22:52:52.400900166 +0000
++++ feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderScreen.kt	2026-12-07 22:52:52.443478100 +0000
+@@ -56,6 +56,7 @@
+         onBackClicked = viewModel::onBackClicked,
+         onAutoIndentChanged = viewModel::onAutoIndentChanged,
+         onAutoClosePairsChanged = viewModel::onAutoClosePairsChanged,
++        onAutoCloseTagsChanged = viewModel::onAutoCloseTagsChanged,
+         onUseSpacesChanged = viewModel::onUseSpacesChanged,
+         onTabWidthChanged = viewModel::onTabWidthChanged,
+     )
+@@ -76,6 +77,7 @@
+     onBackClicked: () -> Unit = {},
+     onAutoIndentChanged: (Boolean) -> Unit = {},
+     onAutoClosePairsChanged: (Boolean) -> Unit = {},
++    onAutoCloseTagsChanged: (Boolean) -> Unit = {},
+     onUseSpacesChanged: (Boolean) -> Unit = {},
+     onTabWidthChanged: (Int) -> Unit = {},
+ ) {
+@@ -109,6 +111,12 @@
+                 checked = viewState.autoClosePairs,
+                 onCheckedChange = onAutoClosePairsChanged,
+             )
++            SwitchPreference(
++                title = stringResource(R.string.settings_auto_close_tags_title),
++                subtitle = stringResource(R.string.settings_auto_close_tags_subtitle),
++                checked = viewState.autoCloseTags,
++                onCheckedChange = onAutoCloseTagsChanged,
++            )
+             HorizontalDivider()
+             PreferenceGroup(
+                 title = stringResource(R.string.settings_category_tab_options)
+@@ -143,6 +151,7 @@
+             viewState = CodeHeaderViewState(
+                 autoIndentation = true,
+                 autoClosePairs = true,
++                autoCloseTags = false,
+                 useSpacesInsteadOfTabs = true,
+                 tabWidth = 4,
+             ),
+--- feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderViewModel.kt	2026-12-07 22:52:52.396965141 +0000
++++ feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderViewModel.kt	2026-12-07 22:52:52.443353083 +0000
+@@ -61,6 +61,13 @@
+         }
+     }
+ 
++    fun onAutoCloseTagsChanged(autoCloseTags: Boolean) {
++        viewModelScope.launch {
++            settingsManager.autoCloseTags = autoCloseTags
++            _viewState.value = updateViewState()
++        }
++    }
++
+     fun onUseSpacesChanged(useSpaces: Boolean) {
+         viewModelScope.launch {
+             settingsManager.useSpacesInsteadOfTabs = useSpaces
+@@ -79,6 +86,7 @@
+         return CodeHeaderViewState(
+             autoIndentation = settingsManager.autoIndentation,
+             autoClosePairs = settingsManager.autoClosePairs,
++            autoCloseTags = settingsManager.autoCloseTags,
+             useSpacesInsteadOfTabs = settingsManager.useSpacesInsteadOfTabs,
+             tabWidth = settingsManager.tabWidth,
+         )
+--- feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderViewState.kt	2026-12-07 22:52:52.393100005 +0000
++++ feature-settings/impl/src/main/kotlin/com/blacksquircle/ui/feature/settings/ui/codestyle/CodeHeaderViewState.kt	2026-12-07 22:52:52.443250319 +0000
+@@ -23,6 +23,7 @@
+ internal data class CodeHeaderViewState(
+     val autoIndentation: Boolean,
+     val autoClosePairs: Boolean,
++    val autoCloseTags: Boolean,
+     val useSpacesInsteadOfTabs: Boolean,
+     val tabWidth: Int,
+ ) : ViewState--- feature-settings/impl/src/main/res/values/strings.xml	2026-12-07 22:52:52.404856788 +0000
++++ feature-settings/impl/src/main/res/values/strings.xml	2026-12-07 22:52:52.443641610 +0000
+@@ -101,6 +101,8 @@
+     <string name="settings_auto_indent_subtitle">Automatically indent new lines to match the line above</string>
+     <string name="settings_auto_close_pairs_title">Auto-close Pairs</string>
+     <string name="settings_auto_close_pairs_subtitle">Automatically close open parenthesis/bracket/brace when typing</string>
++    <string name="settings_auto_close_tags_title">Auto-close Tags</string>
++    <string name="settings_auto_close_tags_subtitle">Automatically add the closing tag after typing &gt; in HTML and PHP files</string>
+ 
+     <string name="settings_category_tab_options">Tab Options</string>
+     <string name="settings_use_spaces_not_tabs_title">Use spaces instead of tabs</string>
+--- feature-settings/impl/src/test/kotlin/com/blacksquircle/ui/feature/settings/CodeHeaderViewModelTest.kt	2026-12-07 22:52:52.408875312 +0000
++++ feature-settings/impl/src/test/kotlin/com/blacksquircle/ui/feature/settings/CodeHeaderViewModelTest.kt	2026-12-07 22:52:52.443784322 +0000
+@@ -46,6 +46,7 @@
+         // Given
+         every { settingsManager.autoIndentation } returns true
+         every { settingsManager.autoClosePairs } returns true
++        every { settingsManager.autoCloseTags } returns true
+         every { settingsManager.useSpacesInsteadOfTabs } returns false
+         every { settingsManager.tabWidth } returns 8
+ 
+@@ -56,6 +57,7 @@
+         val viewState = CodeHeaderViewState(
+             autoIndentation = true,
+             autoClosePairs = true,
++            autoCloseTags = true,
+             useSpacesInsteadOfTabs = false,
+             tabWidth = 8,
+         )
+@@ -91,6 +93,20 @@
+     }
+ 
+     @Test
++    fun `When auto close tags changed Then update view state`() = runTest {
++        // Given
++        every { settingsManager.autoCloseTags } returns false andThen true
++
++        // When
++        val viewModel = createViewModel()
++        viewModel.onAutoCloseTagsChanged(true)
++
++        // Then
++        assertEquals(true, viewModel.viewState.value.autoCloseTags)
++        verify(exactly = 1) { settingsManager.autoCloseTags = true }
++    }
++
++    @Test
+     fun `When use spaces changed Then update view state`() = runTest {
+         // Given
+         every { settingsManager.useSpacesInsteadOfTabs } returns false andThen true

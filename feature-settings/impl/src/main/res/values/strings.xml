@@ -101,6 +101,8 @@
     <string name="settings_auto_indent_subtitle">Automatically indent new lines to match the line above</string>
     <string name="settings_auto_close_pairs_title">Auto-close Pairs</string>
     <string name="settings_auto_close_pairs_subtitle">Automatically close open parenthesis/bracket/brace when typing</string>
+    <string name="settings_auto_close_tags_title">Auto-close Tags</string>
+    <string name="settings_auto_close_tags_subtitle">Automatically add the closing tag after typing &gt; in HTML and PHP files</string>
 
     <string name="settings_category_tab_options">Tab Options</string>
     <string name="settings_use_spaces_not_tabs_title">Use spaces instead of tabs</string>

@@ -56,6 +56,7 @@ internal fun CodeHeaderScreen(
         onBackClicked = viewModel::onBackClicked,
         onAutoIndentChanged = viewModel::onAutoIndentChanged,
         onAutoClosePairsChanged = viewModel::onAutoClosePairsChanged,
+        onAutoCloseTagsChanged = viewModel::onAutoCloseTagsChanged,
         onUseSpacesChanged = viewModel::onUseSpacesChanged,
         onTabWidthChanged = viewModel::onTabWidthChanged,
     )
@@ -76,6 +77,7 @@ private fun CodeHeaderScreen(
     onBackClicked: () -> Unit = {},
     onAutoIndentChanged: (Boolean) -> Unit = {},
     onAutoClosePairsChanged: (Boolean) -> Unit = {},
+    onAutoCloseTagsChanged: (Boolean) -> Unit = {},
     onUseSpacesChanged: (Boolean) -> Unit = {},
     onTabWidthChanged: (Int) -> Unit = {},
 ) {
@@ -108,6 +110,12 @@ private fun CodeHeaderScreen(
                 subtitle = stringResource(R.string.settings_auto_close_pairs_subtitle),
                 checked = viewState.autoClosePairs,
                 onCheckedChange = onAutoClosePairsChanged,
+            )
+            SwitchPreference(
+                title = stringResource(R.string.settings_auto_close_tags_title),
+                subtitle = stringResource(R.string.settings_auto_close_tags_subtitle),
+                checked = viewState.autoCloseTags,
+                onCheckedChange = onAutoCloseTagsChanged,
             )
             HorizontalDivider()
             PreferenceGroup(
@@ -143,6 +151,7 @@ private fun CodeHeaderScreenPreview() {
             viewState = CodeHeaderViewState(
                 autoIndentation = true,
                 autoClosePairs = true,
+                autoCloseTags = false,
                 useSpacesInsteadOfTabs = true,
                 tabWidth = 4,
             ),

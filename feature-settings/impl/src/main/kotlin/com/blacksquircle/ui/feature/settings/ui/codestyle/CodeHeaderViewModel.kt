@@ -61,6 +61,13 @@ internal class CodeHeaderViewModel @Inject constructor(
         }
     }
 
+    fun onAutoCloseTagsChanged(autoCloseTags: Boolean) {
+        viewModelScope.launch {
+            settingsManager.autoCloseTags = autoCloseTags
+            _viewState.value = updateViewState()
+        }
+    }
+
     fun onUseSpacesChanged(useSpaces: Boolean) {
         viewModelScope.launch {
             settingsManager.useSpacesInsteadOfTabs = useSpaces
@@ -79,6 +86,7 @@ internal class CodeHeaderViewModel @Inject constructor(
         return CodeHeaderViewState(
             autoIndentation = settingsManager.autoIndentation,
             autoClosePairs = settingsManager.autoClosePairs,
+            autoCloseTags = settingsManager.autoCloseTags,
             useSpacesInsteadOfTabs = settingsManager.useSpacesInsteadOfTabs,
             tabWidth = settingsManager.tabWidth,
         )

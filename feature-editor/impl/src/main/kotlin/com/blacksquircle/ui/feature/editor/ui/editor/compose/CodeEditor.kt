@@ -33,6 +33,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorController
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
 import com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor
 import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
+import com.blacksquircle.ui.feature.editor.ui.editor.view.autoCloseTag
 import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
 import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
@@ -68,6 +69,8 @@ internal fun CodeEditor(
     val contentChangedState = rememberUpdatedState(onContentChanged)
     val shortcutPressedState = rememberUpdatedState(onShortcutPressed)
     val locationState = rememberUpdatedState(documentLocation)
+    val autoCloseTagsState = rememberUpdatedState(settings.autoCloseTags)
+    val languageState = rememberUpdatedState(language)
     // Called from Sora's completion thread; the location may change (rename, save as) while the editor lives.
     val pathSource = remember(pathCompletion) {
         pathCompletion?.let { service ->
@@ -88,6 +91,9 @@ internal fun CodeEditor(
             subscribeAlways<ContentChangeEvent> { event ->
                 if (event.action != ContentChangeEvent.ACTION_SET_NEW_TEXT) {
                     contentChangedState.value()
+                }
+                if (autoCloseTagsState.value) {
+                    autoCloseTag(event, languageState.value)
                 }
             }
             subscribeAlways<KeyBindingEvent> { event ->

@@ -46,6 +46,7 @@ class CodeHeaderViewModelTest {
         // Given
         every { settingsManager.autoIndentation } returns true
         every { settingsManager.autoClosePairs } returns true
+        every { settingsManager.autoCloseTags } returns true
         every { settingsManager.useSpacesInsteadOfTabs } returns false
         every { settingsManager.tabWidth } returns 8
 
@@ -56,6 +57,7 @@ class CodeHeaderViewModelTest {
         val viewState = CodeHeaderViewState(
             autoIndentation = true,
             autoClosePairs = true,
+            autoCloseTags = true,
             useSpacesInsteadOfTabs = false,
             tabWidth = 8,
         )
@@ -88,6 +90,20 @@ class CodeHeaderViewModelTest {
         // Then
         assertEquals(false, viewModel.viewState.value.autoClosePairs)
         verify(exactly = 1) { settingsManager.autoClosePairs = false }
+    }
+
+    @Test
+    fun `When auto close tags changed Then update view state`() = runTest {
+        // Given
+        every { settingsManager.autoCloseTags } returns false andThen true
+
+        // When
+        val viewModel = createViewModel()
+        viewModel.onAutoCloseTagsChanged(true)
+
+        // Then
+        assertEquals(true, viewModel.viewState.value.autoCloseTags)
+        verify(exactly = 1) { settingsManager.autoCloseTags = true }
     }
 
     @Test

@@ -42,6 +42,7 @@ internal data class EditorSettings(
     val softKeyboard: Boolean = false,
     val autoIndentation: Boolean = true,
     val autoClosePairs: Boolean = true,
+    val autoCloseTags: Boolean = false,
     val useSpacesInsteadOfTabs: Boolean = true,
     val tabWidth: Int = 4,
     val keybindings: List<Keybinding> = emptyList(),
