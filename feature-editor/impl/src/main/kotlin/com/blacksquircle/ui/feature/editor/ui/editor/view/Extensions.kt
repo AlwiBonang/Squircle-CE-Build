@@ -19,6 +19,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.view
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetCompletionContributor
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.HtmlCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathContextDetector
@@ -132,8 +133,16 @@ internal fun CodeEditor.createFromRegistry(
             val languageCompletion = ScriptProviders.create(editor.context, language)
                 ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
 
-            // Emmet abbreviations come first in HTML (and in the HTML parts of PHP files).
+            // Tags, attributes and their values inside markup; elsewhere the language completes as before.
             var completion: CompletionContributor? = languageCompletion
+            if (codeCompletion && HtmlCompletionContributor.supports(language)) {
+                completion = HtmlCompletionContributor.create(
+                    scope = language,
+                    next = completion ?: IdentifierCompletionContributor(this),
+                )
+            }
+
+            // Emmet abbreviations come first in HTML (and in the HTML parts of PHP files).
             if (codeCompletion && EmmetCompletionContributor.supports(language)) {
                 completion = EmmetCompletionContributor.create(
                     scope = language,
