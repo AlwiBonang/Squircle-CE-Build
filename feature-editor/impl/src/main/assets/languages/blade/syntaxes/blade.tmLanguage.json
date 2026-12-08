@@ -1,0 +1,128 @@
+{
+  "name": "Blade",
+  "scopeName": "text.html.php.blade",
+  "injections": {
+    "L:text.html.php.blade - (comment.block.blade | meta.embedded.block.php | meta.embedded.line.php | meta.embedded.block.blade | meta.embedded.line.blade | meta.verbatim.blade | source.php)": {
+      "patterns": [
+        { "include": "#blade-comment" },
+        { "include": "#blade-escaped-echo" },
+        { "include": "#blade-escaped-directive" },
+        { "include": "#blade-raw-echo" },
+        { "include": "#blade-echo" },
+        { "include": "#blade-verbatim" },
+        { "include": "#blade-php-block" },
+        { "include": "#blade-directive-args" },
+        { "include": "#blade-directive-bare" }
+      ]
+    }
+  },
+  "patterns": [
+    { "include": "text.html.php" }
+  ],
+  "repository": {
+    "blade-comment": {
+      "begin": "\\{\\{--",
+      "end": "--\\}\\}",
+      "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.blade" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.comment.end.blade" } },
+      "name": "comment.block.blade"
+    },
+    "blade-escaped-echo": {
+      "begin": "@\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": { "0": { "name": "constant.character.escape.blade" } },
+      "endCaptures": { "0": { "name": "constant.character.escape.blade" } },
+      "name": "meta.verbatim.blade"
+    },
+    "blade-escaped-directive": {
+      "match": "@@(?=\\w)",
+      "name": "constant.character.escape.blade"
+    },
+    "blade-raw-echo": {
+      "begin": "\\{!!",
+      "end": "!!\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.blade" } },
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.blade" } },
+      "name": "meta.embedded.line.blade",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    },
+    "blade-echo": {
+      "begin": "\\{\\{",
+      "end": "\\}\\}",
+      "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.blade" } },
+      "endCaptures": { "0": { "name": "punctuation.section.embedded.end.blade" } },
+      "name": "meta.embedded.line.blade",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    },
+    "blade-verbatim": {
+      "begin": "(?<![\\w@])(@)(verbatim)\\b",
+      "end": "(?<![\\w@])(@)(endverbatim)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" }
+      },
+      "name": "meta.verbatim.blade"
+    },
+    "blade-php-block": {
+      "begin": "(?<![\\w@])(@)(php)\\b(?!\\s*\\()",
+      "end": "(?<![\\w@])(@)(endphp)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" }
+      },
+      "name": "meta.embedded.block.blade",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    },
+    "blade-directive-args": {
+      "begin": "(?<![\\w@])(@)(?!(?:media|supports|import|charset|font-face|keyframes|namespace|page|layer|container|property|tailwind|apply|screen|theme|plugin|source|utility|variant|custom-variant|starting-style|document|counter-style|font-feature-values|viewport|scope)\\b)([A-Za-z_]\\w*)\\s*(\\()",
+      "end": "\\)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" },
+        "3": { "name": "punctuation.definition.arguments.begin.blade" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.arguments.end.blade" }
+      },
+      "name": "meta.directive.blade",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "#blade-paren-group" },
+        { "include": "source.php" }
+      ]
+    },
+    "blade-paren-group": {
+      "begin": "\\(",
+      "end": "\\)",
+      "patterns": [
+        { "include": "#blade-paren-group" },
+        { "include": "source.php" }
+      ]
+    },
+    "blade-directive-bare": {
+      "match": "(?<![\\w@])(@)(else\\w*|end\\w+|break|continue|default|show|stop|append|overwrite|parent|csrf|auth|guest|production|once|empty|viteReactRefresh|livewireStyles|livewireScripts|livewireScriptConfig|js|stack|yield)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.directive.blade" },
+        "2": { "name": "keyword.control.directive.blade" }
+      },
+      "name": "meta.directive.blade"
+    }
+  }
+}

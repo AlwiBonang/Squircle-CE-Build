@@ -109,7 +109,7 @@ internal object PathIcons {
             lower in FileModel.ARCHIVE -> SuggestKind.FILE_ZIP
             lower in BINARY -> SuggestKind.FILE_BINARY
             else -> {
-                val language = FileAssociation.guessLanguage(extension)
+                val language = FileAssociation.guessLanguageByName(name, extension)
                 if (language != null && language != LanguageScope.TEXT) SuggestKind.FILE_CODE else SuggestKind.FILE
             }
         }

@@ -307,4 +307,14 @@ internal object FileAssociation {
     fun guessLanguage(extension: String): String? {
         return associations[extension]
     }
+
+    /** Like [guessLanguage], but also knows the files whose language depends on more than the last extension. */
+    fun guessLanguageByName(fileName: String, extension: String): String? {
+        if (fileName.endsWith(BLADE_SUFFIX, ignoreCase = true)) {
+            return LanguageScope.BLADE
+        }
+        return associations[extension]
+    }
+
+    private const val BLADE_SUFFIX = ".blade.php"
 }

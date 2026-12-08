@@ -21,9 +21,10 @@ import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 /** Works out which closing tag to add after the user typed the `>` of an opening tag. */
 internal object HtmlAutoClose {
 
-    fun supports(scope: String): Boolean = scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML
+    fun supports(scope: String): Boolean =
+        scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
-    fun isPhp(scope: String): Boolean = scope == LanguageScope.PHP_HTML
+    fun isPhp(scope: String): Boolean = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
     /**
      * @param before the text in front of the cursor, ending with the `>` that has just been typed

@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.view
 
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.BladeCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.HtmlCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
@@ -146,6 +147,15 @@ internal fun CodeEditor.createFromRegistry(
             if (codeCompletion && EmmetCompletionContributor.supports(language)) {
                 completion = EmmetCompletionContributor.create(
                     scope = language,
+                    manualTrigger = manualTrigger,
+                    next = completion ?: IdentifierCompletionContributor(this),
+                )
+            }
+
+            // Blade: directives and PHP inside `{{ }}`, `@php` and directive arguments, before Emmet can interfere.
+            if (codeCompletion && BladeCompletionContributor.supports(language)) {
+                completion = BladeCompletionContributor(
+                    provider = ScriptProviders.createBlade(editor.context),
                     manualTrigger = manualTrigger,
                     next = completion ?: IdentifierCompletionContributor(this),
                 )

@@ -224,10 +224,11 @@ internal class HtmlCompletionContributor(
 
     companion object {
 
-        fun supports(scope: String): Boolean = scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML
+        fun supports(scope: String): Boolean =
+            scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
         fun create(scope: String, next: CompletionContributor): CompletionContributor {
-            return HtmlCompletionContributor(HtmlProvider(php = scope == LanguageScope.PHP_HTML), next)
+            return HtmlCompletionContributor(HtmlProvider(php = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE), next)
         }
     }
 }

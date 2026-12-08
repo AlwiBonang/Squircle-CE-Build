@@ -33,16 +33,33 @@ internal object ScriptProviders {
         regexErrorSink = { pattern, error -> Timber.e(error, "Regex rejected by this device: $pattern") }
     }
 
-    fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.PHP || scope == LanguageScope.PHP_HTML || scope == LanguageScope.PYTHON
+    fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.PHP || scope == LanguageScope.PHP_HTML || scope == LanguageScope.PYTHON || scope == LanguageScope.BLADE
 
     /** @return `null` when [scope] has no dedicated provider. */
     fun create(context: Context, scope: String): ScriptProvider? {
         val appContext = context.applicationContext ?: context
         return when (scope) {
             LanguageScope.JAVASCRIPT -> LazyProvider { JsProvider(load(appContext, "javascript")) }
-            LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(load(appContext, "php")) }
+            LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(loadPhp(appContext)) }
             LanguageScope.PYTHON -> LazyProvider { PythonProvider(load(appContext, "python")) }
             else -> null
+        }
+    }
+
+    /** The Blade provider: PHP completion (with Laravel) inside Blade's PHP parts, plus the `@directive` snippets. */
+    fun createBlade(context: Context): BladeProvider {
+        val appContext = context.applicationContext ?: context
+        return BladeProvider(
+            php = LazyProvider { PhpProvider(loadPhp(appContext)) },
+            directives = load(appContext, "blade").snippets,
+        )
+    }
+
+    /** PHP's own data plus the Laravel helpers, facades, Eloquent and snippets. */
+    @Synchronized
+    private fun loadPhp(context: Context): CompletionData {
+        return cache.getOrPut("php+laravel") {
+            CompletionData.merge(load(context, "php"), load(context, "laravel"))
         }
     }
 

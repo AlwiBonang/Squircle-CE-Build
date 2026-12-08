@@ -7,6 +7,23 @@
     "languageConfiguration": "languages/bat/language-configuration.json"
   },
   {
+    "name": "blade",
+    "displayName": "Blade",
+    "scopeName": "text.html.php.blade",
+    "grammar": "languages/blade/syntaxes/blade.tmLanguage.json",
+    "languageConfiguration": "languages/blade/language-configuration.json",
+    "embeddedLanguages": {
+      "text.html": "html",
+      "text.html.php": "php-html",
+      "source.php": "php",
+      "source.sql": "sql",
+      "text.xml": "xml",
+      "source.js": "javascript",
+      "source.json": "json",
+      "source.css": "css"
+    }
+  },
+  {
     "name": "c",
     "displayName": "C",
     "scopeName": "source.c",

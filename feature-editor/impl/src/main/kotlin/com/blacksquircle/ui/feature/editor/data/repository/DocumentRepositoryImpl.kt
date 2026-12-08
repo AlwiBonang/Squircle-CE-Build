@@ -74,7 +74,7 @@ internal class DocumentRepositoryImpl(
                     fileUri = fileModel.fileUri,
                     filesystemUuid = fileModel.filesystemUuid,
                     displayName = fileModel.name,
-                    language = FileAssociation.guessLanguage(fileModel.extension)
+                    language = FileAssociation.guessLanguageByName(fileModel.name, fileModel.extension)
                         ?: LanguageScope.TEXT,
                     modified = false,
                     position = position,

@@ -166,6 +166,30 @@ internal class CompletionData(
 
         val EMPTY = CompletionData(emptyList(), emptyMap(), emptyMap(), emptyList())
 
+        /** Combines several data files; the first file wins when two define the same member. */
+        fun merge(vararg parts: CompletionData): CompletionData {
+            val globals = ArrayList<Entry>()
+            val snippets = ArrayList<Entry>()
+            val statics = LinkedHashMap<String, TypeInfo>()
+            val instances = LinkedHashMap<String, TypeInfo>()
+
+            fun mergeTypes(target: MutableMap<String, TypeInfo>, source: Map<String, TypeInfo>) {
+                for ((name, info) in source) {
+                    val merged = target.getOrPut(name) { TypeInfo(name) }
+                    merged.parents = (merged.parents + info.parents).distinct()
+                    for ((key, entry) in info.members) merged.members.putIfAbsent(key, entry)
+                }
+            }
+
+            for (part in parts) {
+                globals.addAll(part.globals)
+                snippets.addAll(part.snippets)
+                mergeTypes(statics, part.statics)
+                mergeTypes(instances, part.instances)
+            }
+            return CompletionData(globals, statics, instances, snippets)
+        }
+
         private val COLUMN_SEPARATOR = safeRegex("""(?<! )\|(?! )""")
 
         fun parse(text: String): CompletionData {

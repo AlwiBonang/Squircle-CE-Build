@@ -25,7 +25,7 @@ import com.blacksquircle.ui.ds.R as UiR
 internal class FileIconProviderImpl : FileIconProvider {
 
     override fun fileIcon(fileModel: FileModel): Int {
-        val language = FileAssociation.guessLanguage(fileModel.extension)
+        val language = FileAssociation.guessLanguageByName(fileModel.name, fileModel.extension)
         return when (language) {
             LanguageScope.BAT -> UiR.drawable.ic_file_document
             LanguageScope.C -> UiR.drawable.ic_language_c
@@ -52,7 +52,7 @@ internal class FileIconProviderImpl : FileIconProvider {
             LanguageScope.MAKE -> UiR.drawable.ic_file_code
             LanguageScope.MARKDOWN -> UiR.drawable.ic_language_markdown
             LanguageScope.PERL -> UiR.drawable.ic_file_code
-            LanguageScope.PHP, LanguageScope.PHP_HTML -> UiR.drawable.ic_language_php
+            LanguageScope.PHP, LanguageScope.PHP_HTML, LanguageScope.BLADE -> UiR.drawable.ic_language_php
             LanguageScope.PYTHON -> UiR.drawable.ic_language_python
             LanguageScope.RUBY -> UiR.drawable.ic_language_ruby
             LanguageScope.RUST -> UiR.drawable.ic_language_rust

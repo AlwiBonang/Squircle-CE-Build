@@ -1,0 +1,605 @@
+# Completion data for Laravel. Merged with php.txt for PHP and Blade files. Format: see CompletionData in SuggestModel.kt
+[global]
+F|route|(string $name, mixed $parameters = [], bool $absolute = true): string|Generate a URL for a named route.
+F|to_route|(string $route, mixed $parameters = [], int $status = 302): RedirectResponse|Create a redirect to a named route.
+F|view|(?string $view = null, array $data = [], array $mergeData = []): View|Get the evaluated view contents.
+F|redirect|(?string $to = null, int $status = 302): RedirectResponse|Get a redirect response.
+F|back|(int $status = 302, array $headers = [], mixed $fallback = false): RedirectResponse|Redirect to the previous location.
+F|response|(mixed $content = '', int $status = 200, array $headers = []): Response|Return a new response.
+F|request|(array | string | null $key = null, mixed $default = null): mixed|Get the current request or an input value.
+F|session|(array | string | null $key = null, mixed $default = null): mixed|Get or set a session value.
+F|old|(?string $key = null, mixed $default = null): mixed|Retrieve an old input item.
+F|auth|(?string $guard = null): Guard|Get the auth guard or authenticator.
+F|config|(array | string | null $key = null, mixed $default = null): mixed|Get or set a configuration value.
+F|env|(string $key, mixed $default = null): mixed|Get an environment variable.
+F|app|(?string $abstract = null, array $parameters = []): mixed|Get the application container instance.
+F|asset|(string $path, ?bool $secure = null): string|Generate a URL for an asset.
+F|url|(?string $path = null, mixed $parameters = [], ?bool $secure = null): string|Generate a URL.
+F|secure_url|(string $path, mixed $parameters = []): string|Generate an HTTPS URL.
+F|csrf_token|(): string|Get the CSRF token value.
+F|csrf_field|(): HtmlString|Generate a CSRF token form field.
+F|method_field|(string $method): HtmlString|Generate a form field to spoof the HTTP verb.
+F|abort|(int | Response $code, string $message = '', array $headers = []): never|Throw an HttpException.
+F|abort_if|(bool $boolean, int | Response $code, string $message = '', array $headers = []): void|Throw an HttpException if the condition is true.
+F|abort_unless|(bool $boolean, int | Response $code, string $message = '', array $headers = []): void|Throw an HttpException unless the condition is true.
+F|collect|(mixed $value = []): Collection|Create a collection from the given value.
+F|now|(DateTimeZone | string | null $tz = null): Carbon|Create a new Carbon instance for the current time.
+F|today|(DateTimeZone | string | null $tz = null): Carbon|Create a new Carbon instance for today.
+F|trans|(?string $key = null, array $replace = [], ?string $locale = null): string|Translate the given message.
+F|trans_choice|(string $key, Countable | array | int $number, array $replace = [], ?string $locale = null): string|Translate the given message based on a count.
+F|__|(?string $key = null, array $replace = [], ?string $locale = null): string|Translate the given message.
+F|dd|(mixed ...$vars): never|Dump the given variables and end the script.
+F|dump|(mixed ...$vars): mixed|Dump the given variables.
+F|optional|(mixed $value = null, ?callable $callback = null): mixed|Provide access to optional objects.
+F|tap|(mixed $value, ?callable $callback = null): mixed|Call the given Closure with the value, then return the value.
+F|with|(mixed $value, ?callable $callback = null): mixed|Return the given value, optionally passed through the callback.
+F|value|(mixed $value, mixed ...$args): mixed|Return the default value of the given value.
+F|bcrypt|(string $value, array $options = []): string|Hash the given value using Bcrypt.
+F|cache|(array | string | null $key = null, mixed $default = null): mixed|Get or set a cache value.
+F|cookie|(?string $name = null, ?string $value = null, int $minutes = 0): mixed|Create a new cookie instance.
+F|logger|(?string $message = null, array $context = []): mixed|Log a debug message.
+F|info|(string $message, array $context = []): void|Write an info message to the log.
+F|event|(mixed ...$args): array|Dispatch an event and call the listeners.
+F|dispatch|(mixed $job): PendingDispatch|Dispatch a job to its appropriate handler.
+F|validator|(array $data = [], array $rules = [], array $messages = [], array $attributes = []): Validator|Create a new Validator instance.
+F|policy|(object | string $class): mixed|Get a policy instance for a given class.
+F|resolve|(string $name, array $parameters = []): mixed|Resolve a service from the container.
+F|report|(Throwable | string $exception): void|Report an exception.
+F|rescue|(callable $callback, mixed $rescue = null, bool $report = true): mixed|Catch a potential exception and return a default value.
+F|retry|(int $times, callable $callback, int $sleepMilliseconds = 0, ?callable $when = null): mixed|Retry an operation a given number of times.
+F|throw_if|(mixed $condition, Throwable | string $exception = 'RuntimeException', mixed ...$parameters): mixed|Throw the given exception if the condition is true.
+F|throw_unless|(mixed $condition, Throwable | string $exception = 'RuntimeException', mixed ...$parameters): mixed|Throw the given exception unless the condition is true.
+F|data_get|(mixed $target, string | array | int | null $key, mixed $default = null): mixed|Get an item from an array or object using dot notation.
+F|data_set|(mixed &$target, string | array $key, mixed $value, bool $overwrite = true): mixed|Set an item on an array or object using dot notation.
+F|blank|(mixed $value): bool|Determine if the given value is blank.
+F|filled|(mixed $value): bool|Determine if a value is filled.
+F|class_basename|(string | object $class): string|Get the class name of the given class, without its namespace.
+F|e|(mixed $value, bool $doubleEncode = true): string|Encode HTML special characters in a string.
+F|str|(?string $string = null): Stringable|Get a new stringable object from the given string.
+F|head|(array $array): mixed|Get the first element of an array.
+F|last|(array $array): mixed|Get the last element of an array.
+F|app_path|(string $path = ''): string|Get the path to the application folder.
+F|base_path|(string $path = ''): string|Get the path to the base of the install.
+F|config_path|(string $path = ''): string|Get the configuration path.
+F|database_path|(string $path = ''): string|Get the database path.
+F|public_path|(string $path = ''): string|Get the path to the public folder.
+F|resource_path|(string $path = ''): string|Get the path to the resources folder.
+F|storage_path|(string $path = ''): string|Get the path to the storage folder.
+F|broadcast|(mixed $event = null): PendingBroadcast|Begin broadcasting an event.
+C|Route|Illuminate\Support\Facades\Route|Route facade.
+C|Schema|Illuminate\Support\Facades\Schema|Schema facade.
+C|DB|Illuminate\Support\Facades\DB|Database facade.
+C|Auth|Illuminate\Support\Facades\Auth|Auth facade.
+C|Cache|Illuminate\Support\Facades\Cache|Cache facade.
+C|Config|Illuminate\Support\Facades\Config|Config facade.
+C|Log|Illuminate\Support\Facades\Log|Log facade.
+C|Storage|Illuminate\Support\Facades\Storage|Storage facade.
+C|Hash|Illuminate\Support\Facades\Hash|Hash facade.
+C|Session|Illuminate\Support\Facades\Session|Session facade.
+C|Validator|Illuminate\Support\Facades\Validator|Validator facade.
+C|Gate|Illuminate\Support\Facades\Gate|Gate facade.
+C|Http|Illuminate\Support\Facades\Http|HTTP client facade.
+C|Mail|Illuminate\Support\Facades\Mail|Mail facade.
+C|Queue|Illuminate\Support\Facades\Queue|Queue facade.
+C|Event|Illuminate\Support\Facades\Event|Event facade.
+C|Artisan|Illuminate\Support\Facades\Artisan|Artisan facade.
+C|Redirect|Illuminate\Support\Facades\Redirect|Redirect facade.
+C|Request|Illuminate\Http\Request|HTTP request.
+C|Response|Illuminate\Support\Facades\Response|Response facade.
+C|URL|Illuminate\Support\Facades\URL|URL facade.
+C|View|Illuminate\Support\Facades\View|View facade.
+C|Blade|Illuminate\Support\Facades\Blade|Blade facade.
+C|Str|Illuminate\Support\Str|String helpers.
+C|Arr|Illuminate\Support\Arr|Array helpers.
+C|Collection|Illuminate\Support\Collection|Collection.
+C|Carbon|Illuminate\Support\Carbon|Date and time.
+C|Model|Illuminate\Database\Eloquent\Model|Base Eloquent model.
+C|Blueprint|Illuminate\Database\Schema\Blueprint|Schema blueprint.
+C|Migration|Illuminate\Database\Migrations\Migration|Base migration.
+C|Seeder|Illuminate\Database\Seeder|Base seeder.
+C|Factory|Illuminate\Database\Eloquent\Factories\Factory|Base model factory.
+C|Controller|App\Http\Controllers\Controller|Base controller.
+C|FormRequest|Illuminate\Foundation\Http\FormRequest|Form request validation.
+C|JsonResponse|Illuminate\Http\JsonResponse|JSON response.
+C|RedirectResponse|Illuminate\Http\RedirectResponse|Redirect response.
+C|ServiceProvider|Illuminate\Support\ServiceProvider|Base service provider.
+C|Notification|Illuminate\Notifications\Notification|Base notification.
+C|Mailable|Illuminate\Mail\Mailable|Base mailable.
+C|JsonResource|Illuminate\Http\Resources\Json\JsonResource|API resource.
+S|routeget|Route::get|Route::get('${1:/uri}', [${2:Controller}::class, '${3:method}'])->name('${4:name}');
+S|routepost|Route::post|Route::post('${1:/uri}', [${2:Controller}::class, '${3:method}'])->name('${4:name}');
+S|routeput|Route::put|Route::put('${1:/uri}', [${2:Controller}::class, '${3:method}'])->name('${4:name}');
+S|routedelete|Route::delete|Route::delete('${1:/uri}', [${2:Controller}::class, '${3:method}'])->name('${4:name}');
+S|routeclosure|Route with a closure|Route::get('${1:/uri}', function () {\n\t$0\n})->name('${2:name}');
+S|routeview|Route::view|Route::view('${1:/uri}', '${2:view.name}');
+S|routeresource|Route::resource|Route::resource('${1:photos}', ${2:PhotoController}::class);
+S|routeapiresource|Route::apiResource|Route::apiResource('${1:photos}', ${2:PhotoController}::class);
+S|routegroup|Route::group|Route::middleware(['${1:auth}'])->prefix('${2:admin}')->name('${3:admin.}')->group(function () {\n\t$0\n});
+S|controller|Laravel controller|<?php\n\nnamespace App\\Http\\Controllers;\n\nuse Illuminate\\Http\\Request;\n\nclass ${1:Name}Controller extends Controller\n{\n\tpublic function index()\n\t{\n\t\t$0\n\t}\n}
+S|resourcecontroller|Laravel resource controller|<?php\n\nnamespace App\\Http\\Controllers;\n\nuse App\\Models\\${1:Model};\nuse Illuminate\\Http\\Request;\n\nclass ${1:Model}Controller extends Controller\n{\n\tpublic function index()\n\t{\n\t\treturn view('${2:items}.index', ['items' => ${1:Model}::latest()->paginate()]);\n\t}\n\n\tpublic function create()\n\t{\n\t\treturn view('${2:items}.create');\n\t}\n\n\tpublic function store(Request \$request)\n\t{\n\t\t\$data = \$request->validate([\n\t\t\t$0\n\t\t]);\n\n\t\t${1:Model}::create(\$data);\n\n\t\treturn redirect()->route('${2:items}.index');\n\t}\n\n\tpublic function show(${1:Model} \$${3:item})\n\t{\n\t\treturn view('${2:items}.show', compact('${3:item}'));\n\t}\n\n\tpublic function edit(${1:Model} \$${3:item})\n\t{\n\t\treturn view('${2:items}.edit', compact('${3:item}'));\n\t}\n\n\tpublic function update(Request \$request, ${1:Model} \$${3:item})\n\t{\n\t\t\$${3:item}->update(\$request->validate([\n\t\t\t\n\t\t]));\n\n\t\treturn redirect()->route('${2:items}.index');\n\t}\n\n\tpublic function destroy(${1:Model} \$${3:item})\n\t{\n\t\t\$${3:item}->delete();\n\n\t\treturn redirect()->route('${2:items}.index');\n\t}\n}
+S|model|Eloquent model|<?php\n\nnamespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Factories\\HasFactory;\nuse Illuminate\\Database\\Eloquent\\Model;\n\nclass ${1:Name} extends Model\n{\n\tuse HasFactory;\n\n\tprotected \$fillable = [${2}];\n\n\t$0\n}
+S|migration|Create-table migration|<?php\n\nuse Illuminate\\Database\\Migrations\\Migration;\nuse Illuminate\\Database\\Schema\\Blueprint;\nuse Illuminate\\Support\\Facades\\Schema;\n\nreturn new class extends Migration\n{\n\tpublic function up(): void\n\t{\n\t\tSchema::create('${1:table}', function (Blueprint \$table) {\n\t\t\t\$table->id();\n\t\t\t$0\n\t\t\t\$table->timestamps();\n\t\t});\n\t}\n\n\tpublic function down(): void\n\t{\n\t\tSchema::dropIfExists('${1:table}');\n\t}\n};
+S|schemacreate|Schema::create|Schema::create('${1:table}', function (Blueprint \$table) {\n\t\$table->id();\n\t$0\n\t\$table->timestamps();\n});
+S|schematable|Schema::table|Schema::table('${1:table}', function (Blueprint \$table) {\n\t$0\n});
+S|formrequest|Form request|<?php\n\nnamespace App\\Http\\Requests;\n\nuse Illuminate\\Foundation\\Http\\FormRequest;\n\nclass ${1:Name}Request extends FormRequest\n{\n\tpublic function authorize(): bool\n\t{\n\t\treturn true;\n\t}\n\n\tpublic function rules(): array\n\t{\n\t\treturn [\n\t\t\t$0\n\t\t];\n\t}\n}
+S|factory|Model factory|<?php\n\nnamespace Database\\Factories;\n\nuse Illuminate\\Database\\Eloquent\\Factories\\Factory;\n\nclass ${1:Name}Factory extends Factory\n{\n\tpublic function definition(): array\n\t{\n\t\treturn [\n\t\t\t$0\n\t\t];\n\t}\n}
+S|seeder|Database seeder|<?php\n\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\n\nclass ${1:Name}Seeder extends Seeder\n{\n\tpublic function run(): void\n\t{\n\t\t$0\n\t}\n}
+S|middleware|Middleware|<?php\n\nnamespace App\\Http\\Middleware;\n\nuse Closure;\nuse Illuminate\\Http\\Request;\nuse Symfony\\Component\\HttpFoundation\\Response;\n\nclass ${1:Name} \n{\n\tpublic function handle(Request \$request, Closure \$next): Response\n\t{\n\t\t$0\n\t\treturn \$next(\$request);\n\t}\n}
+S|validate|Validate request input|\$${1:data} = \$request->validate([\n\t'${2:field}' => '${3:required}',\n\t$0\n]);
+S|hasmany|hasMany relationship|public function ${1:items}()\n{\n\treturn \$this->hasMany(${2:Item}::class);\n}
+S|hasone|hasOne relationship|public function ${1:item}()\n{\n\treturn \$this->hasOne(${2:Item}::class);\n}
+S|belongsto|belongsTo relationship|public function ${1:owner}()\n{\n\treturn \$this->belongsTo(${2:Owner}::class);\n}
+S|belongstomany|belongsToMany relationship|public function ${1:items}()\n{\n\treturn \$this->belongsToMany(${2:Item}::class);\n}
+S|scope|Eloquent local scope|public function scope${1:Name}(\$query)\n{\n\treturn \$query->where('${2:column}', ${3:value});\n}
+S|casts|Eloquent casts|protected function casts(): array\n{\n\treturn [\n\t\t'${1:column}' => '${2:datetime}',\n\t];\n}
+S|dbtransaction|DB::transaction|DB::transaction(function () {\n\t$0\n});
+S|logerror|Log::error|Log::error('${1:message}', [${2}]);
+S|jsonresponse|JSON response|return response()->json(${1:['message' => 'OK']}, ${2:200});
+S|tryCatch|try / catch with logging|try {\n\t$0\n} catch (\\Throwable \$e) {\n\tLog::error(\$e->getMessage());\n\tthrow \$e;\n}
+
+[ns:Route]
+M|get|(string $uri, array | string | callable | null $action = null): Route|Register a new GET route.
+M|post|(string $uri, array | string | callable | null $action = null): Route|Register a new POST route.
+M|put|(string $uri, array | string | callable | null $action = null): Route|Register a new PUT route.
+M|patch|(string $uri, array | string | callable | null $action = null): Route|Register a new PATCH route.
+M|delete|(string $uri, array | string | callable | null $action = null): Route|Register a new DELETE route.
+M|options|(string $uri, array | string | callable | null $action = null): Route|Register a new OPTIONS route.
+M|any|(string $uri, array | string | callable | null $action = null): Route|Register a route for any HTTP verb.
+M|match|(array | string $methods, string $uri, array | string | callable | null $action = null): Route|Register a route for the given verbs.
+M|view|(string $uri, string $view, array $data = [], int | array $status = 200): Route|Register a route that returns a view.
+M|redirect|(string $uri, string $destination, int $status = 302): Route|Redirect from one URI to another.
+M|resource|(string $name, string $controller, array $options = []): PendingResourceRegistration|Register a resource controller.
+M|apiResource|(string $name, string $controller, array $options = []): PendingResourceRegistration|Register an API resource controller.
+M|group|(array | Closure | string $attributes, Closure | string | array | null $routes = null): void|Create a route group.
+M|prefix|(string $prefix): RouteRegistrar|Set the prefix for routes.
+M|middleware|(array | string | null $middleware): RouteRegistrar|Set middleware for routes.
+M|name|(string $name): RouteRegistrar|Set the name prefix for routes.
+M|controller|(string $controller): RouteRegistrar|Set the controller for routes.
+M|domain|(string $domain): RouteRegistrar|Set the domain for routes.
+M|fallback|(array | string | callable | null $action): Route|Register the fallback route.
+M|current|(): Route|Get the currently dispatched route.
+M|currentRouteName|(): ?string|Get the current route name.
+M|has|(string $name): bool|Check if a route with the given name exists.
+M|is|(string ...$patterns): bool|Determine if the current route matches a pattern.
+
+[inst:Route]
+M|name|(string $name): Route|Set the name of the route.
+M|middleware|(array | string | null $middleware): Route|Set middleware on the route.
+M|where|(array | string $name, ?string $expression = null): Route|Set a regex requirement on a parameter.
+M|whereNumber|(string $parameter): Route|Constrain a parameter to numbers.
+M|whereUuid|(string $parameter): Route|Constrain a parameter to UUIDs.
+M|prefix|(string $prefix): Route|Add a prefix to the route URI.
+M|can|(string $ability, array | string $models = []): Route|Authorize the route with a policy.
+M|withoutMiddleware|(array | string $middleware): Route|Exclude middleware from the route.
+
+[inst:RouteRegistrar]
+M|prefix|(string $prefix): RouteRegistrar|Set the prefix for routes.
+M|middleware|(array | string | null $middleware): RouteRegistrar|Set middleware for routes.
+M|name|(string $name): RouteRegistrar|Set the name prefix for routes.
+M|controller|(string $controller): RouteRegistrar|Set the controller for routes.
+M|group|(Closure | string $callback): void|Create a route group.
+M|get|(string $uri, array | string | callable | null $action = null): Route|Register a new GET route.
+M|post|(string $uri, array | string | callable | null $action = null): Route|Register a new POST route.
+
+[inst:PendingResourceRegistration]
+M|only|(array | string $methods): PendingResourceRegistration|Set the methods the controller should apply to.
+M|except|(array | string $methods): PendingResourceRegistration|Set the methods the controller should exclude.
+M|names|(array | string $names): PendingResourceRegistration|Set the route names for controller actions.
+M|middleware|(array | string $middleware): PendingResourceRegistration|Set middleware on the resource.
+
+[ns:Schema]
+M|create|(string $table, Closure $callback): void|Create a new table.
+M|table|(string $table, Closure $callback): void|Modify an existing table.
+M|drop|(string $table): void|Drop a table.
+M|dropIfExists|(string $table): void|Drop a table if it exists.
+M|rename|(string $from, string $to): void|Rename a table.
+M|hasTable|(string $table): bool|Determine if the given table exists.
+M|hasColumn|(string $table, string $column): bool|Determine if the table has a column.
+M|hasColumns|(string $table, array $columns): bool|Determine if the table has all the columns.
+M|disableForeignKeyConstraints|(): bool|Disable foreign key constraints.
+M|enableForeignKeyConstraints|(): bool|Enable foreign key constraints.
+
+[inst:Blueprint]
+M|id|(string $column = 'id'): ColumnDefinition|Create an auto-incrementing big integer primary key.
+M|uuid|(string $column = 'uuid'): ColumnDefinition|Create a UUID column.
+M|ulid|(string $column = 'ulid'): ColumnDefinition|Create a ULID column.
+M|string|(string $column, int $length = 255): ColumnDefinition|Create a varchar column.
+M|text|(string $column): ColumnDefinition|Create a text column.
+M|longText|(string $column): ColumnDefinition|Create a long text column.
+M|integer|(string $column, bool $autoIncrement = false, bool $unsigned = false): ColumnDefinition|Create an integer column.
+M|bigInteger|(string $column, bool $autoIncrement = false, bool $unsigned = false): ColumnDefinition|Create a big integer column.
+M|unsignedBigInteger|(string $column, bool $autoIncrement = false): ColumnDefinition|Create an unsigned big integer column.
+M|unsignedInteger|(string $column, bool $autoIncrement = false): ColumnDefinition|Create an unsigned integer column.
+M|tinyInteger|(string $column, bool $autoIncrement = false, bool $unsigned = false): ColumnDefinition|Create a tiny integer column.
+M|boolean|(string $column): ColumnDefinition|Create a boolean column.
+M|decimal|(string $column, int $total = 8, int $places = 2): ColumnDefinition|Create a decimal column.
+M|float|(string $column, int $precision = 53): ColumnDefinition|Create a float column.
+M|double|(string $column): ColumnDefinition|Create a double column.
+M|date|(string $column): ColumnDefinition|Create a date column.
+M|dateTime|(string $column, int $precision = 0): ColumnDefinition|Create a date-time column.
+M|time|(string $column, int $precision = 0): ColumnDefinition|Create a time column.
+M|timestamp|(string $column, int $precision = 0): ColumnDefinition|Create a timestamp column.
+M|timestamps|(int $precision = 0): void|Add created_at and updated_at columns.
+M|softDeletes|(string $column = 'deleted_at', int $precision = 0): ColumnDefinition|Add a deleted_at column for soft deletes.
+M|rememberToken|(): ColumnDefinition|Add a remember_token column.
+M|json|(string $column): ColumnDefinition|Create a JSON column.
+M|binary|(string $column): ColumnDefinition|Create a binary column.
+M|enum|(string $column, array $allowed): ColumnDefinition|Create an enum column.
+M|foreignId|(string $column): ForeignIdColumnDefinition|Create an unsigned big integer foreign key column.
+M|foreignIdFor|(string $model, ?string $column = null): ForeignIdColumnDefinition|Create a foreign key column for a model.
+M|foreignUuid|(string $column): ForeignIdColumnDefinition|Create a UUID foreign key column.
+M|morphs|(string $name, ?string $indexName = null): void|Add the polymorphic columns.
+M|nullableMorphs|(string $name, ?string $indexName = null): void|Add nullable polymorphic columns.
+M|index|(array | string $columns, ?string $name = null): IndexDefinition|Add an index.
+M|unique|(array | string $columns, ?string $name = null): IndexDefinition|Add a unique index.
+M|primary|(array | string $columns, ?string $name = null): IndexDefinition|Add a primary key.
+M|foreign|(array | string $columns, ?string $name = null): ForeignKeyDefinition|Add a foreign key constraint.
+M|dropColumn|(array | string $columns): void|Drop one or more columns.
+M|dropForeign|(array | string $index): void|Drop a foreign key.
+M|dropIndex|(array | string $index): void|Drop an index.
+M|renameColumn|(string $from, string $to): void|Rename a column.
+
+[inst:ColumnDefinition]
+M|nullable|(bool $value = true): ColumnDefinition|Allow NULL values.
+M|default|(mixed $value): ColumnDefinition|Specify a default value.
+M|unique|(bool $value = true): ColumnDefinition|Add a unique index.
+M|index|(bool | string $value = true): ColumnDefinition|Add an index.
+M|unsigned|(): ColumnDefinition|Set the integer column as UNSIGNED.
+M|after|(string $column): ColumnDefinition|Place the column after another column.
+M|first|(): ColumnDefinition|Place the column first in the table.
+M|comment|(string $comment): ColumnDefinition|Add a comment to the column.
+M|useCurrent|(): ColumnDefinition|Use CURRENT_TIMESTAMP as the default.
+M|useCurrentOnUpdate|(): ColumnDefinition|Use CURRENT_TIMESTAMP on update.
+M|change|(): ColumnDefinition|Modify an existing column.
+M|primary|(): ColumnDefinition|Add a primary key.
+M|constrained|(?string $table = null, string $column = 'id'): ForeignKeyDefinition|Add a foreign key constraint.
+
+[inst:ForeignIdColumnDefinition]
+@extends ColumnDefinition
+M|constrained|(?string $table = null, string $column = 'id'): ForeignKeyDefinition|Add a foreign key constraint.
+M|references|(string $column): ForeignKeyDefinition|Specify the referenced column.
+
+[inst:ForeignKeyDefinition]
+M|references|(array | string $columns): ForeignKeyDefinition|Specify the referenced column.
+M|on|(string $table): ForeignKeyDefinition|Specify the referenced table.
+M|onDelete|(string $action): ForeignKeyDefinition|Add an ON DELETE action.
+M|onUpdate|(string $action): ForeignKeyDefinition|Add an ON UPDATE action.
+M|cascadeOnDelete|(): ForeignKeyDefinition|Cascade on delete.
+M|cascadeOnUpdate|(): ForeignKeyDefinition|Cascade on update.
+M|restrictOnDelete|(): ForeignKeyDefinition|Restrict on delete.
+M|nullOnDelete|(): ForeignKeyDefinition|Set NULL on delete.
+M|nullable|(bool $value = true): ForeignKeyDefinition|Allow NULL values.
+
+[inst:IndexDefinition]
+M|name|(string $name): IndexDefinition|Name the index.
+
+[ns:DB]
+M|table|(string $table, ?string $as = null): Builder|Begin a fluent query against a table.
+M|select|(string $query, array $bindings = []): array|Run a select statement.
+M|selectOne|(string $query, array $bindings = []): mixed|Run a select statement and return one row.
+M|insert|(string $query, array $bindings = []): bool|Run an insert statement.
+M|update|(string $query, array $bindings = []): int|Run an update statement.
+M|delete|(string $query, array $bindings = []): int|Run a delete statement.
+M|statement|(string $query, array $bindings = []): bool|Execute an SQL statement.
+M|unprepared|(string $query): bool|Run a raw, unprepared query.
+M|raw|(mixed $value): Expression|Create a raw database expression.
+M|transaction|(Closure $callback, int $attempts = 1): mixed|Execute a closure within a transaction.
+M|beginTransaction|(): void|Start a new database transaction.
+M|commit|(): void|Commit the active database transaction.
+M|rollBack|(?int $toLevel = null): void|Roll back the active database transaction.
+M|connection|(?string $name = null): Connection|Get a database connection instance.
+M|listen|(Closure $callback): void|Register a database query listener.
+
+[ns:Auth]
+M|user|(): ?Authenticatable|Get the currently authenticated user.
+M|id|(): int | string | null|Get the ID of the authenticated user.
+M|check|(): bool|Determine if the current user is authenticated.
+M|guest|(): bool|Determine if the current user is a guest.
+M|attempt|(array $credentials = [], bool $remember = false): bool|Attempt to authenticate a user.
+M|login|(Authenticatable $user, bool $remember = false): void|Log a user into the application.
+M|loginUsingId|(mixed $id, bool $remember = false): Authenticatable | false|Log the given user ID into the application.
+M|logout|(): void|Log the user out of the application.
+M|guard|(?string $name = null): Guard|Get a guard instance by name.
+M|once|(array $credentials = []): bool|Log a user in for a single request.
+M|viaRemember|(): bool|Determine if the user was authenticated via remember cookie.
+
+[ns:Cache]
+M|get|(string $key, mixed $default = null): mixed|Retrieve an item from the cache.
+M|put|(string $key, mixed $value, DateTimeInterface | DateInterval | int | null $ttl = null): bool|Store an item in the cache.
+M|add|(string $key, mixed $value, DateTimeInterface | DateInterval | int | null $ttl = null): bool|Store an item if it does not exist.
+M|remember|(string $key, DateTimeInterface | DateInterval | int | null $ttl, Closure $callback): mixed|Get an item or store the callback result.
+M|rememberForever|(string $key, Closure $callback): mixed|Get an item or store the callback result forever.
+M|forever|(string $key, mixed $value): bool|Store an item forever.
+M|has|(string $key): bool|Determine if an item exists.
+M|forget|(string $key): bool|Remove an item from the cache.
+M|pull|(string $key, mixed $default = null): mixed|Retrieve and delete an item.
+M|increment|(string $key, int $value = 1): int | bool|Increment an item.
+M|decrement|(string $key, int $value = 1): int | bool|Decrement an item.
+M|flush|(): bool|Remove all items from the cache.
+M|tags|(array | mixed $names): TaggedCache|Begin executing a tagged cache operation.
+M|lock|(string $name, int $seconds = 0): Lock|Get a lock instance.
+
+[ns:Config]
+M|get|(array | string $key, mixed $default = null): mixed|Get the specified configuration value.
+M|set|(array | string $key, mixed $value = null): void|Set a configuration value.
+M|has|(string $key): bool|Determine if the given configuration value exists.
+
+[ns:Log]
+M|debug|(string $message, array $context = []): void|Log a debug message.
+M|info|(string $message, array $context = []): void|Log an informational message.
+M|notice|(string $message, array $context = []): void|Log a notice.
+M|warning|(string $message, array $context = []): void|Log a warning.
+M|error|(string $message, array $context = []): void|Log an error.
+M|critical|(string $message, array $context = []): void|Log a critical condition.
+M|alert|(string $message, array $context = []): void|Log an alert.
+M|emergency|(string $message, array $context = []): void|Log an emergency.
+M|channel|(?string $channel = null): LoggerInterface|Get a log channel instance.
+M|stack|(array $channels, ?string $channel = null): LoggerInterface|Build a stack of channels.
+
+[ns:Storage]
+M|disk|(?string $name = null): Filesystem|Get a filesystem instance.
+M|get|(string $path): ?string|Get the contents of a file.
+M|put|(string $path, mixed $contents, mixed $options = []): bool|Write the contents of a file.
+M|putFile|(string $path, mixed $file = null, mixed $options = []): string | false|Store an uploaded file.
+M|putFileAs|(string $path, mixed $file, string $name, mixed $options = []): string | false|Store an uploaded file with a name.
+M|exists|(string $path): bool|Determine if a file exists.
+M|delete|(array | string $paths): bool|Delete the file at a given path.
+M|url|(string $path): string|Get the URL for the file at the given path.
+M|download|(string $path, ?string $name = null, array $headers = []): StreamedResponse|Download a file.
+M|files|(?string $directory = null, bool $recursive = false): array|Get all files in a directory.
+M|makeDirectory|(string $path): bool|Create a directory.
+M|copy|(string $from, string $to): bool|Copy a file.
+M|move|(string $from, string $to): bool|Move a file.
+
+[ns:Hash]
+M|make|(string $value, array $options = []): string|Hash the given value.
+M|check|(string $value, string $hashedValue, array $options = []): bool|Check the given plain value against a hash.
+M|needsRehash|(string $hashedValue, array $options = []): bool|Check if the given hash has been hashed using the given options.
+
+[ns:Session]
+M|get|(string $key, mixed $default = null): mixed|Get an item from the session.
+M|put|(array | string $key, mixed $value = null): void|Put a key / value pair in the session.
+M|has|(string $key): bool|Check if a key is present and not null.
+M|forget|(array | string $keys): void|Remove one or many items from the session.
+M|flash|(string $key, mixed $value = true): void|Flash a key / value pair to the session.
+M|flush|(): void|Remove all of the items from the session.
+M|regenerate|(bool $destroy = false): bool|Generate a new session identifier.
+M|invalidate|(): bool|Flush the session data and regenerate the ID.
+M|token|(): string|Get the CSRF token value.
+
+[ns:Validator]
+M|make|(array $data, array $rules, array $messages = [], array $attributes = []): Validator|Create a new Validator instance.
+
+[inst:Validator]
+M|fails|(): bool|Determine if the data fails the validation rules.
+M|passes|(): bool|Determine if the data passes the validation rules.
+M|validate|(): array|Run the validator's rules and return the validated data.
+M|validated|(): array|Get the attributes and values that were validated.
+M|errors|(): MessageBag|Get the message container for the validator.
+
+[ns:Gate]
+M|allows|(string $ability, mixed $arguments = []): bool|Determine if the given ability should be granted.
+M|denies|(string $ability, mixed $arguments = []): bool|Determine if the given ability should be denied.
+M|authorize|(string $ability, mixed $arguments = []): Response|Determine if the ability is granted or throw.
+M|define|(string $ability, callable | string $callback): Gate|Define a new ability.
+M|policy|(string $class, string $policy): Gate|Define a policy class for a class type.
+M|before|(callable $callback): Gate|Register a callback to run before all checks.
+M|forUser|(Authenticatable $user): Gate|Get a gate instance for the given user.
+
+[ns:Http]
+M|get|(string $url, array | string | null $query = null): Response|Issue a GET request.
+M|post|(string $url, array $data = []): Response|Issue a POST request.
+M|put|(string $url, array $data = []): Response|Issue a PUT request.
+M|patch|(string $url, array $data = []): Response|Issue a PATCH request.
+M|delete|(string $url, array $data = []): Response|Issue a DELETE request.
+M|withHeaders|(array $headers): PendingRequest|Add headers to the request.
+M|withToken|(string $token, string $type = 'Bearer'): PendingRequest|Add a bearer token to the request.
+M|acceptJson|(): PendingRequest|Indicate the request expects JSON.
+M|asForm|(): PendingRequest|Send the request as form data.
+M|timeout|(int $seconds): PendingRequest|Set the request timeout.
+M|retry|(array | int $times, int $sleep = 0): PendingRequest|Set the retry policy.
+M|baseUrl|(string $url): PendingRequest|Set the base URL.
+M|fake|(callable | array | null $callback = null): Factory|Register a stub callable for requests.
+
+[inst:PendingRequest]
+M|get|(string $url, array | string | null $query = null): Response|Issue a GET request.
+M|post|(string $url, array $data = []): Response|Issue a POST request.
+M|put|(string $url, array $data = []): Response|Issue a PUT request.
+M|patch|(string $url, array $data = []): Response|Issue a PATCH request.
+M|delete|(string $url, array $data = []): Response|Issue a DELETE request.
+M|withHeaders|(array $headers): PendingRequest|Add headers to the request.
+M|withToken|(string $token, string $type = 'Bearer'): PendingRequest|Add a bearer token to the request.
+M|acceptJson|(): PendingRequest|Indicate the request expects JSON.
+M|timeout|(int $seconds): PendingRequest|Set the request timeout.
+M|retry|(array | int $times, int $sleep = 0): PendingRequest|Set the retry policy.
+M|baseUrl|(string $url): PendingRequest|Set the base URL.
+
+[inst:Response]
+M|json|(?string $key = null, mixed $default = null): mixed|Get the JSON decoded body of the response.
+M|body|(): string|Get the body of the response.
+M|status|(): int|Get the status code of the response.
+M|successful|(): bool|Determine if the request was successful.
+M|failed|(): bool|Determine if the request failed.
+M|ok|(): bool|Determine if the response code was 200.
+M|header|(string $header): string|Get a header from the response.
+M|throw|(?callable $callback = null): Response|Throw an exception if a server or client error occurred.
+M|collect|(?string $key = null): Collection|Get the JSON decoded body as a collection.
+
+[ns:Str]
+M|slug|(string $title, string $separator = '-', ?string $language = 'en'): string|Generate a URL friendly slug.
+M|random|(int $length = 16): string|Generate a random string.
+M|uuid|(): UuidInterface|Generate a UUID.
+M|limit|(string $value, int $limit = 100, string $end = '...'): string|Limit the number of characters in a string.
+M|contains|(string $haystack, string | iterable $needles): bool|Determine if a string contains a given substring.
+M|startsWith|(string $haystack, string | iterable $needles): bool|Determine if a string starts with a given substring.
+M|endsWith|(string $haystack, string | iterable $needles): bool|Determine if a string ends with a given substring.
+M|camel|(string $value): string|Convert a value to camel case.
+M|snake|(string $value, string $delimiter = '_'): string|Convert a string to snake case.
+M|kebab|(string $value): string|Convert a string to kebab case.
+M|studly|(string $value): string|Convert a value to studly caps case.
+M|title|(string $value): string|Convert the given string to title case.
+M|upper|(string $value): string|Convert the given string to upper-case.
+M|lower|(string $value): string|Convert the given string to lower-case.
+M|plural|(string $value, int | array | Countable $count = 2): string|Get the plural form of an English word.
+M|singular|(string $value): string|Get the singular form of an English word.
+M|after|(string $subject, string $search): string|Return the remainder of a string after a given value.
+M|before|(string $subject, string $search): string|Get the portion of a string before a given value.
+M|replace|(string | iterable $search, string | iterable $replace, string | iterable $subject): string|Replace the given value in the given string.
+M|mask|(string $string, string $character, int $index, ?int $length = null): string|Masks a portion of a string with a repeated character.
+M|of|(string $string): Stringable|Get a new stringable object from the given string.
+
+[ns:Arr]
+M|get|(ArrayAccess | array $array, string | int | null $key, mixed $default = null): mixed|Get an item from an array using dot notation.
+M|set|(array &$array, string | int | null $key, mixed $value): array|Set an array item using dot notation.
+M|has|(ArrayAccess | array $array, string | array $keys): bool|Check if an item exists using dot notation.
+M|only|(array $array, array | string $keys): array|Get a subset of the items from the given array.
+M|except|(array $array, array | string $keys): array|Get all of the given array except for specified keys.
+M|first|(iterable $array, ?callable $callback = null, mixed $default = null): mixed|Return the first element passing a truth test.
+M|last|(array $array, ?callable $callback = null, mixed $default = null): mixed|Return the last element passing a truth test.
+M|pluck|(iterable $array, string | array | int | null $value, string | array | null $key = null): array|Pluck an array of values from an array.
+M|flatten|(iterable $array, float $depth = INF): array|Flatten a multi-dimensional array into a single level.
+M|wrap|(mixed $value): array|If the given value is not an array, wrap it in one.
+M|forget|(array &$array, array | string | int | float $keys): void|Remove one or many array items using dot notation.
+M|random|(array $array, ?int $number = null): mixed|Get one or a specified number of random values.
+M|sort|(array $array, callable | array | string | null $callback = null): array|Sort the array using the given callback.
+
+[ns:Model]
+M|query|(): Builder|Begin querying the model.
+M|all|(array | string $columns = ['*']): Collection|Get all of the models from the database.
+M|find|(mixed $id, array | string $columns = ['*']): ?Model|Find a model by its primary key.
+M|findOrFail|(mixed $id, array | string $columns = ['*']): Model|Find a model by its primary key or throw.
+M|create|(array $attributes = []): Model|Save a new model and return the instance.
+M|firstOrCreate|(array $attributes = [], array $values = []): Model|Get the first record matching or create it.
+M|updateOrCreate|(array $attributes, array $values = []): Model|Create or update a record matching the attributes.
+M|firstOrNew|(array $attributes = [], array $values = []): Model|Get the first record matching or instantiate it.
+M|destroy|(Collection | array | int | string $ids): int|Destroy the models for the given IDs.
+M|where|(Closure | string | array $column, mixed $operator = null, mixed $value = null, string $boolean = 'and'): Builder|Add a basic where clause to the query.
+M|whereIn|(string $column, mixed $values, string $boolean = 'and', bool $not = false): Builder|Add a "where in" clause to the query.
+M|whereNull|(string | array $columns, string $boolean = 'and', bool $not = false): Builder|Add a "where null" clause to the query.
+M|whereNotNull|(string | array $columns, string $boolean = 'and'): Builder|Add a "where not null" clause to the query.
+M|whereHas|(string $relation, ?Closure $callback = null, string $operator = '>=', int $count = 1): Builder|Add a relationship count / exists condition.
+M|with|(array | string $relations, ?Closure | string $callback = null): Builder|Set the relationships that should be eager loaded.
+M|withCount|(mixed $relations): Builder|Add subselect queries to count the relations.
+M|orderBy|(string $column, string $direction = 'asc'): Builder|Add an "order by" clause to the query.
+M|latest|(string $column = 'created_at'): Builder|Add an "order by" clause for the latest rows.
+M|oldest|(string $column = 'created_at'): Builder|Add an "order by" clause for the oldest rows.
+M|first|(array | string $columns = ['*']): ?Model|Execute the query and get the first result.
+M|count|(string $columns = '*'): int|Retrieve the "count" result of the query.
+M|exists|(): bool|Determine if any rows exist for the current query.
+M|paginate|(?int $perPage = null, array | string $columns = ['*'], string $pageName = 'page', ?int $page = null): LengthAwarePaginator|Paginate the given query.
+M|factory|(?int $count = null, array | callable $state = []): Factory|Get a new factory instance for the model.
+M|truncate|(): void|Truncate the table.
+M|withTrashed|(bool $withTrashed = true): Builder|Include soft deleted models.
+M|onlyTrashed|(): Builder|Only soft deleted models.
+
+[inst:Model]
+M|save|(array $options = []): bool|Save the model to the database.
+M|update|(array $attributes = [], array $options = []): bool|Update the model in the database.
+M|delete|(): bool|Delete the model from the database.
+M|forceDelete|(): bool|Force delete a soft deleted model.
+M|restore|(): bool|Restore a soft-deleted model.
+M|fill|(array $attributes): Model|Fill the model with an array of attributes.
+M|fresh|(array | string $with = []): ?Model|Reload a fresh model instance from the database.
+M|refresh|(): Model|Reload the current model instance with fresh attributes.
+M|load|(array | string $relations): Model|Eager load relations on the model.
+M|loadMissing|(array | string $relations): Model|Eager load relations if missing.
+M|toArray|(): array|Convert the model instance to an array.
+M|toJson|(int $options = 0): string|Convert the model instance to JSON.
+M|getKey|(): mixed|Get the value of the model's primary key.
+M|getAttribute|(string $key): mixed|Get an attribute from the model.
+M|setAttribute|(string $key, mixed $value): mixed|Set a given attribute on the model.
+M|isDirty|(array | string | null $attributes = null): bool|Determine if the model has been modified.
+M|wasChanged|(array | string | null $attributes = null): bool|Determine if the model was changed in the last save.
+M|replicate|(?array $except = null): Model|Clone the model into a new, non-existing instance.
+M|hasMany|(string $related, ?string $foreignKey = null, ?string $localKey = null): HasMany|Define a one-to-many relationship.
+M|hasOne|(string $related, ?string $foreignKey = null, ?string $localKey = null): HasOne|Define a one-to-one relationship.
+M|belongsTo|(string $related, ?string $foreignKey = null, ?string $ownerKey = null): BelongsTo|Define an inverse one-to-one or many relationship.
+M|belongsToMany|(string $related, ?string $table = null, ?string $foreignPivotKey = null, ?string $relatedPivotKey = null): BelongsToMany|Define a many-to-many relationship.
+M|morphMany|(string $related, string $name): MorphMany|Define a polymorphic one-to-many relationship.
+
+[inst:Builder]
+M|where|(Closure | string | array $column, mixed $operator = null, mixed $value = null, string $boolean = 'and'): Builder|Add a basic where clause to the query.
+M|orWhere|(Closure | string | array $column, mixed $operator = null, mixed $value = null): Builder|Add an "or where" clause to the query.
+M|whereIn|(string $column, mixed $values, string $boolean = 'and', bool $not = false): Builder|Add a "where in" clause to the query.
+M|whereNotIn|(string $column, mixed $values, string $boolean = 'and'): Builder|Add a "where not in" clause to the query.
+M|whereBetween|(string $column, iterable $values, string $boolean = 'and', bool $not = false): Builder|Add a where between statement to the query.
+M|whereNull|(string | array $columns, string $boolean = 'and', bool $not = false): Builder|Add a "where null" clause to the query.
+M|whereNotNull|(string | array $columns, string $boolean = 'and'): Builder|Add a "where not null" clause to the query.
+M|whereDate|(string $column, mixed $operator, mixed $value = null, string $boolean = 'and'): Builder|Add a "where date" statement to the query.
+M|whereHas|(string $relation, ?Closure $callback = null, string $operator = '>=', int $count = 1): Builder|Add a relationship count / exists condition.
+M|whereRelation|(string $relation, mixed $column, mixed $operator = null, mixed $value = null): Builder|Add a basic where clause through a relationship.
+M|has|(string $relation, string $operator = '>=', int $count = 1): Builder|Add a relationship count / exists condition.
+M|with|(array | string $relations, ?Closure | string $callback = null): Builder|Set the relationships that should be eager loaded.
+M|withCount|(mixed $relations): Builder|Add subselect queries to count the relations.
+M|select|(array | string $columns = ['*']): Builder|Set the columns to be selected.
+M|join|(string $table, Closure | string $first, ?string $operator = null, ?string $second = null): Builder|Add a join clause to the query.
+M|leftJoin|(string $table, Closure | string $first, ?string $operator = null, ?string $second = null): Builder|Add a left join to the query.
+M|groupBy|(array | string ...$groups): Builder|Add a "group by" clause to the query.
+M|having|(string $column, ?string $operator = null, ?string $value = null): Builder|Add a "having" clause to the query.
+M|orderBy|(string $column, string $direction = 'asc'): Builder|Add an "order by" clause to the query.
+M|orderByDesc|(string $column): Builder|Add a descending "order by" clause to the query.
+M|latest|(string $column = 'created_at'): Builder|Add an "order by" clause for the latest rows.
+M|oldest|(string $column = 'created_at'): Builder|Add an "order by" clause for the oldest rows.
+M|limit|(int $value): Builder|Set the "limit" value of the query.
+M|take|(int $value): Builder|Alias to set the "limit" value of the query.
+M|skip|(int $value): Builder|Alias to set the "offset" value of the query.
+M|when|(mixed $value, callable $callback, ?callable $default = null): Builder|Apply the callback if the value is truthy.
+M|get|(array | string $columns = ['*']): Collection|Execute the query as a "select" statement.
+M|first|(array | string $columns = ['*']): ?Model|Execute the query and get the first result.
+M|firstOrFail|(array | string $columns = ['*']): Model|Execute the query and get the first result or throw.
+M|find|(mixed $id, array | string $columns = ['*']): ?Model|Find a model by its primary key.
+M|findOrFail|(mixed $id, array | string $columns = ['*']): Model|Find a model by its primary key or throw.
+M|value|(string $column): mixed|Get a single column's value from the first result.
+M|pluck|(string $column, ?string $key = null): Collection|Get a collection with the values of a given column.
+M|count|(string $columns = '*'): int|Retrieve the "count" result of the query.
+M|sum|(string $column): mixed|Retrieve the sum of the values of a given column.
+M|avg|(string $column): mixed|Retrieve the average of the values of a given column.
+M|max|(string $column): mixed|Retrieve the maximum value of a given column.
+M|min|(string $column): mixed|Retrieve the minimum value of a given column.
+M|exists|(): bool|Determine if any rows exist for the current query.
+M|doesntExist|(): bool|Determine if no rows exist for the current query.
+M|paginate|(?int $perPage = null, array | string $columns = ['*'], string $pageName = 'page', ?int $page = null): LengthAwarePaginator|Paginate the given query.
+M|simplePaginate|(?int $perPage = null, array | string $columns = ['*'], string $pageName = 'page', ?int $page = null): Paginator|Paginate the query into a simple paginator.
+M|create|(array $attributes = []): Model|Save a new model and return the instance.
+M|update|(array $values): int|Update records in the database.
+M|delete|(): mixed|Delete records from the database.
+M|chunk|(int $count, callable $callback): bool|Chunk the results of the query.
+M|toSql|(): string|Get the SQL representation of the query.
+
+[inst:Collection]
+M|all|(): array|Get all of the items in the collection.
+M|map|(callable $callback): Collection|Run a map over each of the items.
+M|filter|(?callable $callback = null): Collection|Run a filter over each of the items.
+M|reject|(callable | bool $callback = true): Collection|Create a collection of all elements that do not pass a truth test.
+M|each|(callable $callback): Collection|Execute a callback over each item.
+M|pluck|(array | string $value, ?string $key = null): Collection|Get the values of a given key.
+M|first|(?callable $callback = null, mixed $default = null): mixed|Get the first item from the collection.
+M|last|(?callable $callback = null, mixed $default = null): mixed|Get the last item from the collection.
+M|count|(): int|Count the number of items in the collection.
+M|isEmpty|(): bool|Determine if the collection is empty.
+M|isNotEmpty|(): bool|Determine if the collection is not empty.
+M|sum|(callable | string | null $callback = null): mixed|Get the sum of the given values.
+M|avg|(callable | string | null $callback = null): mixed|Get the average value of a given key.
+M|max|(callable | string | null $callback = null): mixed|Get the max value of a given key.
+M|min|(callable | string | null $callback = null): mixed|Get the min value of a given key.
+M|groupBy|(array | callable | string $groupBy, bool $preserveKeys = false): Collection|Group an associative array by a field or using a callback.
+M|keyBy|(callable | string $keyBy): Collection|Key an associative array by a field or using a callback.
+M|sortBy|(callable | array | string $callback, int $options = SORT_REGULAR, bool $descending = false): Collection|Sort the collection using the given callback.
+M|sortByDesc|(callable | array | string $callback, int $options = SORT_REGULAR): Collection|Sort the collection in descending order.
+M|unique|(callable | string | null $key = null, bool $strict = false): Collection|Return only unique items from the collection.
+M|values|(): Collection|Reset the keys on the underlying array.
+M|keys|(): Collection|Get the keys of the collection items.
+M|merge|(iterable $items): Collection|Merge the collection with the given items.
+M|take|(int $limit): Collection|Take the first or last items.
+M|chunk|(int $size): Collection|Chunk the collection into chunks of the given size.
+M|flatten|(float $depth = INF): Collection|Get a flattened array of the items in the collection.
+M|contains|(mixed $key, mixed $operator = null, mixed $value = null): bool|Determine if an item exists in the collection.
+M|where|(string $key, mixed $operator = null, mixed $value = null): Collection|Filter items by the given key value pair.
+M|whereIn|(string $key, iterable $values, bool $strict = false): Collection|Filter items by the given key value pair.
+M|toArray|(): array|Get the collection of items as a plain array.
+M|toJson|(int $options = 0): string|Get the collection of items as JSON.
+M|implode|(callable | string $value, ?string $glue = null): string|Concatenate values of a given key as a string.
+M|reduce|(callable $callback, mixed $initial = null): mixed|Reduce the collection to a single value.
+M|when|(mixed $value, ?callable $callback = null, ?callable $default = null): Collection|Apply the callback if the value is truthy.
+M|pipe|(callable $callback): mixed|Pass the collection to the given callback and return the result.
+M|tap|(callable $callback): Collection|Pass the collection to the given callback and then return it.

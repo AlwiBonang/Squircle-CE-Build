@@ -133,10 +133,11 @@ internal class EmmetCompletionContributor(
 
     companion object {
 
-        fun supports(scope: String): Boolean = scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML
+        fun supports(scope: String): Boolean =
+            scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
         fun create(scope: String, manualTrigger: () -> Boolean, next: CompletionContributor): CompletionContributor {
-            return EmmetCompletionContributor(EmmetProvider(php = scope == LanguageScope.PHP_HTML), manualTrigger, next)
+            return EmmetCompletionContributor(EmmetProvider(php = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE), manualTrigger, next)
         }
     }
 }
