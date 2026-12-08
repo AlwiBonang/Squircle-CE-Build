@@ -50,7 +50,6 @@ import com.blacksquircle.ui.ds.R as UiR
 
 private const val TypeIcon = "type_icon"
 private const val TypeKey = "type_key"
-private const val ItemOptions = "key_options"
 private const val ItemSaveFile = "key_save_file"
 private const val ItemReadOnly = "key_read_only"
 private const val ItemMoveUp = "key_move_up"
@@ -81,52 +80,6 @@ internal fun ExtendedKeyboard(
             .navigationBarsPadding()
     ) {
         item(
-            key = ItemOptions,
-            contentType = TypeIcon,
-        ) {
-            ExtraKey(
-                iconResId = if (showExtraKeys) {
-                    UiR.drawable.ic_arrow_left
-                } else {
-                    UiR.drawable.ic_arrow_right
-                },
-                text = stringResource(UiR.string.common_menu),
-                debounce = true,
-                onClick = onExtraOptionsClicked,
-                modifier = Modifier.animateItem(),
-            )
-        }
-        if (showExtraKeys) {
-            item(
-                key = ItemSaveFile,
-                contentType = TypeIcon,
-            ) {
-                ExtraKey(
-                    iconResId = UiR.drawable.ic_save,
-                    text = stringResource(UiR.string.common_save),
-                    debounce = true,
-                    onClick = onSaveFileClicked,
-                    modifier = Modifier.animateItem(),
-                )
-            }
-            item(
-                key = ItemReadOnly,
-                contentType = TypeIcon,
-            ) {
-                ExtraKey(
-                    iconResId = if (readOnly) {
-                        UiR.drawable.ic_pencil
-                    } else {
-                        UiR.drawable.ic_eye
-                    },
-                    text = stringResource(R.string.editor_menu_file_read_only),
-                    debounce = true,
-                    onClick = onReadOnlyClicked,
-                    modifier = Modifier.animateItem(),
-                )
-            }
-        }
-        item(
             key = ItemEditTab,
             contentType = TypeIcon,
         ) {
@@ -134,6 +87,45 @@ internal fun ExtendedKeyboard(
                 iconResId = UiR.drawable.ic_keyboard_tab,
                 text = stringResource(UiR.string.common_tab),
                 onClick = { onExtraKeyClicked('\t') },
+                modifier = Modifier.animateItem(),
+            )
+        }
+        item(
+            key = ItemSaveFile,
+            contentType = TypeIcon,
+        ) {
+            ExtraKey(
+                iconResId = UiR.drawable.ic_save,
+                text = stringResource(UiR.string.common_save),
+                debounce = true,
+                onClick = onSaveFileClicked,
+                modifier = Modifier.animateItem(),
+            )
+        }
+        item(
+            key = ItemReadOnly,
+            contentType = TypeIcon,
+        ) {
+            ExtraKey(
+                iconResId = if (readOnly) {
+                    UiR.drawable.ic_pencil
+                } else {
+                    UiR.drawable.ic_eye
+                },
+                text = stringResource(R.string.editor_menu_file_read_only),
+                debounce = true,
+                onClick = onReadOnlyClicked,
+                modifier = Modifier.animateItem(),
+            )
+        }
+        items(
+            items = keyboardPreset,
+            key = { it },
+            contentType = { TypeKey },
+        ) { char ->
+            ExtraKey(
+                text = char.toString(),
+                onClick = { onExtraKeyClicked(char) },
                 modifier = Modifier.animateItem(),
             )
         }
@@ -156,17 +148,6 @@ internal fun ExtendedKeyboard(
                 iconResId = UiR.drawable.ic_arrow_down,
                 text = stringResource(UiR.string.common_down),
                 onClick = onMoveDownClicked,
-                modifier = Modifier.animateItem(),
-            )
-        }
-        items(
-            items = keyboardPreset,
-            key = { it },
-            contentType = { TypeKey },
-        ) { char ->
-            ExtraKey(
-                text = char.toString(),
-                onClick = { onExtraKeyClicked(char) },
                 modifier = Modifier.animateItem(),
             )
         }
