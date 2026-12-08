@@ -28,6 +28,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.DocumentLocation
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.ProjectRoot
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorCommand
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorController
 import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
@@ -77,6 +78,13 @@ internal fun CodeEditor(
             PathSuggestSource { scope, line, column, manual ->
                 locationState.value?.let { service.suggest(it, scope, line, column, manual) }
             }
+        }
+    }
+    // Lets completion read the files around the edited one (includes, linked stylesheets). Local files only.
+    val projectSource = remember(pathCompletion) {
+        pathCompletion?.let { service ->
+            val source: () -> ProjectRoot? = { locationState.value?.let { service.project(it) } }
+            source
         }
     }
     val view = remember {
@@ -145,6 +153,7 @@ internal fun CodeEditor(
                     useTab = !settings.useSpacesInsteadOfTabs,
                     tabSize = settings.tabWidth,
                     pathCompletion = pathSource,
+                    project = projectSource,
                 )
                 editor.setEditorLanguage(editorLanguage)
                 appliedState.language = language

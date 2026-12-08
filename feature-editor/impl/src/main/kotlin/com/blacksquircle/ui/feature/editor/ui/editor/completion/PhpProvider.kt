@@ -17,6 +17,7 @@
 package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.Scan.isIdentChar
+import io.github.rosemoe.sora.lang.completion.CompletionCancelledException
 
 /**
  * PHP suggestions: keywords, built-in functions/classes/constants, snippets, variables in scope,
@@ -24,7 +25,18 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.Scan.isIdentChar
  *
  * Completion is only offered inside `<?php ... ?>` blocks; HTML, comments and strings are ignored.
  */
-internal class PhpProvider(private val data: CompletionData) : ScriptProvider {
+internal class PhpProvider(
+    private val data: CompletionData,
+    /** Where the edited file lives; lets completion see the files it includes. `null`: this file only. */
+    private val project: (() -> ProjectRoot?)? = null,
+) : ScriptProvider {
+
+    /** Parsed project files, reused while a file is unchanged. */
+    private val sessions = object : LinkedHashMap<String, Pair<String, PhpSession>>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<String, PhpSession>>?): Boolean {
+            return size > 64
+        }
+    }
 
     override fun suggest(
         doc: DocView,
@@ -35,7 +47,33 @@ internal class PhpProvider(private val data: CompletionData) : ScriptProvider {
     ): SuggestResult {
         val text = DocText.build(doc, line, column, Syntax.PHP)
         if (text.state != LexState.CODE) return SuggestResult.NONE
-        return PhpSession(data, text, words).run(manual)
+        return PhpSession(data, text, words, externals(text)).run(manual)
+    }
+
+    /** Sessions of the files included by (or autoloaded for) the edited file. */
+    private fun externals(text: DocText): List<PhpSession> {
+        val root = try {
+            project?.invoke()
+        } catch (e: Exception) {
+            null
+        } ?: return emptyList()
+        return try {
+            PhpProject.sources(root, text.raw, text.code).map(::sessionFor)
+        } catch (e: CompletionCancelledException) {
+            throw e
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun sessionFor(file: ProjectFile): PhpSession {
+        synchronized(sessions) {
+            val hit = sessions[file.path]
+            if (hit != null && hit.first === file.text) return hit.second
+        }
+        val session = PhpSession(data, DocText.build(file.text, 0, 0, Syntax.PHP), null)
+        synchronized(sessions) { sessions[file.path] = file.text to session }
+        return session
     }
 }
 
@@ -47,6 +85,8 @@ private class PhpSession(
     private val data: CompletionData,
     private val t: DocText,
     private val words: WordSource?,
+    /** Other project files (includes, autoloaded classes): their classes and functions are visible here. */
+    private val external: List<PhpSession> = emptyList(),
 ) {
 
     private val code = t.code
@@ -65,8 +105,15 @@ private class PhpSession(
         val traits: List<String>,
     )
 
+    private class ExternalFn(val owner: PhpSession, val fn: Fn)
+
     private val fns by lazy { parseFns() }
     private val classes by lazy { parseClasses() }
+    private val externalClasses: List<Cls> by lazy { external.flatMap { it.classes } }
+    private val externalFns: List<ExternalFn> by lazy {
+        external.flatMap { s -> s.fns.filter { !s.insideClass(it.bodyStart) }.map { ExternalFn(s, it) } }
+    }
+    private val externalConstants: List<String> by lazy { external.flatMap { it.declaredConstants() } }
     private var evalDepth = 0
 
     // ---------------------------------------------------------------------------------------------
@@ -257,6 +304,16 @@ private class PhpSession(
                 sortText = SuggestFactory.sortKey("11", c.name),
             )
         }
+        for (c in externalClasses) {
+            if (!accept(c.name) || c.name in out) continue
+            if (interfaceOnly && c.kind != "interface") continue
+            out[c.name] = Suggestion(
+                label = label(c.name),
+                kind = kindOfClass(c.kind),
+                detail = "${c.kind} ${c.name}",
+                sortText = SuggestFactory.sortKey("11", c.name),
+            )
+        }
         for (name in importedNames()) {
             if (!accept(name) || name in out) continue
             if (interfaceOnly) continue
@@ -280,7 +337,16 @@ private class PhpSession(
                     sortText = SuggestFactory.sortKey("11", f.name),
                 )
             }
-            for (name in declaredConstants()) {
+            for (e in externalFns) {
+                val f = e.fn
+                if (f.name.isEmpty() || !accept(f.name) || f.name in out) continue
+                out[f.name] = Suggestion(
+                    label(f.name), SuggestKind.FUNCTION,
+                    detail = "function ${f.name}(${f.params.replace(safeRegex("""\s+"""), " ").trim()})",
+                    sortText = SuggestFactory.sortKey("11", f.name),
+                )
+            }
+            for (name in declaredConstants() + externalConstants) {
                 if (!accept(name) || name in out) continue
                 out[name] = Suggestion(label(name), SuggestKind.CONSTANT, detail = "const $name", sortText = SuggestFactory.sortKey("11", name))
             }
@@ -579,6 +645,10 @@ private class PhpSession(
             val ret = headerReturnType(f)
             return ret?.let { tyFromString(it, null) }
         }
+        val ext = externalFns.firstOrNull { it.fn.name == name }
+        if (ext != null) {
+            return ext.owner.headerReturnType(ext.fn)?.let { tyFromString(it, null) }
+        }
         val g = data.global(name) ?: return null
         if (g.kind != SuggestKind.FUNCTION) return null
         return g.sig?.let { sigReturn(it)?.let { r -> tyFromString(r, null) } }
@@ -657,7 +727,9 @@ private class PhpSession(
     // document model
     // ---------------------------------------------------------------------------------------------
 
-    private fun classNamed(name: String): Cls? = classes.firstOrNull { it.name == name }
+    private fun classNamed(name: String): Cls? {
+        return classes.firstOrNull { it.name == name } ?: externalClasses.firstOrNull { it.name == name }
+    }
 
     private fun enclosingClass(): Cls? {
         return classes.filter { cursor > it.bodyStart && cursor <= it.bodyEnd }.maxByOrNull { it.bodyStart }

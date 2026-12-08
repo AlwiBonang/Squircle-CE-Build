@@ -33,7 +33,11 @@ import timber.log.Timber
  *
  * Pure Kotlin. [php] marks files that mix HTML with `<?php ... ?>`: nothing is offered inside PHP code.
  */
-internal class HtmlProvider(private val php: Boolean) : ScriptProvider {
+internal class HtmlProvider(
+    private val php: Boolean,
+    /** Class names from linked stylesheets and Tailwind; `null` completes classes from the file only. */
+    private val styles: ProjectStyles? = null,
+) : ScriptProvider {
 
     override fun suggest(
         doc: DocView,
@@ -132,10 +136,88 @@ internal class HtmlProvider(private val php: Boolean) : ScriptProvider {
 
         for (value in HtmlData.valuesOf(cursor.tag, cursor.attribute)) add(value, SuggestKind.ENUM_MEMBER, null)
         when {
-            cursor.attribute == "class" -> for (name in names(doc, CLASS_ATTRIBUTE, classes = true)) add(name, SuggestKind.CLASS, "class in this file")
+            cursor.attribute == "class" -> {
+                for (name in names(doc, CLASS_ATTRIBUTE, classes = true)) add(name, SuggestKind.CLASS, "class in this file")
+                if (styles != null) addStyleClasses(styles, doc, token, typed, items)
+            }
             cursor.attribute in HtmlData.ID_REFERENCES -> for (name in names(doc, ID_ATTRIBUTE, classes = false)) add(name, SuggestKind.REFERENCE, "id in this file")
         }
         return SuggestResult(token.length, items)
+    }
+
+    /** Classes of linked stylesheets, then Tailwind (with its variants: `md:hover:bg-blue-500`). */
+    private fun addStyleClasses(
+        styles: ProjectStyles,
+        doc: DocView,
+        token: String,
+        typed: Set<String>,
+        items: MutableList<Suggestion>,
+    ) {
+        try {
+            val seen = HashSet<String>()
+            for (item in items) seen.add(item.label)
+
+            var linked = 0
+            for (name in styles.linkedClasses(doc)) {
+                if (linked >= MAX_STYLE_ITEMS) break
+                if (name in typed || name in seen) continue
+                if (token.isNotEmpty() && !Scan.isSubsequence(token, name)) continue
+                seen.add(name)
+                linked++
+                items += Suggestion(
+                    label = name,
+                    kind = SuggestKind.CLASS,
+                    insertText = name,
+                    detail = "class in linked CSS",
+                    sortText = "1$name",
+                )
+            }
+
+            val tailwind = styles.tailwind(doc) ?: return
+            val colon = token.lastIndexOf(':')
+            val variantPrefix = token.substring(0, colon + 1)
+            val bare = token.substring(colon + 1)
+            if (bare.isEmpty() && variantPrefix.isEmpty()) return // nothing typed yet: don't open a huge list
+
+            val matches = ArrayList<String>()
+            for (base in tailwind.classes) {
+                if (matches.size >= MAX_STYLE_ITEMS) break
+                if (bare.isEmpty() || base.startsWith(bare, ignoreCase = true)) matches.add(base)
+            }
+            if (bare.isNotEmpty() && matches.size < MAX_STYLE_ITEMS) {
+                for (base in tailwind.classes) {
+                    if (matches.size >= MAX_STYLE_ITEMS) break
+                    if (!base.startsWith(bare, ignoreCase = true) && Scan.isSubsequence(bare, base)) matches.add(base)
+                }
+            }
+            for (base in matches) {
+                val label = variantPrefix + base
+                if (label in typed || !seen.add(label)) continue
+                items += Suggestion(
+                    label = label,
+                    kind = SuggestKind.CLASS,
+                    insertText = label,
+                    detail = "Tailwind CSS",
+                    sortText = "2$base",
+                )
+            }
+            for (variant in tailwind.variants) {
+                if (bare.isNotEmpty() && !Scan.isSubsequence(bare, variant)) continue
+                val label = "$variantPrefix$variant:"
+                if (!seen.add(label)) continue
+                items += Suggestion(
+                    label = label,
+                    kind = SuggestKind.KEYWORD,
+                    insertText = label,
+                    detail = "Tailwind variant",
+                    sortText = "3$variant",
+                )
+            }
+        } catch (e: CompletionCancelledException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.e(e, "Style class completion failed")
+        }
     }
 
     /** Class names (from `class="..."` and `<style>` selectors) or ids (from `id="..."`) used in the document. */
@@ -173,6 +255,7 @@ internal class HtmlProvider(private val php: Boolean) : ScriptProvider {
     private companion object {
         const val MAX_LINES = 3000
         const val MAX_SCANNED_LINES = 5000
+        const val MAX_STYLE_ITEMS = 300
         val CLASS_ATTRIBUTE = Regex("""\bclass\s*=\s*["']([^"']*)["']""")
         val ID_ATTRIBUTE = Regex("""\bid\s*=\s*["']([^"']*)["']""")
         val SELECTOR = Regex("""\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)""")
@@ -227,8 +310,9 @@ internal class HtmlCompletionContributor(
         fun supports(scope: String): Boolean =
             scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
-        fun create(scope: String, next: CompletionContributor): CompletionContributor {
-            return HtmlCompletionContributor(HtmlProvider(php = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE), next)
+        fun create(scope: String, next: CompletionContributor, styles: ProjectStyles? = null): CompletionContributor {
+            val php = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
+            return HtmlCompletionContributor(HtmlProvider(php = php, styles = styles), next)
         }
     }
 }

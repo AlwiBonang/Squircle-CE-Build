@@ -25,7 +25,10 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierComple
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathContextDetector
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.ProjectRoot
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.ProjectStyles
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.TailwindData
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
 import io.github.rosemoe.sora.lang.EmptyLanguage
@@ -116,6 +119,7 @@ internal fun CodeEditor.createFromRegistry(
     useTab: Boolean,
     tabSize: Int,
     pathCompletion: PathSuggestSource? = null,
+    project: (() -> ProjectRoot?)? = null,
 ): Language {
     return try {
         if (language == LanguageScope.TEXT) {
@@ -131,7 +135,7 @@ internal fun CodeEditor.createFromRegistry(
             val manualTrigger = {
                 (editor.getComponent<EditorAutoCompletion>() as? VsCodeAutoCompletion)?.manualTrigger == true
             }
-            val languageCompletion = ScriptProviders.create(editor.context, language)
+            val languageCompletion = ScriptProviders.create(editor.context, language, project)
                 ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
 
             // Tags, attributes and their values inside markup; elsewhere the language completes as before.
@@ -140,6 +144,7 @@ internal fun CodeEditor.createFromRegistry(
                 completion = HtmlCompletionContributor.create(
                     scope = language,
                     next = completion ?: IdentifierCompletionContributor(this),
+                    styles = ProjectStyles(project) { TailwindData.load(editor.context) },
                 )
             }
 
@@ -155,7 +160,7 @@ internal fun CodeEditor.createFromRegistry(
             // Blade: directives and PHP inside `{{ }}`, `@php` and directive arguments, before Emmet can interfere.
             if (codeCompletion && BladeCompletionContributor.supports(language)) {
                 completion = BladeCompletionContributor(
-                    provider = ScriptProviders.createBlade(editor.context),
+                    provider = ScriptProviders.createBlade(editor.context, project),
                     manualTrigger = manualTrigger,
                     next = completion ?: IdentifierCompletionContributor(this),
                 )

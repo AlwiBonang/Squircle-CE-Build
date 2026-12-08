@@ -36,21 +36,21 @@ internal object ScriptProviders {
     fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.PHP || scope == LanguageScope.PHP_HTML || scope == LanguageScope.PYTHON || scope == LanguageScope.BLADE
 
     /** @return `null` when [scope] has no dedicated provider. */
-    fun create(context: Context, scope: String): ScriptProvider? {
+    fun create(context: Context, scope: String, project: (() -> ProjectRoot?)? = null): ScriptProvider? {
         val appContext = context.applicationContext ?: context
         return when (scope) {
             LanguageScope.JAVASCRIPT -> LazyProvider { JsProvider(load(appContext, "javascript")) }
-            LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(loadPhp(appContext)) }
+            LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(loadPhp(appContext), project) }
             LanguageScope.PYTHON -> LazyProvider { PythonProvider(load(appContext, "python")) }
             else -> null
         }
     }
 
     /** The Blade provider: PHP completion (with Laravel) inside Blade's PHP parts, plus the `@directive` snippets. */
-    fun createBlade(context: Context): BladeProvider {
+    fun createBlade(context: Context, project: (() -> ProjectRoot?)? = null): BladeProvider {
         val appContext = context.applicationContext ?: context
         return BladeProvider(
-            php = LazyProvider { PhpProvider(loadPhp(appContext)) },
+            php = LazyProvider { PhpProvider(loadPhp(appContext), project) },
             directives = load(appContext, "blade").snippets,
         )
     }

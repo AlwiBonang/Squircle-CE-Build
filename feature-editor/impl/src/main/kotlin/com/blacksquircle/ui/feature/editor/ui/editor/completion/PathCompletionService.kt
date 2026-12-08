@@ -149,6 +149,17 @@ internal class PathCompletionService(
         return PathCompletionEngine(lister).suggest(context, target.location, manual)
     }
 
+    /**
+     * The edited file and its project folder, for completion that reads other files (PHP includes, stylesheets).
+     * `null` unless the file is on the local filesystem.
+     */
+    fun project(location: DocumentLocation): ProjectRoot? {
+        if (location.filesystemUuid != LocalFilesystem.LOCAL_UUID) return null
+        val target = resolve(location) ?: return null
+        val filePath = PathMath.normalize(location.fileUri.substringAfterLast("://")) ?: return null
+        return ProjectRoot(filePath, target.location.root)
+    }
+
     private fun filesystem(uuid: String): Filesystem? {
         filesystems[uuid]?.let { return it }
         return try {
