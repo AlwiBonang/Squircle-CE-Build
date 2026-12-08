@@ -49,6 +49,7 @@ import com.blacksquircle.ui.feature.editor.R
 import com.blacksquircle.ui.ds.R as UiR
 
 private const val TypeIcon = "type_icon"
+private const val TypeKey = "type_key"
 private const val ItemOptions = "key_options"
 private const val ItemSaveFile = "key_save_file"
 private const val ItemReadOnly = "key_read_only"
@@ -60,6 +61,7 @@ private const val ItemEditTab = "key_edit_tab"
 internal fun ExtendedKeyboard(
     showExtraKeys: Boolean,
     readOnly: Boolean,
+    keyboardPreset: List<Char>,
     modifier: Modifier = Modifier,
     onExtraKeyClicked: (Char) -> Unit = {},
     onExtraOptionsClicked: () -> Unit = {},
@@ -157,6 +159,17 @@ internal fun ExtendedKeyboard(
                 modifier = Modifier.animateItem(),
             )
         }
+        items(
+            items = keyboardPreset,
+            key = { it },
+            contentType = { TypeKey },
+        ) { char ->
+            ExtraKey(
+                text = char.toString(),
+                onClick = { onExtraKeyClicked(char) },
+                modifier = Modifier.animateItem(),
+            )
+        }
     }
 }
 
@@ -220,6 +233,7 @@ private fun ExtendedKeyboardPreview() {
         ExtendedKeyboard(
             showExtraKeys = true,
             readOnly = false,
+            keyboardPreset = "{}();,.=|&![]<>+-/*?:_".toList(),
         )
     }
 }

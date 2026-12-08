@@ -353,6 +353,7 @@ private fun EditorScreen(
                 ExtendedKeyboard(
                     showExtraKeys = viewState.showExtraKeys,
                     readOnly = viewState.settings.readOnly,
+                    keyboardPreset = viewState.settings.keyboardPreset,
                     onExtraKeyClicked = onExtraKeyClicked,
                     onExtraOptionsClicked = onExtraOptionsClicked,
                     onSaveFileClicked = onSaveFileClicked,
