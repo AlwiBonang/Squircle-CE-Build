@@ -17,8 +17,11 @@
 package com.blacksquircle.ui.feature.editor.ui.editor.completion
 
 import android.graphics.Rect
+import android.os.SystemClock
 import android.view.KeyEvent
+import io.github.rosemoe.sora.event.ContentChangeEvent
 import io.github.rosemoe.sora.event.EditorKeyEvent
+import io.github.rosemoe.sora.event.SelectionChangeEvent
 import io.github.rosemoe.sora.event.Unsubscribe
 import io.github.rosemoe.sora.lang.completion.CompletionItem
 import io.github.rosemoe.sora.widget.CodeEditor
@@ -32,7 +35,9 @@ import timber.log.Timber
  *  - Enter/Tab accept, Esc closes, Ctrl+Space opens the list manually (and toggles the details pane);
  *  - the list is aligned with the start of the word being completed and flips above the cursor
  *    when there is more room there;
- *  - the focused row shows its detail and an (i) button that toggles the documentation pane.
+ *  - the focused row shows its detail and an (i) button that toggles the documentation pane;
+ *  - deleting characters (Backspace) keeps the list open and re-filters it, and brings it back when the caret
+ *    is inside a word again, instead of closing it.
  */
 internal class VsCodeAutoCompletion(
     private val codeEditor: CodeEditor,
@@ -49,12 +54,69 @@ internal class VsCodeAutoCompletion(
     private val bounds = Rect()
     private var listAbove = false
 
+    /** When the last single character was deleted; selection changes right after it must not close the list. */
+    private var lastDeleteAt = 0L
+
+    /** Runs a moment after the last deleted character, so quick repeated deletes make one request. */
+    private val deleteRequest = Runnable { requestAfterDelete() }
+
     init {
         setLayout(VsCodeSuggestLayout())
         suggestAdapter.onInfoClick = { toggleDocs() }
         setAdapter(suggestAdapter)
         setSelectFirstItemByDefault(true)
     }
+
+    // region Deleting
+
+    override fun onContentChange(event: ContentChangeEvent, unsubscribe: Unsubscribe) {
+        if (event.action == ContentChangeEvent.ACTION_DELETE && isEnabled && !event.isCausedByUndoManager) {
+            val start = event.changeStart
+            val end = event.changeEnd
+            val singleChar = start.line == end.line && end.column - start.column == 1
+            if (singleChar || (start.line == end.line && codeEditor.hasComposingText())) {
+                lastDeleteAt = SystemClock.uptimeMillis()
+                if (isShowing) {
+                    // Keep the old list in place until the new one is ready.
+                    runCatching { updateCompletionWindowPosition() }
+                }
+                codeEditor.removeCallbacks(deleteRequest)
+                codeEditor.postDelayed(deleteRequest, DELETE_DELAY_MS)
+                return
+            }
+        }
+        super.onContentChange(event, unsubscribe)
+    }
+
+    override fun onSelectionChange(event: SelectionChangeEvent, unsubscribe: Unsubscribe) {
+        val justDeleted = SystemClock.uptimeMillis() - lastDeleteAt < DELETE_GRACE_MS
+        if (justDeleted && !event.isSelected &&
+            (event.cause == SelectionChangeEvent.CAUSE_IME || event.cause == SelectionChangeEvent.CAUSE_KEYBOARD_OR_CODE)
+        ) {
+            return // the caret only followed the deleted character
+        }
+        super.onSelectionChange(event, unsubscribe)
+    }
+
+    /** Suggestions for the word the caret is in now (VS Code shows them again while you delete inside a word). */
+    private fun requestAfterDelete() {
+        if (!isEnabled) return
+        val cursor = codeEditor.cursor
+        if (cursor.isSelected) return
+        val column = cursor.leftColumn
+        val line = codeEditor.text.getLineString(cursor.leftLine)
+        if (column in 1..line.length && isWordChar(line[column - 1])) {
+            requireCompletion()
+        } else {
+            hide()
+        }
+    }
+
+    private fun isWordChar(c: Char): Boolean {
+        return c.isLetterOrDigit() || c == '_' || c == '$' || c == '-' || c == '\\' || c == '@'
+    }
+
+    // endregion
 
     // region Keyboard
 
@@ -187,6 +249,7 @@ internal class VsCodeAutoCompletion(
     }
 
     override fun hide() {
+        codeEditor.removeCallbacks(deleteRequest)
         manualTrigger = false
         docsPopup?.dismiss()
         super.hide()
@@ -240,5 +303,9 @@ internal class VsCodeAutoCompletion(
 
     private companion object {
         const val MAX_ROWS = 12
+
+        /** Longer than Sora's 70 ms duplicate-request window, so a request after a delete is never dropped. */
+        const val DELETE_DELAY_MS = 90L
+        const val DELETE_GRACE_MS = 250L
     }
 }
