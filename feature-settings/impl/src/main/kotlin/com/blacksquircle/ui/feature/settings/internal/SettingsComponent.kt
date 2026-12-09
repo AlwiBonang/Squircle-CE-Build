@@ -19,6 +19,8 @@ package com.blacksquircle.ui.feature.settings.internal
 import android.content.Context
 import com.blacksquircle.ui.core.internal.CoreApi
 import com.blacksquircle.ui.core.internal.provideCoreApi
+import com.blacksquircle.ui.feature.fonts.api.internal.FontsApi
+import com.blacksquircle.ui.feature.fonts.api.internal.provideFontsApi
 import com.blacksquircle.ui.feature.settings.ui.about.AboutHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.application.AppHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.codestyle.CodeHeaderViewModel
@@ -38,6 +40,7 @@ import dagger.Component
     dependencies = [
         CoreApi::class,
         NavigationApi::class,
+        FontsApi::class,
         TerminalApi::class,
     ]
 )
@@ -57,6 +60,7 @@ internal interface SettingsComponent {
         fun create(
             coreApi: CoreApi,
             navigationApi: NavigationApi,
+            fontsApi: FontsApi,
             terminalApi: TerminalApi,
         ): SettingsComponent
     }
@@ -69,6 +73,7 @@ internal interface SettingsComponent {
             return component ?: DaggerSettingsComponent.factory().create(
                 coreApi = context.provideCoreApi(),
                 navigationApi = context.provideNavigationApi(),
+                fontsApi = context.provideFontsApi(),
                 terminalApi = context.provideTerminalApi(),
             ).also {
                 component = it

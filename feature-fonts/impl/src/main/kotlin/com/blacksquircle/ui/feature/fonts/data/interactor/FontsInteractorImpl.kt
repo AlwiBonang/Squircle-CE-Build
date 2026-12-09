@@ -19,9 +19,11 @@ package com.blacksquircle.ui.feature.fonts.data.interactor
 import android.content.Context
 import android.graphics.Typeface
 import com.blacksquircle.ui.core.contract.FileType
+import com.blacksquircle.ui.core.database.dao.font.FontDao
 import com.blacksquircle.ui.core.files.Directories
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
+import com.blacksquircle.ui.feature.fonts.api.model.FontInfo
 import com.blacksquircle.ui.feature.fonts.data.model.AssetsFont
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -30,6 +32,7 @@ import java.io.File
 internal class FontsInteractorImpl(
     private val dispatcherProvider: DispatcherProvider,
     private val context: Context,
+    private val fontDao: FontDao? = null,
 ) : FontsInteractor {
 
     private val fontsDir: File
@@ -57,6 +60,19 @@ internal class FontsInteractorImpl(
                 Timber.e(e, "Couldn't load font: ${e.message}")
                 Typeface.MONOSPACE
             }
+        }
+    }
+
+    override suspend fun loadFontList(): List<FontInfo> {
+        return withContext(dispatcherProvider.io()) {
+            val userFonts = try {
+                fontDao?.loadAll().orEmpty().map { FontInfo(id = it.fontUuid, name = it.fontName) }
+            } catch (e: Exception) {
+                Timber.e(e, "Couldn't load user fonts: ${e.message}")
+                emptyList()
+            }
+            val defaultFonts = AssetsFont.entries.map { FontInfo(id = it.fontId, name = it.fontName) }
+            userFonts + defaultFonts
         }
     }
 

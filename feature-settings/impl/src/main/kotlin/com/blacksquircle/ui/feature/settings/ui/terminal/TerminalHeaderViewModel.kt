@@ -21,6 +21,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
+import com.blacksquircle.ui.feature.fonts.api.model.FontInfo
 import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
 import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
 import com.blacksquircle.ui.navigation.api.Navigator
@@ -38,15 +40,25 @@ import javax.inject.Provider
 
 internal class TerminalHeaderViewModel @Inject constructor(
     private val settingsManager: SettingsManager,
+    private val fontsInteractor: FontsInteractor,
     private val terminalInteractor: TerminalInteractor,
     private val navigator: Navigator,
 ) : ViewModel() {
+
+    private var fonts = emptyList<FontInfo>()
 
     private val _viewState = MutableStateFlow(updateViewState())
     val viewState: StateFlow<TerminalHeaderViewState> = _viewState.asStateFlow()
 
     private val _viewEvent = Channel<ViewEvent>(Channel.BUFFERED)
     val viewEvent: Flow<ViewEvent> = _viewEvent.receiveAsFlow()
+
+    init {
+        viewModelScope.launch {
+            fonts = runCatching { fontsInteractor.loadFontList() }.getOrDefault(emptyList())
+            _viewState.update { it.copy(fonts = fonts) }
+        }
+    }
 
     fun onBackClicked() {
         navigator.goBack()
@@ -95,6 +107,16 @@ internal class TerminalHeaderViewModel @Inject constructor(
         _viewState.value = updateViewState()
     }
 
+    fun onFontSizeChanged(fontSize: Int) {
+        settingsManager.terminalFontSize = fontSize
+        _viewState.update { it.copy(fontSize = fontSize) }
+    }
+
+    fun onFontTypeChanged(fontType: String) {
+        settingsManager.terminalFontType = fontType
+        _viewState.update { it.copy(fontType = fontType) }
+    }
+
     private fun updateViewState(): TerminalHeaderViewState {
         return TerminalHeaderViewState(
             currentRuntime = RuntimeType.of(settingsManager.terminalRuntime),
@@ -104,6 +126,9 @@ internal class TerminalHeaderViewModel @Inject constructor(
             termuxPropsCopied = false,
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
+            fontSize = settingsManager.terminalFontSize,
+            fontType = settingsManager.terminalFontType,
+            fonts = fonts,
         )
     }
 

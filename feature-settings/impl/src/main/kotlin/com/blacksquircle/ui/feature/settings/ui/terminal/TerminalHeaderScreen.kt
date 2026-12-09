@@ -26,6 +26,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -41,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blacksquircle.ui.core.extensions.copyText
 import com.blacksquircle.ui.core.extensions.daggerViewModel
 import com.blacksquircle.ui.core.extensions.openAppSettings
+import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.ds.PreviewBackground
 import com.blacksquircle.ui.ds.button.IconButton
 import com.blacksquircle.ui.ds.button.IconButtonSizeDefaults
@@ -50,6 +52,7 @@ import com.blacksquircle.ui.ds.divider.HorizontalDivider
 import com.blacksquircle.ui.ds.preference.ListPreference
 import com.blacksquircle.ui.ds.preference.Preference
 import com.blacksquircle.ui.ds.preference.PreferenceGroup
+import com.blacksquircle.ui.ds.preference.SliderPreference
 import com.blacksquircle.ui.ds.preference.SwitchPreference
 import com.blacksquircle.ui.ds.scaffold.ScaffoldSuite
 import com.blacksquircle.ui.ds.textfield.TextField
@@ -82,6 +85,8 @@ internal fun TerminalHeaderScreen(
         },
         onCursorBlinkingChanged = viewModel::onCursorBlinkingChanged,
         onKeepScreenOnChanged = viewModel::onKeepScreenOnChanged,
+        onFontSizeChanged = viewModel::onFontSizeChanged,
+        onFontTypeChanged = viewModel::onFontTypeChanged,
     )
 
     LifecycleResumeEffect(Unit) {
@@ -101,6 +106,8 @@ private fun TerminalHeaderScreen(
     onTermuxCopyPropsClicked: () -> Unit = {},
     onCursorBlinkingChanged: (Boolean) -> Unit = {},
     onKeepScreenOnChanged: (Boolean) -> Unit = {},
+    onFontSizeChanged: (Int) -> Unit = {},
+    onFontTypeChanged: (String) -> Unit = {},
 ) {
     ScaffoldSuite(
         topBar = {
@@ -210,6 +217,40 @@ private fun TerminalHeaderScreen(
                 enabled = !viewState.isTermux,
                 checked = viewState.keepScreenOn,
                 onCheckedChange = onKeepScreenOnChanged,
+            )
+
+            HorizontalDivider()
+
+            PreferenceGroup(
+                title = stringResource(R.string.settings_category_font),
+                enabled = !viewState.isTermux,
+            )
+            SliderPreference(
+                title = stringResource(R.string.settings_terminal_font_size_title),
+                subtitle = stringResource(R.string.settings_terminal_font_size_subtitle),
+                enabled = !viewState.isTermux,
+                minValue = 8f,
+                maxValue = 24f,
+                stepCount = 15,
+                currentValue = viewState.fontSize.toFloat(),
+                onValueChanged = { onFontSizeChanged(it.toInt()) },
+            )
+            val systemFontName = stringResource(R.string.settings_terminal_font_type_system)
+            val fontEntries = remember(viewState.fonts, systemFontName) {
+                arrayOf(systemFontName) + viewState.fonts.map { it.name }
+            }
+            val fontValues = remember(viewState.fonts) {
+                arrayOf(SettingsManager.TERMINAL_FONT_SYSTEM) + viewState.fonts.map { it.id }
+            }
+            ListPreference(
+                title = stringResource(R.string.settings_terminal_font_type_title),
+                subtitle = stringResource(R.string.settings_terminal_font_type_subtitle),
+                enabled = !viewState.isTermux,
+                entries = fontEntries,
+                entryValues = fontValues,
+                entryNameAsSubtitle = true,
+                selectedValue = viewState.fontType,
+                onValueSelected = onFontTypeChanged,
             )
         }
     }

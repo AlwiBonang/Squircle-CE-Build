@@ -16,12 +16,14 @@
 
 package com.blacksquircle.ui.feature.terminal.ui.terminal
 
+import android.graphics.Typeface
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.extensions.indexOf
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
 import com.blacksquircle.ui.feature.terminal.api.model.ShellArgs
 import com.blacksquircle.ui.feature.terminal.domain.manager.RuntimeManager
 import com.blacksquircle.ui.feature.terminal.domain.manager.SessionManager
@@ -44,6 +46,7 @@ import javax.inject.Inject
 
 internal class TerminalViewModel @AssistedInject constructor(
     private val settingsManager: SettingsManager,
+    private val fontsInteractor: FontsInteractor,
     private val sessionManager: SessionManager,
     private val runtimeManager: RuntimeManager,
     private val navigator: Navigator,
@@ -60,6 +63,7 @@ internal class TerminalViewModel @AssistedInject constructor(
     private var selectedSession: String? = null
 
     init {
+        loadFont()
         loadSessions()
     }
 
@@ -161,6 +165,18 @@ internal class TerminalViewModel @AssistedInject constructor(
         }
     }
 
+    private fun loadFont() {
+        viewModelScope.launch {
+            val fontType = settingsManager.terminalFontType
+            val typeface = if (fontType == SettingsManager.TERMINAL_FONT_SYSTEM) {
+                Typeface.MONOSPACE
+            } else {
+                runCatching { fontsInteractor.loadFont(fontType) }.getOrDefault(Typeface.MONOSPACE)
+            }
+            _viewState.update { it.copy(typeface = typeface) }
+        }
+    }
+
     private fun loadSessions() {
         viewModelScope.launch {
             sessions = sessionManager.sessions()
@@ -195,6 +211,7 @@ internal class TerminalViewModel @AssistedInject constructor(
         return TerminalViewState(
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
+            fontSize = settingsManager.terminalFontSize,
         )
     }
 

@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.settings.ui.terminal
 
 import androidx.compose.runtime.Immutable
 import com.blacksquircle.ui.core.mvi.ViewState
+import com.blacksquircle.ui.feature.fonts.api.model.FontInfo
 import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
 
 @Immutable
@@ -29,6 +30,9 @@ internal data class TerminalHeaderViewState(
     val termuxPropsCopied: Boolean = false,
     val cursorBlinking: Boolean = true,
     val keepScreenOn: Boolean = false,
+    val fontSize: Int = 12,
+    val fontType: String = "system",
+    val fonts: List<FontInfo> = emptyList(),
 ) : ViewState {
 
     val isTermux: Boolean

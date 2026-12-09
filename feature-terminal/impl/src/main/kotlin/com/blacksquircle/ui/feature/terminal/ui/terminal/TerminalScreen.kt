@@ -135,7 +135,8 @@ private fun TerminalScreen(
     onBackClicked: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val textSize = with(LocalDensity.current) { 12.sp.toPx() }
+    val density = LocalDensity.current
+    val textSize = with(density) { viewState.fontSize.sp.toPx() }
     val backgroundColor = SquircleTheme.colors.colorBackgroundPrimary.toArgb()
     val foregroundColor = SquircleTheme.colors.colorTextAndIconPrimary.toArgb()
     val activeBackgroundColor = SquircleTheme.colors.colorBackgroundTertiary.toArgb()
@@ -173,6 +174,11 @@ private fun TerminalScreen(
             )
             setTerminalViewClient(viewClient)
         }
+    }
+
+    LaunchedEffect(viewState.fontSize, viewState.typeface) {
+        viewState.typeface?.let(terminalView::setTypeface)
+        terminalView.setTextSize(textSize.toInt())
     }
 
     ScaffoldSuite(
@@ -264,7 +270,6 @@ private fun TerminalScreen(
                 currentSession.commands.collect { command ->
                     when (command) {
                         is TerminalCommand.Update -> {
-                            terminalView.onScreenUpdated()
                         }
                         is TerminalCommand.Copy -> {
                             context.copyText(command.text)

@@ -17,7 +17,9 @@
 package com.blacksquircle.ui.feature.fonts.api.interactor
 
 import android.graphics.Typeface
+import com.blacksquircle.ui.feature.fonts.api.model.FontInfo
 
 interface FontsInteractor {
     suspend fun loadFont(fontId: String): Typeface
+    suspend fun loadFontList(): List<FontInfo>
 }
