@@ -19,6 +19,14 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$JNI" "$ASSETS"
 
+# proot is started from the native library folder, so the app has to keep its libraries extracted there.
+GRADLE="$ROOT/app/build.gradle.kts"
+if ! grep -q 'useLegacyPackaging' "$GRADLE"; then
+    echo "==> app/build.gradle.kts: extract native libraries"
+    sed -i '/^    packaging {$/a\        jniLibs {\n            useLegacyPackaging = true\n            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so")\n        }' "$GRADLE"
+    grep -q 'useLegacyPackaging' "$GRADLE" || { echo "Couldn't edit $GRADLE: add jniLibs { useLegacyPackaging = true } to packaging {} by hand" >&2; exit 1; }
+fi
+
 echo "==> Package index"
 curl -fSL "$REPO/dists/stable/main/binary-aarch64/Packages" -o "$TMP/Packages"
 
@@ -72,18 +80,12 @@ echo "    release: $TAG"
 curl -fSL "https://github.com/termux/termux-packages/releases/download/${TAG//+/%2B}/bootstrap-aarch64.zip" \
     -o "$TMP/bootstrap-aarch64.zip"
 unzip -tq "$TMP/bootstrap-aarch64.zip" >/dev/null
-unzip -l "$TMP/bootstrap-aarch64.zip" | grep -q 'SYMLINKS.txt' || { echo "Unexpected bootstrap layout (no SYMLINKS.txt)" >&2; exit 1; }
+unzip -l "$TMP/bootstrap-aarch64.zip" > "$TMP/bootstrap-list.txt"
+grep -q 'SYMLINKS.txt' "$TMP/bootstrap-list.txt" || { echo "Unexpected bootstrap layout (no SYMLINKS.txt)" >&2; exit 1; }
 cp "$TMP/bootstrap-aarch64.zip" "$ASSETS/bootstrap-aarch64.zip"
 echo "$TAG" > "$ASSETS/bootstrap-release.txt"
 
 
-# proot is started from the native library folder, so the app has to keep its libraries extracted there.
-GRADLE="$ROOT/app/build.gradle.kts"
-if ! grep -q 'useLegacyPackaging' "$GRADLE"; then
-    echo "==> app/build.gradle.kts: extract native libraries"
-    sed -i '/^    packaging {$/a\        jniLibs {\n            useLegacyPackaging = true\n            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so")\n        }' "$GRADLE"
-    grep -q 'useLegacyPackaging' "$GRADLE" || { echo "Couldn't edit $GRADLE: add jniLibs { useLegacyPackaging = true } to packaging {} by hand" >&2; exit 1; }
-fi
 echo
 echo "Done:"
 ls -l "$JNI" "$ASSETS"

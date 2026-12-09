@@ -35,6 +35,10 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
     packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so")
+        }
         resources {
             excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
             excludes += "META-INF/versions/11/OSGI-INF/MANIFEST.MF"
