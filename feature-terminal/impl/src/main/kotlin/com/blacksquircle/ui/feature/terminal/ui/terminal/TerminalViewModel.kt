@@ -77,7 +77,7 @@ internal class TerminalViewModel @AssistedInject constructor(
     fun onCreateSessionClicked() {
         viewModelScope.launch {
             createRuntime { runtime ->
-                selectedSession = sessionManager.createSession(runtime)
+                selectedSession = sessionManager.createSession(runtime, pendingCommand)
                 sessions = sessionManager.sessions()
 
                 _viewState.update {

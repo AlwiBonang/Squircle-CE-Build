@@ -18,6 +18,7 @@ package com.blacksquircle.ui.feature.terminal.data.runtime
 
 import android.system.Os
 import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
+import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths.Companion.GUEST_CACHE
 import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths.Companion.GUEST_HOME
 import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths.Companion.GUEST_PREFIX
 import com.blacksquircle.ui.feature.terminal.domain.runtime.TerminalRuntime
@@ -61,6 +62,9 @@ internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime
             "--kill-on-exit",
             "-b", "${paths.usr.path}:$GUEST_PREFIX",
             "-b", "${paths.home.path}:$GUEST_HOME",
+            // apt keeps its download cache outside of `files/`: without this folder `apt install` fails with
+            // "Archives directory .../cache/apt/archives/partial is missing".
+            "-b", "${paths.cache.path}:$GUEST_CACHE",
             // Scripts written for a normal Linux: `#!/bin/sh`, `#!/usr/bin/env`.
             "-b", "${paths.usr.path}:/usr",
             "-b", "${paths.usr.path}/bin:/bin",
@@ -76,6 +80,7 @@ internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime
         paths.prootTmp.mkdirs()
         File(paths.usr, "tmp").mkdirs()
         paths.lib.mkdirs()
+        prepareApt()
 
         // The libraries proot links against ship as `libd_<name>.so` (a native library has to be called `lib*.so`).
         // `libd_libtalloc.so.2.so` is `libtalloc.so.2`: link every one of them back to the name proot asks for.
@@ -87,6 +92,31 @@ internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime
         }
     }
 
+    /**
+     * Makes the first `apt update` / `apt install` work: creates the folders apt expects and stops `pkg` from
+     * picking a random (sometimes out of sync) mirror, by selecting the default Termux mirror once.
+     * Safe to call on every start; a mirror the user chose later (`termux-change-repo`) is left alone.
+     */
+    private fun prepareApt() {
+        File(paths.cache, "apt/archives/partial").mkdirs()
+        File(paths.usr, "var/cache/apt/archives/partial").mkdirs()
+        File(paths.usr, "var/lib/apt/lists/partial").mkdirs()
+        File(paths.usr, "var/log/apt").mkdirs()
+
+        if (paths.aptConfigured.exists()) return
+
+        val termuxEtc = File(paths.usr, "etc/termux")
+        val defaultMirror = File(termuxEtc, "mirrors/default")
+        if (defaultMirror.isFile) {
+            val chosen = File(termuxEtc, "chosen_mirrors")
+            chosen.delete()
+            // Same thing `termux-change-repo` does for a single mirror.
+            Os.symlink("mirrors/default", chosen.path)
+        }
+        File(paths.usr, "etc/apt/sources.list").writeText(DEFAULT_SOURCES)
+        paths.aptConfigured.writeText("1")
+    }
+
     private fun libraryName(shipped: String): String? {
         if (!shipped.startsWith(DEPENDENCY_PREFIX) || !shipped.endsWith(".so")) return null
         val name = shipped.removePrefix(DEPENDENCY_PREFIX)
@@ -94,6 +124,8 @@ internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime
     }
 
     companion object {
+        private const val DEFAULT_SOURCES =
+            "deb https://packages-cf.termux.dev/apt/termux-main/ stable main\n"
         private const val DEPENDENCY_PREFIX = "libd_"
         private val VERSIONED = Regex("""lib.+\.so\..+\.so""")
 

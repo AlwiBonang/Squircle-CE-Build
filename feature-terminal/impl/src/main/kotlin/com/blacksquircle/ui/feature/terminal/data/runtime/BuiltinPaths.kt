@@ -34,6 +34,12 @@ internal class BuiltinPaths(context: Context) {
     val prootTmp = File(base, "tmp")
     val marker = File(base, ".installed")
 
+    /** Host folder behind `/data/data/com.termux/cache`: apt keeps downloaded packages there. */
+    val cache = File(base, "cache")
+
+    /** Set once the default apt mirror has been selected, so a later `termux-change-repo` is never overridden. */
+    val aptConfigured = File(base, ".apt-configured")
+
     val nativeDir = File(context.applicationInfo.nativeLibraryDir)
 
     /** `proot` and its loader are shipped as native libraries: the only programs the app may start. */
@@ -43,5 +49,6 @@ internal class BuiltinPaths(context: Context) {
     companion object {
         const val GUEST_PREFIX = "/data/data/com.termux/files/usr"
         const val GUEST_HOME = "/data/data/com.termux/files/home"
+        const val GUEST_CACHE = "/data/data/com.termux/cache"
     }
 }

@@ -51,6 +51,7 @@ internal class BuiltinRuntimeInstaller(
         staging.deleteRecursively()
         paths.usr.deleteRecursively()
         paths.marker.delete()
+        paths.aptConfigured.delete() // a fresh prefix gets the default mirror again
         if (!staging.mkdirs()) throw IOException("Can't create ${staging.path}")
 
         emit(0f)
