@@ -71,13 +71,23 @@ chmod 755 "$JNI"/*.so
 echo "==> Termux bootstrap"
 TAG="${BOOTSTRAP_TAG:-}"
 if [ -z "$TAG" ]; then
-    curl -fSL "https://api.github.com/repos/termux/termux-packages/releases?per_page=60" -o "$TMP/releases.json"
-    TAG="$(grep -o '"tag_name": *"bootstrap-[^"]*"' "$TMP/releases.json" | sed 's/.*"\(bootstrap-[^"]*\)"/\1/' | grep 'apt-android-7' | head -n 1 || true)"
-    [ -n "$TAG" ] || TAG="$(grep -o '"tag_name": *"bootstrap-[^"]*"' "$TMP/releases.json" | sed 's/.*"\(bootstrap-[^"]*\)"/\1/' | head -n 1 || true)"
+    # The releases feed is read like a web page. The GitHub API answers 403 on shared mobile connections.
+    if curl -fSL "https://github.com/termux/termux-packages/releases.atom" -o "$TMP/releases.atom"; then
+        { grep -o 'releases/tag/bootstrap-[^"<&]*' "$TMP/releases.atom" || true; } | sed 's#releases/tag/##' > "$TMP/tags.txt"
+        TAG="$({ grep -E 'apt[.-]android-7' "$TMP/tags.txt" || true; } | head -n 1)"
+        [ -n "$TAG" ] || TAG="$(head -n 1 "$TMP/tags.txt")"
+    fi
 fi
+if [ -z "$TAG" ]; then
+    echo "    feed gave no bootstrap release, trying the GitHub API"
+    if curl -fSL "https://api.github.com/repos/termux/termux-packages/releases?per_page=60" -o "$TMP/releases.json"; then
+        TAG="$({ grep -o '"tag_name": *"bootstrap-[^"]*"' "$TMP/releases.json" || true; } | sed 's/.*"\(bootstrap-[^"]*\)"/\1/' | head -n 1)"
+    fi
+fi
+TAG="${TAG//+/%2B}"
 [ -n "$TAG" ] || { echo "No bootstrap release found. Set BOOTSTRAP_TAG=bootstrap-YYYY.MM.DD-r1+apt-android-7" >&2; exit 1; }
 echo "    release: $TAG"
-curl -fSL "https://github.com/termux/termux-packages/releases/download/${TAG//+/%2B}/bootstrap-aarch64.zip" \
+curl -fSL "https://github.com/termux/termux-packages/releases/download/$TAG/bootstrap-aarch64.zip" \
     -o "$TMP/bootstrap-aarch64.zip"
 unzip -tq "$TMP/bootstrap-aarch64.zip" >/dev/null
 unzip -l "$TMP/bootstrap-aarch64.zip" > "$TMP/bootstrap-list.txt"
