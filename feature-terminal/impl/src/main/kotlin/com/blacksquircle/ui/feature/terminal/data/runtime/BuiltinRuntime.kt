@@ -70,20 +70,33 @@ internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime
     }
 
     override fun prepare() {
-        check(paths.proot.isFile && paths.loader.isFile && paths.talloc.isFile) { MESSAGE_NO_PROOT }
+        check(paths.proot.isFile && paths.loader.isFile) { MESSAGE_NO_PROOT }
 
         paths.home.mkdirs()
         paths.prootTmp.mkdirs()
         File(paths.usr, "tmp").mkdirs()
         paths.lib.mkdirs()
 
-        // proot asks for `libtalloc.so.2`, but a native library of the app must be called `lib*.so`.
-        val link = File(paths.lib, "libtalloc.so.2")
-        link.delete()
-        Os.symlink(paths.talloc.path, link.path)
+        // The libraries proot links against ship as `libd_<name>.so` (a native library has to be called `lib*.so`).
+        // `libd_libtalloc.so.2.so` is `libtalloc.so.2`: link every one of them back to the name proot asks for.
+        for (file in paths.nativeDir.listFiles().orEmpty()) {
+            val alias = libraryName(file.name) ?: continue
+            val link = File(paths.lib, alias)
+            link.delete()
+            Os.symlink(file.path, link.path)
+        }
+    }
+
+    private fun libraryName(shipped: String): String? {
+        if (!shipped.startsWith(DEPENDENCY_PREFIX) || !shipped.endsWith(".so")) return null
+        val name = shipped.removePrefix(DEPENDENCY_PREFIX)
+        return if (VERSIONED.matches(name)) name.removeSuffix(".so") else name
     }
 
     companion object {
+        private const val DEPENDENCY_PREFIX = "libd_"
+        private val VERSIONED = Regex("""lib.+\.so\..+\.so""")
+
         const val MESSAGE_NO_PROOT =
             "proot is missing from this build. Run scripts/fetch-termux-runtime.sh and build again " +
                 "(the built-in terminal needs an arm64 device)."

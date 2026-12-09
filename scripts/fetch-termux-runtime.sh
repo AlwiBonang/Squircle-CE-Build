@@ -23,7 +23,7 @@ mkdir -p "$JNI" "$ASSETS"
 GRADLE="$ROOT/app/build.gradle.kts"
 if ! grep -q 'useLegacyPackaging' "$GRADLE"; then
     echo "==> app/build.gradle.kts: extract native libraries"
-    sed -i '/^    packaging {$/a\        jniLibs {\n            useLegacyPackaging = true\n            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so")\n        }' "$GRADLE"
+    sed -i '/^    packaging {$/a\        jniLibs {\n            useLegacyPackaging = true\n            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libd_*.so")\n        }' "$GRADLE"
     grep -q 'useLegacyPackaging' "$GRADLE" || { echo "Couldn't edit $GRADLE: add jniLibs { useLegacyPackaging = true } to packaging {} by hand" >&2; exit 1; }
 fi
 
@@ -53,19 +53,62 @@ fetch_deb() {
     dpkg-deb -x "$TMP/$1.deb" "$TMP/$1"
 }
 
+# Names of the packages $1 depends on (first alternative, no version), one per line.
+deps_of() {
+    awk -v pkg="$1" 'BEGIN { RS = ""; FS = "\n" }
+        {
+            name = ""; deps = ""
+            for (i = 1; i <= NF; i++) {
+                if ($i ~ /^Package: /) name = substr($i, 10)
+                if ($i ~ /^Depends: /) deps = substr($i, 10)
+            }
+            if (name == pkg) { print deps; exit }
+        }' "$TMP/Packages" | tr ',' '\n' | sed 's/|.*//; s/(.*//; s/ //g' | grep -v '^$' || true
+}
+
+# Copies the shared libraries of an unpacked package into jniLibs as libd_<soname>.so (apps may only load lib*.so).
+# A symlink such as libtalloc.so.2 -> libtalloc.so.2.5.0 tells the soname of the real file.
+ship_libs() {
+    local libdir="$1/$PREFIX_IN_DEB/lib" f l n real soname
+    for f in "$libdir"/lib*.so*; do
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
+        real="$(readlink -f "$f")"
+        soname="$(basename "$f")"
+        for l in "$libdir"/lib*.so*; do
+            [ -L "$l" ] || continue
+            [ "$(readlink -f "$l")" = "$real" ] || continue
+            n="$(basename "$l")"
+            case "$n" in *.so.[0-9]|*.so.[0-9][0-9]) soname="$n" ;; esac
+        done
+        case "$soname" in
+            *.so) cp "$f" "$JNI/libd_$soname" ;;
+            *)    cp "$f" "$JNI/libd_$soname.so" ;;
+        esac
+        echo "    library: libd_$soname" >&2
+    done
+}
+
+rm -f "$JNI"/*.so
+
 fetch_deb proot
-fetch_deb libtalloc
+cp "$TMP/proot/$PREFIX_IN_DEB/bin/proot" "$JNI/libproot.so"
+cp "$TMP/proot/$PREFIX_IN_DEB/libexec/proot/loader" "$JNI/libproot-loader.so"
 
-PROOT_DIR="$TMP/proot/$PREFIX_IN_DEB"
-TALLOC_DIR="$TMP/libtalloc/$PREFIX_IN_DEB"
-
-cp "$PROOT_DIR/bin/proot" "$JNI/libproot.so"
-cp "$PROOT_DIR/libexec/proot/loader" "$JNI/libproot-loader.so"
-
-# libtalloc.so.2 is a symlink to libtalloc.so.2.x.y: copy the real file.
-TALLOC="$(ls "$TALLOC_DIR"/lib/libtalloc.so.2.* 2>/dev/null | head -n 1 || true)"
-[ -n "$TALLOC" ] || { echo "libtalloc.so.2.* not found in the package" >&2; exit 1; }
-cp "$TALLOC" "$JNI/libtalloc.so"
+# proot needs libtalloc, libandroid-shmem...: every library package it depends on, and theirs in turn.
+declare -A SEEN=([proot]=1)
+QUEUE=()
+while read -r dep; do QUEUE+=("$dep"); done < <(deps_of proot)
+while [ "${#QUEUE[@]}" -gt 0 ]; do
+    pkg="${QUEUE[0]}"
+    QUEUE=("${QUEUE[@]:1}")
+    [ -z "${SEEN[$pkg]:-}" ] || continue
+    SEEN[$pkg]=1
+    case "$pkg" in lib*) ;; *) continue ;; esac
+    [ -n "$(deb_file "$pkg")" ] || { echo "    (skipping $pkg: not a Termux package)" >&2; continue; }
+    fetch_deb "$pkg"
+    ship_libs "$TMP/$pkg"
+    while read -r dep; do QUEUE+=("$dep"); done < <(deps_of "$pkg")
+done
 chmod 755 "$JNI"/*.so
 
 echo "==> Termux bootstrap"

@@ -34,12 +34,11 @@ internal class BuiltinPaths(context: Context) {
     val prootTmp = File(base, "tmp")
     val marker = File(base, ".installed")
 
-    private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
+    val nativeDir = File(context.applicationInfo.nativeLibraryDir)
 
-    /** `proot`, its loader and `libtalloc` are shipped as native libraries: the only programs the app may start. */
+    /** `proot` and its loader are shipped as native libraries: the only programs the app may start. */
     val proot = File(nativeDir, "libproot.so")
     val loader = File(nativeDir, "libproot-loader.so")
-    val talloc = File(nativeDir, "libtalloc.so")
 
     companion object {
         const val GUEST_PREFIX = "/data/data/com.termux/files/usr"

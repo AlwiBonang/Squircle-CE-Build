@@ -45,7 +45,7 @@ internal class BuiltinRuntimeInstaller(
     }
 
     override suspend fun install(): Flow<Float> = flow {
-        check(paths.proot.isFile && paths.loader.isFile && paths.talloc.isFile) { BuiltinRuntime.MESSAGE_NO_PROOT }
+        check(paths.proot.isFile && paths.loader.isFile) { BuiltinRuntime.MESSAGE_NO_PROOT }
 
         val staging = File(paths.base, "usr-staging")
         staging.deleteRecursively()
