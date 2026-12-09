@@ -1,0 +1,91 @@
+/*
+ * Copyright Squircle CE contributors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.blacksquircle.ui.feature.terminal.data.runtime
+
+import android.system.Os
+import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
+import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths.Companion.GUEST_HOME
+import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths.Companion.GUEST_PREFIX
+import com.blacksquircle.ui.feature.terminal.domain.runtime.TerminalRuntime
+import java.io.File
+
+/**
+ * A Termux environment that runs inside the app, without the Termux app.
+ *
+ * The session starts `proot`, which binds the unpacked bootstrap to the `/data/data/com.termux/files/usr` path its
+ * files expect and starts `bash` there. Android keeps the rest of the filesystem (`/sdcard`, `/system`...) visible.
+ */
+internal class BuiltinRuntime(private val paths: BuiltinPaths) : TerminalRuntime {
+
+    override val name = "Termux"
+    override val type = RuntimeType.BUILTIN
+
+    override val shellPath: String
+        get() = paths.proot.path
+    override val homeDir: String
+        get() = paths.home.path
+    override val tmpDir: String
+        get() = paths.prootTmp.path
+
+    override val environment: Map<String, String>
+        get() = mapOf(
+            "HOME" to GUEST_HOME,
+            "PREFIX" to GUEST_PREFIX,
+            "PATH" to "$GUEST_PREFIX/bin:/system/bin",
+            "TMPDIR" to "$GUEST_PREFIX/tmp",
+            "SHELL" to "$GUEST_PREFIX/bin/bash",
+            "PROOT_TMP_DIR" to paths.prootTmp.path,
+            "PROOT_LOADER" to paths.loader.path,
+            // The seccomp accelerator of proot crashes on several Android versions; the plain mode always works.
+            "PROOT_NO_SECCOMP" to "1",
+            "LD_LIBRARY_PATH" to paths.lib.path,
+        )
+
+    override fun shellArgs(workingDir: String?): List<String> {
+        val cwd = workingDir?.takeIf { File(it).isDirectory } ?: GUEST_HOME
+        return listOf(
+            "--kill-on-exit",
+            "-b", "${paths.usr.path}:$GUEST_PREFIX",
+            "-b", "${paths.home.path}:$GUEST_HOME",
+            // Scripts written for a normal Linux: `#!/bin/sh`, `#!/usr/bin/env`.
+            "-b", "${paths.usr.path}:/usr",
+            "-b", "${paths.usr.path}/bin:/bin",
+            "-w", cwd,
+            "$GUEST_PREFIX/bin/bash", "-l",
+        )
+    }
+
+    override fun prepare() {
+        check(paths.proot.isFile && paths.loader.isFile && paths.talloc.isFile) { MESSAGE_NO_PROOT }
+
+        paths.home.mkdirs()
+        paths.prootTmp.mkdirs()
+        File(paths.usr, "tmp").mkdirs()
+        paths.lib.mkdirs()
+
+        // proot asks for `libtalloc.so.2`, but a native library of the app must be called `lib*.so`.
+        val link = File(paths.lib, "libtalloc.so.2")
+        link.delete()
+        Os.symlink(paths.talloc.path, link.path)
+    }
+
+    companion object {
+        const val MESSAGE_NO_PROOT =
+            "proot is missing from this build. Run scripts/fetch-termux-runtime.sh and build again " +
+                "(the built-in terminal needs an arm64 device)."
+    }
+}

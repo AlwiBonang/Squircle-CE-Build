@@ -24,4 +24,14 @@ internal interface TerminalRuntime {
     val shellPath: String
     val homeDir: String
     val tmpDir: String
+
+    /** Arguments of [shellPath]; [workingDir] is the folder the session was asked to open in, if any. */
+    fun shellArgs(workingDir: String?): List<String> = emptyList()
+
+    /** Environment variables that replace the defaults of a session. */
+    val environment: Map<String, String>
+        get() = emptyMap()
+
+    /** Called on a background thread once the runtime is installed, before a session starts. */
+    fun prepare() = Unit
 }

@@ -45,6 +45,7 @@ internal class RuntimeManagerImpl(
 
         val installer = installerMap[currentType]
         if (installer == null || installer.isInstalled()) {
+            terminalRuntime.prepare()
             emit(RuntimeState.Ready(terminalRuntime))
             return@flow
         }
@@ -57,6 +58,7 @@ internal class RuntimeManagerImpl(
 
         emit(RuntimeState.Installing(1f))
 
+        terminalRuntime.prepare()
         emit(RuntimeState.Ready(terminalRuntime))
     }.catch { e ->
         emit(RuntimeState.Failed(e.message.orEmpty()))

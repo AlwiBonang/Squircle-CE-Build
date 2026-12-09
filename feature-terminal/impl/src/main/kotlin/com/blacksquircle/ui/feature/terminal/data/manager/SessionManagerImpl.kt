@@ -82,6 +82,8 @@ internal class SessionManagerImpl : SessionManager {
         putToEnvIfInSystemEnv(environment, "DEX2OATBOOTCLASSPATH")
         putToEnvIfInSystemEnv(environment, "SYSTEMSERVERCLASSPATH")
 
+        environment.putAll(runtime.environment)
+
         sessions[sessionId] = SessionModel(
             id = sessionId,
             name = runtime.name,
@@ -89,7 +91,7 @@ internal class SessionManagerImpl : SessionManager {
             session = TerminalSession(
                 /* shellPath = */ runtime.shellPath,
                 /* cwd = */ args?.workingDir ?: runtime.homeDir,
-                /* args = */ emptyArray(),
+                /* args = */ runtime.shellArgs(args?.workingDir).toTypedArray(),
                 /* env = */ convertEnvironmentToEnviron(environment).toTypedArray(),
                 /* transcriptRows = */ TerminalEmulator.DEFAULT_TERMINAL_TRANSCRIPT_ROWS,
                 /* client = */ client,

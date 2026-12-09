@@ -16,11 +16,16 @@
 
 package com.blacksquircle.ui.feature.terminal.internal
 
+import android.content.Context
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
+import com.blacksquircle.ui.feature.terminal.data.installer.BuiltinRuntimeInstaller
 import com.blacksquircle.ui.feature.terminal.data.manager.RuntimeManagerImpl
 import com.blacksquircle.ui.feature.terminal.data.manager.SessionManagerImpl
 import com.blacksquircle.ui.feature.terminal.data.runtime.AndroidRuntime
+import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinPaths
+import com.blacksquircle.ui.feature.terminal.data.runtime.BuiltinRuntime
 import com.blacksquircle.ui.feature.terminal.domain.manager.RuntimeManager
 import com.blacksquircle.ui.feature.terminal.domain.manager.SessionManager
 import com.blacksquircle.ui.feature.terminal.domain.runtime.TerminalRuntime
@@ -39,16 +44,24 @@ internal object TerminalModule {
 
     @Provides
     @TerminalScope
+    fun provideBuiltinPaths(context: Context): BuiltinPaths {
+        return BuiltinPaths(context)
+    }
+
+    @Provides
+    @TerminalScope
     fun provideRuntimeManager(
         dispatcherProvider: DispatcherProvider,
         settingsManager: SettingsManager,
         runtimeSet: @JvmSuppressWildcards Set<TerminalRuntime>,
+        context: Context,
+        paths: BuiltinPaths,
     ): RuntimeManager {
         return RuntimeManagerImpl(
             dispatcherProvider = dispatcherProvider,
             settingsManager = settingsManager,
             runtimeSet = runtimeSet,
-            installerMap = emptyMap(),
+            installerMap = mapOf(RuntimeType.BUILTIN to BuiltinRuntimeInstaller(context, paths)),
         )
     }
 
@@ -56,5 +69,11 @@ internal object TerminalModule {
     @Provides
     fun provideAndroidRuntime(): TerminalRuntime {
         return AndroidRuntime
+    }
+
+    @IntoSet
+    @Provides
+    fun provideBuiltinRuntime(paths: BuiltinPaths): TerminalRuntime {
+        return BuiltinRuntime(paths)
     }
 }
