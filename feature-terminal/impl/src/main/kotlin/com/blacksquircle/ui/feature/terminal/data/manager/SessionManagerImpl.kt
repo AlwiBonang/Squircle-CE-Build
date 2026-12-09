@@ -32,6 +32,7 @@ import com.termux.shared.shell.command.environment.UnixShellEnvironment.ENV_TERM
 import com.termux.shared.shell.command.environment.UnixShellEnvironment.ENV_TMPDIR
 import com.termux.terminal.TerminalEmulator
 import com.termux.terminal.TerminalSession
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import java.util.UUID
@@ -49,7 +50,10 @@ internal class SessionManagerImpl : SessionManager {
 
     override fun createSession(runtime: TerminalRuntime, args: ShellArgs?): String {
         val sessionId = UUID.randomUUID().toString()
-        val commands = MutableSharedFlow<TerminalCommand>(extraBufferCapacity = 64)
+        val commands = MutableSharedFlow<TerminalCommand>(
+            extraBufferCapacity = 64,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        )
         val client = TerminalSessionClientImpl(
             onUpdate = { commands.tryEmit(TerminalCommand.Update) },
             onCopy = { text -> commands.tryEmit(TerminalCommand.Copy(text)) },

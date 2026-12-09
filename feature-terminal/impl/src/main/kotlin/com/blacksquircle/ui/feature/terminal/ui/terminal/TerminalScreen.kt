@@ -270,6 +270,9 @@ private fun TerminalScreen(
                 currentSession.commands.collect { command ->
                     when (command) {
                         is TerminalCommand.Update -> {
+                            // Without this the screen is only redrawn by the cursor blinker, which shows up
+                            // as typing lag (a typed character appears up to ~600 ms late).
+                            terminalView.onScreenUpdated()
                         }
                         is TerminalCommand.Copy -> {
                             context.copyText(command.text)

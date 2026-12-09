@@ -182,7 +182,9 @@ internal class TerminalViewModel @AssistedInject constructor(
             sessions = sessionManager.sessions()
             selectedSession = sessions.lastOrNull()?.id
 
-            if (sessions.isEmpty() || pendingCommand != null) {
+            // An open session is reused: opening the terminal again must not add a tab every time.
+            // The working directory only applies to a session that is created (first open, or the "+" button).
+            if (sessions.isEmpty()) {
                 createRuntime { runtime ->
                     sessionManager.createSession(runtime, pendingCommand)
 
