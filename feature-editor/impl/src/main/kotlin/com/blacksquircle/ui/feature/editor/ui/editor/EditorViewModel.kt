@@ -59,6 +59,8 @@ import com.blacksquircle.ui.feature.settings.api.navigation.HeaderListRoute
 import com.blacksquircle.ui.feature.shortcuts.api.extensions.forAction
 import com.blacksquircle.ui.feature.shortcuts.api.interactor.ShortcutsInteractor
 import com.blacksquircle.ui.feature.shortcuts.api.model.Shortcut
+import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
+import com.blacksquircle.ui.feature.terminal.api.navigation.TerminalRoute
 import com.blacksquircle.ui.filesystem.base.model.FileModel
 import com.blacksquircle.ui.navigation.api.Navigator
 import kotlinx.coroutines.CancellationException
@@ -86,6 +88,7 @@ internal class EditorViewModel @Inject constructor(
     private val fontsInteractor: FontsInteractor,
     private val gitInteractor: GitInteractor,
     private val shortcutsInteractor: ShortcutsInteractor,
+    private val terminalInteractor: TerminalInteractor,
     private val languageInteractor: LanguageInteractor,
     private val navigator: Navigator,
 ) : ViewModel() {
@@ -849,6 +852,17 @@ internal class EditorViewModel @Inject constructor(
                 val message = stringProvider
                     .getString(R.string.editor_toast_git_invalid_credentials)
                 _viewEvent.send(ViewEvent.Toast(message))
+            }
+        }
+    }
+
+    fun onTerminalClicked() {
+        viewModelScope.launch {
+            if (terminalInteractor.isTermux()) {
+                terminalInteractor.openTermux()
+            } else {
+                val screen = TerminalRoute()
+                navigator.navigate(screen)
             }
         }
     }

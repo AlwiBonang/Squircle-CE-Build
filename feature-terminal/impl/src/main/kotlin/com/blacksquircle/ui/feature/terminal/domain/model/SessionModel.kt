@@ -14,10 +14,16 @@
  * limitations under the License.
  */
 
-package com.blacksquircle.ui.feature.fonts.api.model
+package com.blacksquircle.ui.feature.terminal.domain.model
 
-/** A font the user can pick: [id] goes to `FontsInteractor.loadFont`, [name] is what the user sees. */
-data class FontInfo(
+import com.blacksquircle.ui.feature.terminal.ui.terminal.model.TerminalCommand
+import com.termux.terminal.TerminalSession
+import kotlinx.coroutines.flow.SharedFlow
+
+internal data class SessionModel(
     val id: String,
     val name: String,
+    val ordinal: Int,
+    val session: TerminalSession,
+    val commands: SharedFlow<TerminalCommand>,
 )

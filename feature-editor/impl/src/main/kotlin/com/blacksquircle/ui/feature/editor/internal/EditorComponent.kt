@@ -36,6 +36,8 @@ import com.blacksquircle.ui.feature.git.api.internal.GitApi
 import com.blacksquircle.ui.feature.git.api.internal.provideGitApi
 import com.blacksquircle.ui.feature.shortcuts.api.internal.ShortcutsApi
 import com.blacksquircle.ui.feature.shortcuts.api.internal.provideShortcutsApi
+import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApi
+import com.blacksquircle.ui.feature.terminal.api.internal.provideTerminalApi
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
 import com.blacksquircle.ui.navigation.api.internal.provideNavigationApi
 import dagger.Component
@@ -53,6 +55,7 @@ import dagger.Component
         FontsApi::class,
         GitApi::class,
         ShortcutsApi::class,
+        TerminalApi::class,
     ]
 )
 internal interface EditorComponent {
@@ -76,6 +79,7 @@ internal interface EditorComponent {
             fontsApi: FontsApi,
             gitApi: GitApi,
             shortcutsApi: ShortcutsApi,
+            terminalApi: TerminalApi,
         ): EditorComponent
     }
 
@@ -92,6 +96,7 @@ internal interface EditorComponent {
                 fontsApi = context.provideFontsApi(),
                 gitApi = context.provideGitApi(),
                 shortcutsApi = context.provideShortcutsApi(),
+                terminalApi = context.provideTerminalApi(),
             ).also {
                 component = it
             }

@@ -17,7 +17,6 @@
 package com.blacksquircle.ui.feature.fonts.internal.api
 
 import android.content.Context
-import com.blacksquircle.ui.core.database.AppDatabase
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
 import com.blacksquircle.ui.feature.fonts.data.interactor.FontsInteractorImpl
@@ -36,12 +35,10 @@ object FontsApiModule {
     fun provideFontsInteractor(
         dispatcherProvider: DispatcherProvider,
         context: Context,
-        appDatabase: AppDatabase,
     ): FontsInteractor {
         return FontsInteractorImpl(
             dispatcherProvider = dispatcherProvider,
             context = context,
-            fontDao = appDatabase.fontDao(),
         )
     }
 

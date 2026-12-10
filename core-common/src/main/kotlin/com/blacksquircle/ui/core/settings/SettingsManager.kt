@@ -85,6 +85,11 @@ class SettingsManager(private val context: Context) {
         const val KEY_SORT_MODE = "sort_mode"
         const val KEY_ICON_PACK = "icon_pack"
 
+        // Terminal
+        const val KEY_TERMINAL_RUNTIME = "terminal_runtime"
+        const val KEY_TERMINAL_CURSOR_BLINKING = "terminal_cursor_blinking"
+        const val KEY_TERMINAL_KEEP_SCREEN_ON = "terminal_keep_screen_on"
+
         // Git
         const val KEY_GIT_CREDENTIALS_USERNAME = "git_credentials_username"
         const val KEY_GIT_CREDENTIALS_PASSWORD = "git_credentials_password"
@@ -229,6 +234,15 @@ class SettingsManager(private val context: Context) {
         get() = sharedPreferences.getString(KEY_WORKSPACE, "local") ?: "local"
         set(value) = sharedPreferences.edit().putString(KEY_WORKSPACE, value).apply()
 
+    var terminalRuntime: String
+        get() = sharedPreferences.getString(KEY_TERMINAL_RUNTIME, "android") ?: "android"
+        set(value) = sharedPreferences.edit().putString(KEY_TERMINAL_RUNTIME, value).apply()
+    var cursorBlinking: Boolean
+        get() = sharedPreferences.getBoolean(KEY_TERMINAL_CURSOR_BLINKING, true)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_TERMINAL_CURSOR_BLINKING, value).apply()
+    var keepScreenOn: Boolean
+        get() = sharedPreferences.getBoolean(KEY_TERMINAL_KEEP_SCREEN_ON, false)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_TERMINAL_KEEP_SCREEN_ON, value).apply()
 
     var gitCredentialsUsername: String
         get() = sharedPreferences.getString(KEY_GIT_CREDENTIALS_USERNAME, "") ?: ""

@@ -26,6 +26,9 @@ import com.blacksquircle.ui.feature.settings.ui.editor.EditorHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.files.FilesHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.git.GitHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.header.HeaderListViewModel
+import com.blacksquircle.ui.feature.settings.ui.terminal.TerminalHeaderViewModel
+import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApi
+import com.blacksquircle.ui.feature.terminal.api.internal.provideTerminalApi
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
 import com.blacksquircle.ui.navigation.api.internal.provideNavigationApi
 import dagger.Component
@@ -35,6 +38,7 @@ import dagger.Component
     dependencies = [
         CoreApi::class,
         NavigationApi::class,
+        TerminalApi::class,
     ]
 )
 internal interface SettingsComponent {
@@ -44,6 +48,7 @@ internal interface SettingsComponent {
     fun inject(factory: CodeHeaderViewModel.Factory)
     fun inject(factory: EditorHeaderViewModel.Factory)
     fun inject(factory: FilesHeaderViewModel.Factory)
+    fun inject(factory: TerminalHeaderViewModel.Factory)
     fun inject(factory: GitHeaderViewModel.Factory)
     fun inject(factory: AboutHeaderViewModel.Factory)
 
@@ -52,6 +57,7 @@ internal interface SettingsComponent {
         fun create(
             coreApi: CoreApi,
             navigationApi: NavigationApi,
+            terminalApi: TerminalApi,
         ): SettingsComponent
     }
 
@@ -63,6 +69,7 @@ internal interface SettingsComponent {
             return component ?: DaggerSettingsComponent.factory().create(
                 coreApi = context.provideCoreApi(),
                 navigationApi = context.provideNavigationApi(),
+                terminalApi = context.provideTerminalApi(),
             ).also {
                 component = it
             }
