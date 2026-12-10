@@ -80,6 +80,7 @@ internal class TermuxBridge(
     @Volatile private var ssh: Session? = null
 
     override val shellArgs: Array<String> = arrayOf(
+        "sh",
         "-c",
         "stty raw -echo 2>/dev/null; cat '${outFifo.absolutePath}' & exec cat > '${inFifo.absolutePath}'"
     )
