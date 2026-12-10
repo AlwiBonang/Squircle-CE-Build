@@ -59,9 +59,6 @@ import com.blacksquircle.ui.feature.settings.api.navigation.HeaderListRoute
 import com.blacksquircle.ui.feature.shortcuts.api.extensions.forAction
 import com.blacksquircle.ui.feature.shortcuts.api.interactor.ShortcutsInteractor
 import com.blacksquircle.ui.feature.shortcuts.api.model.Shortcut
-import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
-import com.blacksquircle.ui.feature.terminal.api.model.ShellArgs
-import com.blacksquircle.ui.feature.terminal.api.navigation.TerminalRoute
 import com.blacksquircle.ui.filesystem.base.model.FileModel
 import com.blacksquircle.ui.navigation.api.Navigator
 import kotlinx.coroutines.CancellationException
@@ -89,7 +86,6 @@ internal class EditorViewModel @Inject constructor(
     private val fontsInteractor: FontsInteractor,
     private val gitInteractor: GitInteractor,
     private val shortcutsInteractor: ShortcutsInteractor,
-    private val terminalInteractor: TerminalInteractor,
     private val languageInteractor: LanguageInteractor,
     private val navigator: Navigator,
 ) : ViewModel() {
@@ -855,30 +851,6 @@ internal class EditorViewModel @Inject constructor(
                 _viewEvent.send(ViewEvent.Toast(message))
             }
         }
-    }
-
-    fun onTerminalClicked() {
-        viewModelScope.launch {
-            val workingDir = currentFolder()
-            if (terminalInteractor.isTermux()) {
-                terminalInteractor.openTermux(workingDir?.let { ShellArgs(workingDir = it) })
-            } else {
-                val screen = TerminalRoute(workingDir = workingDir)
-                navigator.navigate(screen)
-            }
-        }
-    }
-
-    /**
-     * The folder of the file that is open in the editor, so the terminal starts where the user is working.
-     * Only local files have a path a shell can use; for anything else (or no open file) the terminal opens at home.
-     */
-    private fun currentFolder(): String? {
-        val document = documents.getOrNull(selectedPosition)?.document ?: return null
-        if (document.scheme != "file") return null
-        return File(document.path).parentFile
-            ?.takeIf { it.isDirectory }
-            ?.path
     }
 
     fun onDocumentClicked(document: DocumentModel) {

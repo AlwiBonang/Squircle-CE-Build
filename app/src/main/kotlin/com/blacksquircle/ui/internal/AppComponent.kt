@@ -35,8 +35,6 @@ import com.blacksquircle.ui.feature.servers.internal.api.ServersApiModule
 import com.blacksquircle.ui.feature.settings.internal.api.SettingsApiModule
 import com.blacksquircle.ui.feature.shortcuts.api.internal.ShortcutsApi
 import com.blacksquircle.ui.feature.shortcuts.internal.api.ShortcutsApiModule
-import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApi
-import com.blacksquircle.ui.feature.terminal.internal.api.TerminalApiModule
 import com.blacksquircle.ui.feature.themes.api.internal.ThemesApi
 import com.blacksquircle.ui.feature.themes.internal.api.ThemesApiModule
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
@@ -56,7 +54,6 @@ import javax.inject.Singleton
         ServersApiModule::class,
         SettingsApiModule::class,
         ShortcutsApiModule::class,
-        TerminalApiModule::class,
         ThemesApiModule::class,
     ],
 )
@@ -69,7 +66,6 @@ internal interface AppComponent :
     GitApi,
     ServersApi,
     ShortcutsApi,
-    TerminalApi,
     ThemesApi {
 
     fun inject(activity: MainActivity)

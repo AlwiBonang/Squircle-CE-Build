@@ -35,7 +35,6 @@ internal fun SelectionMenu(
     modifier: Modifier = Modifier,
     onCutClicked: () -> Unit = {},
     onOpenWithClicked: () -> Unit = {},
-    onOpenTerminalClicked: () -> Unit = {},
     onRenameClicked: () -> Unit = {},
     onPropertiesClicked: () -> Unit = {},
     onCopyPathClicked: () -> Unit = {},
@@ -58,12 +57,6 @@ internal fun SelectionMenu(
                     title = stringResource(R.string.explorer_menu_selection_open_with),
                     onClick = onOpenWithClicked,
                 )
-                if (selection.first().isDirectory) {
-                    PopupMenuItem(
-                        title = stringResource(R.string.explorer_menu_selection_open_terminal),
-                        onClick = onOpenTerminalClicked,
-                    )
-                }
             }
             PopupMenuItem(
                 title = stringResource(R.string.explorer_menu_selection_rename),

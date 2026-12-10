@@ -32,8 +32,6 @@ import com.blacksquircle.ui.feature.servers.api.internal.ServersApi
 import com.blacksquircle.ui.feature.servers.api.internal.ServersApiProvider
 import com.blacksquircle.ui.feature.shortcuts.api.internal.ShortcutsApi
 import com.blacksquircle.ui.feature.shortcuts.api.internal.ShortcutsApiProvider
-import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApi
-import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApiProvider
 import com.blacksquircle.ui.feature.themes.api.internal.ThemesApi
 import com.blacksquircle.ui.feature.themes.api.internal.ThemesApiProvider
 import com.blacksquircle.ui.internal.AppComponent
@@ -50,7 +48,6 @@ internal class SquircleApp : Application(),
     GitApiProvider,
     ServersApiProvider,
     ShortcutsApiProvider,
-    TerminalApiProvider,
     ThemesApiProvider {
 
     private val appComponent: AppComponent
@@ -79,8 +76,6 @@ internal class SquircleApp : Application(),
     override fun provideServersApi(): ServersApi = appComponent
 
     override fun provideShortcutsApi(): ShortcutsApi = appComponent
-
-    override fun provideTerminalApi(): TerminalApi = appComponent
 
     override fun provideThemesApi(): ThemesApi = appComponent
 

@@ -34,7 +34,6 @@ serialization = "1.9.0"
 sora = "0.24.3"
 splashscreen = "1.2.0"
 superuser = "5.0.4"
-terminal = "0.119.0-beta.3"
 test-benchmark = "1.4.1"
 test-runner = "1.7.0"
 timber = "5.0.1"
@@ -106,7 +105,6 @@ sora-editor = { module = "io.github.rosemoe:editor", version.ref = "sora" }
 sora-textmate = { module = "io.github.rosemoe:language-textmate", version.ref = "sora" }
 squareup-retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 squareup-retrofit-converter = { module = "com.squareup.retrofit2:converter-kotlinx-serialization", version.ref = "retrofit" }
-termux-shared = { module = "com.github.Termux:Termux-app", version.ref = "terminal" }
 
 test-junit = { module = "junit:junit", version.ref = "junit" }
 test-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }

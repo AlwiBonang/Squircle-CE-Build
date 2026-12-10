@@ -24,8 +24,6 @@
     <string name="settings_header_codestyle_subtitle">Configura lo stile del codice</string>
     <string name="settings_header_files_title">File</string>
     <string name="settings_header_files_subtitle">Configura come devono essere gestiti i file</string>
-    <string name="settings_header_terminal_title">Terminale</string>
-    <string name="settings_header_terminal_subtitle">Configura il terminale</string>
     <string name="settings_header_keybindings_title">Tasti di scelta rapida</string>
     <string name="settings_header_keybindings_subtitle">Configura i tasti di scelta rapida per le scorciatoie</string>
     <string name="settings_header_cloud_title">Server &amp; Cloud</string>
@@ -117,13 +115,7 @@
     <string name="settings_sort_by_size">Ordina per Dimensione</string>
     <string name="settings_sort_by_date">Ordina per Data</string>
     <string name="settings_category_environment">Ambiente</string>
-    <string name="settings_terminal_runtime_title">Terminale</string>
-    <string name="settings_terminal_runtime_subtitle">Seleziona l\'ambiente di runtime</string>
     <string name="settings_category_behavior">Comportamento</string>
-    <string name="settings_terminal_cursor_blinking_title">Cursore Lampeggiante</string>
-    <string name="settings_terminal_cursor_blinking_subtitle">Controlla se il cursore del terminale lampeggia</string>
-    <string name="settings_terminal_keep_screen_on_title">Mantieni Schermo Acceso</string>
-    <string name="settings_terminal_keep_screen_on_subtitle">Impedisci al dispositivo di spegnersi quando il terminale è aperto</string>
     <string name="settings_category_account">Account</string>
     <string name="settings_git_credentials_title">Credenziali git</string>
     <string name="settings_git_credentials_subtitle">Credenziali per l\'accesso remoto ai repository</string>

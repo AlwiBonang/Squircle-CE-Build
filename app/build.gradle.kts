@@ -35,10 +35,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
     packaging {
-        jniLibs {
-            useLegacyPackaging = true
-            keepDebugSymbols += setOf("**/libproot.so", "**/libproot-loader.so", "**/libtalloc.so")
-        }
         resources {
             excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
             excludes += "META-INF/versions/11/OSGI-INF/MANIFEST.MF"
@@ -72,8 +68,6 @@ dependencies {
     implementation(project(":feature-settings:impl"))
     implementation(project(":feature-shortcuts:api"))
     implementation(project(":feature-shortcuts:impl"))
-    implementation(project(":feature-terminal:api"))
-    implementation(project(":feature-terminal:impl"))
     implementation(project(":feature-themes:api"))
     implementation(project(":feature-themes:impl"))
     baselineProfile(project(":benchmark"))

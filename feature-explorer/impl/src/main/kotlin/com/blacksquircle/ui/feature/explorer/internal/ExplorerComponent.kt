@@ -41,8 +41,6 @@ import com.blacksquircle.ui.feature.git.api.internal.GitApi
 import com.blacksquircle.ui.feature.git.api.internal.provideGitApi
 import com.blacksquircle.ui.feature.servers.api.internal.ServersApi
 import com.blacksquircle.ui.feature.servers.api.internal.provideServersApi
-import com.blacksquircle.ui.feature.terminal.api.internal.TerminalApi
-import com.blacksquircle.ui.feature.terminal.api.internal.provideTerminalApi
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
 import com.blacksquircle.ui.navigation.api.internal.provideNavigationApi
 import dagger.Component
@@ -59,7 +57,6 @@ import dagger.Component
         EditorApi::class,
         GitApi::class,
         ServersApi::class,
-        TerminalApi::class,
     ]
 )
 internal interface ExplorerComponent {
@@ -88,7 +85,6 @@ internal interface ExplorerComponent {
             explorerApi: ExplorerApi,
             gitApi: GitApi,
             serversApi: ServersApi,
-            terminalApi: TerminalApi,
         ): ExplorerComponent
     }
 
@@ -104,7 +100,6 @@ internal interface ExplorerComponent {
                 explorerApi = context.provideExplorerApi(),
                 gitApi = context.provideGitApi(),
                 serversApi = context.provideServersApi(),
-                terminalApi = context.provideTerminalApi(),
             ).also {
                 component = it
             }

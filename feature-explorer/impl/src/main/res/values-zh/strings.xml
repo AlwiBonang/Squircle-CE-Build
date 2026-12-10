@@ -22,7 +22,6 @@
     <string name="explorer_menu_sort_by_date">按日期排序</string>
     <string name="explorer_menu_selection_delete">删除</string>
     <string name="explorer_menu_selection_open_with">另开为</string>
-    <string name="explorer_menu_selection_open_terminal">打开终端</string>
     <string name="explorer_menu_selection_rename">重命名</string>
     <string name="explorer_menu_selection_properties">属性</string>
     <string name="explorer_menu_selection_copy_path">复制路径</string>
