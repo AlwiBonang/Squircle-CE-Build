@@ -32,5 +32,10 @@ internal data class TerminalHeaderViewState(
 ) : ViewState {
 
     val isTermux: Boolean
+        get() = currentRuntime == RuntimeType.TERMUX ||
+            currentRuntime == RuntimeType.TERMUX_EMBEDDED
+
+    /** Terminal Termux eksternal (aplikasi Termux dibuka); pengaturan tampilan tidak berlaku. */
+    val isExternalTermux: Boolean
         get() = currentRuntime == RuntimeType.TERMUX
 }

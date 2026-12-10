@@ -18,7 +18,8 @@ package com.blacksquircle.ui.feature.terminal.api.model
 
 enum class RuntimeType(val title: String, val value: String) {
     ANDROID("Android", "android"),
-    TERMUX("Termux", "termux");
+    TERMUX("Termux", "termux"),
+    TERMUX_EMBEDDED("Termux (in-app)", "termux_embedded");
 
     companion object {
 

@@ -19,6 +19,7 @@ package com.blacksquircle.ui.feature.terminal.data.manager
 import com.blacksquircle.ui.feature.terminal.api.model.ShellArgs
 import com.blacksquircle.ui.feature.terminal.domain.manager.SessionManager
 import com.blacksquircle.ui.feature.terminal.domain.model.SessionModel
+import com.blacksquircle.ui.feature.terminal.domain.runtime.BridgedRuntime
 import com.blacksquircle.ui.feature.terminal.domain.runtime.TerminalRuntime
 import com.blacksquircle.ui.feature.terminal.ui.terminal.model.TerminalCommand
 import com.blacksquircle.ui.feature.terminal.ui.terminal.view.TerminalSessionClientImpl
@@ -82,25 +83,32 @@ internal class SessionManagerImpl : SessionManager {
         putToEnvIfInSystemEnv(environment, "DEX2OATBOOTCLASSPATH")
         putToEnvIfInSystemEnv(environment, "SYSTEMSERVERCLASSPATH")
 
+        val bridge = (runtime as? BridgedRuntime)?.createBridge(args?.workingDir)
+        val terminalSession = TerminalSession(
+            /* shellPath = */ runtime.shellPath,
+            /* cwd = */ if (bridge != null) runtime.homeDir else args?.workingDir ?: runtime.homeDir,
+            /* args = */ bridge?.shellArgs ?: emptyArray(),
+            /* env = */ convertEnvironmentToEnviron(environment).toTypedArray(),
+            /* transcriptRows = */ TerminalEmulator.DEFAULT_TERMINAL_TRANSCRIPT_ROWS,
+            /* client = */ client,
+        )
+        bridge?.start(terminalSession)
+
         sessions[sessionId] = SessionModel(
             id = sessionId,
             name = runtime.name,
             ordinal = counter.getAndIncrement(),
-            session = TerminalSession(
-                /* shellPath = */ runtime.shellPath,
-                /* cwd = */ args?.workingDir ?: runtime.homeDir,
-                /* args = */ emptyArray(),
-                /* env = */ convertEnvironmentToEnviron(environment).toTypedArray(),
-                /* transcriptRows = */ TerminalEmulator.DEFAULT_TERMINAL_TRANSCRIPT_ROWS,
-                /* client = */ client,
-            ),
+            session = terminalSession,
             commands = commands.asSharedFlow(),
+            bridge = bridge,
         )
         return sessionId
     }
 
     override fun closeSession(sessionId: String) {
-        val terminalSession = sessions[sessionId]?.session ?: return
+        val model = sessions[sessionId] ?: return
+        val terminalSession = model.session
+        model.bridge?.close()
         if (terminalSession.pid > 0) {
             terminalSession.finishIfRunning()
         }

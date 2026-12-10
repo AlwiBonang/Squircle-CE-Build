@@ -195,19 +195,19 @@ private fun TerminalHeaderScreen(
 
             PreferenceGroup(
                 title = stringResource(R.string.settings_category_behavior),
-                enabled = !viewState.isTermux,
+                enabled = !viewState.isExternalTermux,
             )
             SwitchPreference(
                 title = stringResource(R.string.settings_terminal_cursor_blinking_title),
                 subtitle = stringResource(R.string.settings_terminal_cursor_blinking_subtitle),
-                enabled = !viewState.isTermux,
+                enabled = !viewState.isExternalTermux,
                 checked = viewState.cursorBlinking,
                 onCheckedChange = onCursorBlinkingChanged,
             )
             SwitchPreference(
                 title = stringResource(R.string.settings_terminal_keep_screen_on_title),
                 subtitle = stringResource(R.string.settings_terminal_keep_screen_on_subtitle),
-                enabled = !viewState.isTermux,
+                enabled = !viewState.isExternalTermux,
                 checked = viewState.keepScreenOn,
                 onCheckedChange = onKeepScreenOnChanged,
             )

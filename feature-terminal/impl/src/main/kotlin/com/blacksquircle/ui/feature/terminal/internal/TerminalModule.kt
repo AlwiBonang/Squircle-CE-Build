@@ -16,11 +16,13 @@
 
 package com.blacksquircle.ui.feature.terminal.internal
 
+import android.content.Context
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.terminal.data.manager.RuntimeManagerImpl
 import com.blacksquircle.ui.feature.terminal.data.manager.SessionManagerImpl
 import com.blacksquircle.ui.feature.terminal.data.runtime.AndroidRuntime
+import com.blacksquircle.ui.feature.terminal.data.runtime.TermuxEmbeddedRuntime
 import com.blacksquircle.ui.feature.terminal.domain.manager.RuntimeManager
 import com.blacksquircle.ui.feature.terminal.domain.manager.SessionManager
 import com.blacksquircle.ui.feature.terminal.domain.runtime.TerminalRuntime
@@ -56,5 +58,11 @@ internal object TerminalModule {
     @Provides
     fun provideAndroidRuntime(): TerminalRuntime {
         return AndroidRuntime
+    }
+
+    @IntoSet
+    @Provides
+    fun provideTermuxEmbeddedRuntime(context: Context): TerminalRuntime {
+        return TermuxEmbeddedRuntime(context)
     }
 }

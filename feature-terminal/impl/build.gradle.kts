@@ -41,6 +41,8 @@ dependencies {
 
     implementation(libs.google.guava.empty)
     implementation(libs.termux.shared)
+    implementation(libs.mwiede.jsch)
+    implementation(libs.bouncycastle.bcprov)
 
     implementation(libs.google.dagger)
     ksp(libs.google.dagger.compiler)
