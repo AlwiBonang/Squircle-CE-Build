@@ -8,7 +8,7 @@ on:
       - master
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -236,6 +236,7 @@ jobs:
       - name: Upload signed APK
         if: success()
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: SquircleCE-foss-release-signed
           path: signed-apk/SquircleCE-foss-release-signed.apk
@@ -246,6 +247,7 @@ jobs:
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: SquircleCE-build-diagnostics
           path: |
@@ -266,3 +268,15 @@ jobs:
             shred -u "$KEYSTORE_FILE" || rm -f "$KEYSTORE_FILE"
           fi
 
+
+      # 13. Publish APK as a release asset (does not use artifact storage quota)
+      - name: Publish APK to release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" \
+            signed-apk/SquircleCE-foss-release-signed.apk \
+            --title "Build ${{ github.run_number }}" \
+            --notes "Run ${{ github.run_id }}" \
+            --target "${{ github.sha }}"
