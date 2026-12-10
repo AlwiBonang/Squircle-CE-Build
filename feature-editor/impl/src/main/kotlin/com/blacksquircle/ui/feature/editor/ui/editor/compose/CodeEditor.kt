@@ -133,6 +133,7 @@ internal fun CodeEditor(
                 editor.isHighlightCurrentLine = settings.highlightCurrentLine
                 editor.isHighlightBracketPair = settings.highlightMatchingDelimiters
                 editor.isBlockLineEnabled = settings.highlightCodeBlocks
+                editor.isBracketPairColorization = settings.bracketPairColorization
                 editor.setCodeFoldingEnabled(settings.codeFolding)
                 editor.isEditable = !settings.readOnly
                 editor.tabWidth = settings.tabWidth
@@ -156,6 +157,7 @@ internal fun CodeEditor(
                     project = projectSource,
                 )
                 editor.setEditorLanguage(editorLanguage)
+                editor.setBracketColorizationLanguage(language)
                 appliedState.language = language
                 appliedState.settingsForLanguage = settings
             }

@@ -1504,6 +1504,7 @@ internal class EditorViewModel @Inject constructor(
         highlightCurrentLine = settingsManager.highlightCurrentLine,
         highlightMatchingDelimiters = settingsManager.highlightMatchingDelimiters,
         highlightCodeBlocks = settingsManager.highlightCodeBlocks,
+        bracketPairColorization = settingsManager.bracketPairColorization,
         codeFolding = settingsManager.codeFolding,
         showInvisibleChars = settingsManager.showInvisibleChars,
         readOnly = settingsManager.readOnly,

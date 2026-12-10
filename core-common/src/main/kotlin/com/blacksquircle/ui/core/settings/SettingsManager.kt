@@ -47,6 +47,7 @@ class SettingsManager(private val context: Context) {
         const val KEY_HIGHLIGHT_CURRENT_LINE = "highlight_current_line"
         const val KEY_HIGHLIGHT_MATCHING_DELIMITERS = "highlight_matching_delimiters"
         const val KEY_HIGHLIGHT_CODE_BLOCKS = "highlight_code_blocks"
+        const val KEY_BRACKET_PAIR_COLORIZATION = "bracket_pair_colorization"
         const val KEY_CODE_FOLDING = "code_folding"
         const val KEY_SHOW_INVISIBLE_CHARS = "show_invisible_chars"
         const val KEY_READ_ONLY = "read_only"
@@ -156,6 +157,9 @@ class SettingsManager(private val context: Context) {
     var highlightCodeBlocks: Boolean
         get() = sharedPreferences.getBoolean(KEY_HIGHLIGHT_CODE_BLOCKS, true)
         set(value) = sharedPreferences.edit().putBoolean(KEY_HIGHLIGHT_CODE_BLOCKS, value).apply()
+    var bracketPairColorization: Boolean
+        get() = sharedPreferences.getBoolean(KEY_BRACKET_PAIR_COLORIZATION, false)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_BRACKET_PAIR_COLORIZATION, value).apply()
     var codeFolding: Boolean
         get() = sharedPreferences.getBoolean(KEY_CODE_FOLDING, true)
         set(value) = sharedPreferences.edit().putBoolean(KEY_CODE_FOLDING, value).apply()

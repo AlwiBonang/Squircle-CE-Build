@@ -129,6 +129,13 @@ internal class EditorHeaderViewModel @Inject constructor(
         }
     }
 
+    fun onBracketPairColorizationChanged(bracketPairColorization: Boolean) {
+        viewModelScope.launch {
+            settingsManager.bracketPairColorization = bracketPairColorization
+            _viewState.value = updateViewState()
+        }
+    }
+
     fun onCodeFoldingChanged(codeFolding: Boolean) {
         viewModelScope.launch {
             settingsManager.codeFolding = codeFolding
@@ -198,6 +205,7 @@ internal class EditorHeaderViewModel @Inject constructor(
             highlightCurrentLine = settingsManager.highlightCurrentLine,
             highlightMatchingDelimiters = settingsManager.highlightMatchingDelimiters,
             highlightCodeBlocks = settingsManager.highlightCodeBlocks,
+            bracketPairColorization = settingsManager.bracketPairColorization,
             codeFolding = settingsManager.codeFolding,
             showInvisibleChars = settingsManager.showInvisibleChars,
             readOnly = settingsManager.readOnly,

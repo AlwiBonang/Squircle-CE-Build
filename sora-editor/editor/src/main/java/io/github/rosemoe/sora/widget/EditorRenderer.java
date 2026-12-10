@@ -29,6 +29,7 @@ import static io.github.rosemoe.sora.widget.DirectAccessProps.CURSOR_LINE_BG_OVE
 import static io.github.rosemoe.sora.widget.DirectAccessProps.CURSOR_LINE_BG_OVERLAP_MIXED;
 
 import android.graphics.Canvas;
+import io.github.rosemoe.sora.lang.brackets.BracketPairColorizer;
 import android.graphics.Color;
 import android.graphics.DashPathEffect;
 import android.graphics.Path;
@@ -556,6 +557,7 @@ public class EditorRenderer {
         float stuckLineBottom = getStuckLineBottom(stuckLines);
         canvas.clipRect(0, stuckLineBottom, editor.getWidth(), editor.getHeight());
         drawRows(canvas, textOffset, postDrawLineNumbers, postDrawCursor, postDrawCurrentLines, firstLn, stuckLines);
+        patchBracketPairColors(canvas, textOffset);
         patchHighlightedDelimiters(canvas, textOffset);
         drawDiagnosticIndicators(canvas, offsetX);
         canvas.restore();
@@ -2653,6 +2655,58 @@ public class EditorRenderer {
                 patchTextRegionWithColor(canvas, textOffset, snippetItem.getStartIndex(), snippetItem.getEndIndex(), 0, editor.getColorScheme().getColor(EditorColorScheme.SNIPPET_BACKGROUND_INACTIVE), 0);
             }
         }
+    }
+
+    /**
+     * Timpa tanda kurung yang terlihat dengan warna sesuai level nesting.
+     */
+    protected void patchBracketPairColors(Canvas canvas, float textOffset) {
+        if (!editor.isBracketPairColorization() || editor.inputConnection.composingText.isComposing()) {
+            return;
+        }
+        var colorizer = editor.getBracketColorizer();
+        colorizer.ensureUpToDate(content);
+        if (colorizer.size() == 0) {
+            return;
+        }
+        int background = editor.getColorScheme().getColor(EditorColorScheme.WHOLE_BACKGROUND);
+        var foldingManager = editor.getFoldingManager();
+        int lastLine = Math.min(editor.getLastVisibleLine(), content.getLineCount() - 1);
+        int budget = 2000;
+        for (int line = editor.getFirstVisibleLine(); line <= lastLine && budget > 0; line++) {
+            if (foldingManager != null && foldingManager.isLineHidden(line)) {
+                continue;
+            }
+            int lineStart = content.getCharIndex(line, 0);
+            int lineEnd = lineStart + content.getColumnCount(line);
+            for (int p = colorizer.lowerBound(lineStart); p < colorizer.size() && budget > 0; p++) {
+                int index = colorizer.indexAt(p);
+                if (index >= lineEnd) {
+                    break;
+                }
+                budget--;
+                int color = BracketPairColorizer.colorFor(colorizer.levelAt(p), background);
+                patchBracketRegion(canvas, textOffset, index, index + 1, color);
+            }
+        }
+    }
+
+    protected void patchBracketRegion(Canvas canvas, float textOffset, int start, int end, int color) {
+        paintGeneral.setColor(color);
+        paintGeneral.setStyle(Paint.Style.FILL);
+        paintGeneral.setFakeBoldText(false);
+        patchTextRegions(canvas, textOffset, start, end, (Canvas canvasLocal, GetChars text, int index, int count, int contextIndex, int contextCount, boolean isRtl,
+                                                          float horizontalOffset, float width, TextRowParams params, Span span) -> {
+            if (span == null) {
+                return;
+            }
+            long style = span.getStyle();
+            paintGeneral.setTextSkewX(TextStyle.isItalics(style) ? RenderingConstants.TEXT_SKEW_X : 0f);
+            paintGeneral.setStrikeThruText(TextStyle.isStrikeThrough(style));
+            GraphicsCompat.drawTextRun(canvasLocal, text, index, count, contextIndex, contextCount, horizontalOffset, params.getTextBaseline(), isRtl, paintGeneral);
+        }, null);
+        paintGeneral.setTextSkewX(0f);
+        paintGeneral.setStrikeThruText(false);
     }
 
     protected void patchHighlightedDelimiters(Canvas canvas, float textOffset) {

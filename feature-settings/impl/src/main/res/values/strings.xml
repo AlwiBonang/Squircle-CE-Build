@@ -75,6 +75,8 @@
     <string name="settings_highlight_delimiters_subtitle">Highlight the opening or closing delimiter when you set the caret at its pair</string>
     <string name="settings_highlight_block_title">Highlight Code Blocks</string>
     <string name="settings_highlight_block_subtitle">Draw vertical lines connecting matching brackets</string>
+    <string name="settings_bracket_colorization_title">Bracket Pair Colorization</string>
+    <string name="settings_bracket_colorization_subtitle">Color matching brackets by nesting level</string>
     <string name="settings_code_folding_title">Code Folding</string>
     <string name="settings_code_folding_subtitle">Enable or disable collapsing code blocks in the editor</string>
     <string name="settings_invisible_chars_title">Show Invisible Characters</string>

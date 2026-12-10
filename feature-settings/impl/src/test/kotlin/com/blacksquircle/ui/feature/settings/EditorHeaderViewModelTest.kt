@@ -53,6 +53,7 @@ class EditorHeaderViewModelTest {
         every { settingsManager.highlightCurrentLine } returns true
         every { settingsManager.highlightMatchingDelimiters } returns true
         every { settingsManager.highlightCodeBlocks } returns true
+        every { settingsManager.bracketPairColorization } returns false
         every { settingsManager.showInvisibleChars } returns true
         every { settingsManager.readOnly } returns false
         every { settingsManager.autoSaveFiles } returns false
@@ -74,6 +75,7 @@ class EditorHeaderViewModelTest {
             highlightCurrentLine = true,
             highlightMatchingDelimiters = true,
             highlightCodeBlocks = true,
+            bracketPairColorization = false,
             showInvisibleChars = true,
             readOnly = false,
             autoSaveFiles = false,

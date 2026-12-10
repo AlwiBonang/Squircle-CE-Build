@@ -70,6 +70,7 @@ internal fun EditorHeaderScreen(
         onHighlightCurrentLineChanged = viewModel::onHighlightCurrentLineChanged,
         onHighlightMatchingDelimitersChanged = viewModel::onHighlightMatchingDelimitersChanged,
         onHighlightCodeBlocksChanged = viewModel::onHighlightCodeBlocksChanged,
+        onBracketPairColorizationChanged = viewModel::onBracketPairColorizationChanged,
         onCodeFoldingChanged = viewModel::onCodeFoldingChanged,
         onShowInvisibleCharsChanged = viewModel::onShowInvisibleCharsChanged,
         onReadOnlyChanged = viewModel::onReadOnlyChanged,
@@ -106,6 +107,7 @@ private fun EditorHeaderScreen(
     onHighlightCurrentLineChanged: (Boolean) -> Unit = {},
     onHighlightMatchingDelimitersChanged: (Boolean) -> Unit = {},
     onHighlightCodeBlocksChanged: (Boolean) -> Unit = {},
+    onBracketPairColorizationChanged: (Boolean) -> Unit = {},
     onCodeFoldingChanged: (Boolean) -> Unit = {},
     onShowInvisibleCharsChanged: (Boolean) -> Unit = {},
     onReadOnlyChanged: (Boolean) -> Unit = {},
@@ -215,6 +217,12 @@ private fun EditorHeaderScreen(
                 onCheckedChange = onHighlightCodeBlocksChanged,
             )
             SwitchPreference(
+                title = stringResource(R.string.settings_bracket_colorization_title),
+                subtitle = stringResource(R.string.settings_bracket_colorization_subtitle),
+                checked = viewState.bracketPairColorization,
+                onCheckedChange = onBracketPairColorizationChanged,
+            )
+            SwitchPreference(
                 title = stringResource(R.string.settings_code_folding_title),
                 subtitle = stringResource(R.string.settings_code_folding_subtitle),
                 checked = viewState.codeFolding,
@@ -289,6 +297,7 @@ private fun EditorHeaderScreenPreview() {
                 highlightCurrentLine = true,
                 highlightMatchingDelimiters = true,
                 highlightCodeBlocks = true,
+                bracketPairColorization = false,
                 codeFolding = true,
                 showInvisibleChars = false,
                 readOnly = false,

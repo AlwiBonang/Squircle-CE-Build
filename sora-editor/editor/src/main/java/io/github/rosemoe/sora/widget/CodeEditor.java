@@ -109,6 +109,7 @@ import io.github.rosemoe.sora.graphics.inlayHint.InlayHintRenderer;
 import io.github.rosemoe.sora.graphics.inlayHint.InlayHintRendererProvider;
 import io.github.rosemoe.sora.lang.EmptyLanguage;
 import io.github.rosemoe.sora.lang.Language;
+import io.github.rosemoe.sora.lang.brackets.BracketPairColorizer;
 import io.github.rosemoe.sora.lang.analysis.StyleUpdateRange;
 import io.github.rosemoe.sora.lang.debugging.BreakpointContainer;
 import io.github.rosemoe.sora.lang.diagnostic.DiagnosticProvider;
@@ -345,6 +346,8 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
     private boolean lastCursorState;
     private boolean stickyTextSelection;
     private boolean highlightBracketPair;
+    private boolean bracketPairColorization;
+    private final BracketPairColorizer bracketColorizer = new BracketPairColorizer();
     private boolean isInLongSelect;
     private boolean anyWrapContentSet;
     private boolean renderFunctionCharacters;
@@ -3013,6 +3016,38 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
             styleDelegate.postUpdateBracketPair();
         }
         invalidate();
+    }
+
+    /**
+     * Whether nested brackets are colored by their nesting level
+     */
+    public boolean isBracketPairColorization() {
+        return bracketPairColorization;
+    }
+
+    /**
+     * Color brackets ((), [], {}) by nesting level
+     */
+    public void setBracketPairColorization(boolean bracketPairColorization) {
+        if (this.bracketPairColorization != bracketPairColorization) {
+            this.bracketPairColorization = bracketPairColorization;
+            invalidate();
+        }
+    }
+
+    /**
+     * Select lexical rules (comments/strings to skip) for bracket colorization.
+     *
+     * @param scope TextMate scope of the language, e.g. "source.kotlin"
+     */
+    public void setBracketColorizationLanguage(@Nullable String scope) {
+        bracketColorizer.setRules(BracketPairColorizer.Rules.forScope(scope));
+        invalidate();
+    }
+
+    @NonNull
+    public BracketPairColorizer getBracketColorizer() {
+        return bracketColorizer;
     }
 
     /**
