@@ -20,4 +20,12 @@
     <string name="app_update_dialog_message">Versi baru aplikasi telah tersedia. Anda dapat menginstal nya sekarang, atau memperbarui nya nanti melalui app store.</string>
     <string name="app_update_dialog_button_install">Instal</string>
     <string name="app_update_dialog_button_later">Nanti</string>
+    <string name="crash_title">Log crash</string>
+    <string name="crash_title_crashed">Aplikasi crash</string>
+    <string name="crash_empty">Belum ada log crash</string>
+    <string name="crash_action_copy">Salin</string>
+    <string name="crash_action_share">Bagikan</string>
+    <string name="crash_action_delete">Hapus</string>
+    <string name="crash_action_restart">Mulai ulang</string>
+    <string name="crash_copied">Disalin ke papan klip</string>
 </resources>

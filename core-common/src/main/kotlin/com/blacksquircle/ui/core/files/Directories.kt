@@ -81,5 +81,14 @@ object Directories {
         return directory
     }
 
+    /** /data/data/com.blacksquircle.ui/files/crash_logs */
+    fun crashLogsDir(context: Context): File {
+        val directory = File(context.filesDir, "crash_logs")
+        if (!directory.exists()) {
+            directory.mkdirs()
+        }
+        return directory
+    }
+
     // endregion
 }

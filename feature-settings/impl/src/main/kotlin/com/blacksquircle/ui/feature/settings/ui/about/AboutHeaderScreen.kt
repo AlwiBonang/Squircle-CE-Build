@@ -52,6 +52,8 @@ private const val PRIVACY_POLICY_URL =
     "https://github.com/massivemadness/Squircle-CE/blob/master/PRIVACY-POLICY.md"
 private const val TRANSLATION_PLATFORM_URL = "https://crowdin.com/project/squircle-ce"
 private const val CONTRIBUTE_PROJECT_URL = "https://github.com/massivemadness/Squircle-CE"
+private const val MOD_AUTHOR_URL = "https://github.com/AlwiBonang"
+private const val CRASH_ACTIVITY = "com.blacksquircle.ui.application.CrashActivity"
 
 @Composable
 internal fun AboutHeaderScreen(
@@ -81,6 +83,18 @@ internal fun AboutHeaderScreen(
             }
             context.startActivity(intent)
         },
+        onModAuthorClicked = {
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                data = MOD_AUTHOR_URL.toUri()
+            }
+            context.startActivity(intent)
+        },
+        onCrashLogsClicked = {
+            val intent = Intent().apply {
+                setClassName(context, CRASH_ACTIVITY)
+            }
+            context.startActivity(intent)
+        },
     )
 }
 
@@ -90,6 +104,8 @@ private fun AboutHeaderScreen(
     onPrivacyClicked: () -> Unit = {},
     onTranslationClicked: () -> Unit = {},
     onContributeClicked: () -> Unit = {},
+    onModAuthorClicked: () -> Unit = {},
+    onCrashLogsClicked: () -> Unit = {},
 ) {
     ScaffoldSuite(
         topBar = {
@@ -123,6 +139,16 @@ private fun AboutHeaderScreen(
                         modifier = Modifier.size(56.dp)
                     )
                 },
+            )
+            Preference(
+                title = stringResource(R.string.settings_mod_title),
+                subtitle = stringResource(R.string.settings_mod_subtitle),
+                onClick = onModAuthorClicked,
+            )
+            Preference(
+                title = stringResource(R.string.settings_crash_logs_title),
+                subtitle = stringResource(R.string.settings_crash_logs_subtitle),
+                onClick = onCrashLogsClicked,
             )
             Preference(
                 title = stringResource(R.string.settings_privacy_policy_title),

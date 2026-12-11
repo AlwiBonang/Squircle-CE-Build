@@ -164,4 +164,6 @@
     <string name="settings_translation_subtitle">Translate this app to your language</string>
     <string name="settings_contribute_title">Contribute to development</string>
     <string name="settings_contribute_subtitle">You can create an issue on GitHub or translate this app to your native language.\n\nThank you!</string>
+    <string name="settings_crash_logs_title">Crash logs</string>
+    <string name="settings_crash_logs_subtitle">View logs saved when the app crashed or was killed unexpectedly</string>
 </resources>

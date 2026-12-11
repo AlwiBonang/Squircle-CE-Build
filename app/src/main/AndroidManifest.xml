@@ -70,6 +70,16 @@
             </intent-filter>
         </activity>
 
+        <!-- Separate process, so the crash screen survives a broken main process -->
+        <activity
+            android:name=".application.CrashActivity"
+            android:process=":crash"
+            android:theme="@style/AppTheme"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.crash"
+            android:exported="false" />
+
         <!-- Passing data using implicit intent ("Open With" system dialog) -->
         <provider
             android:name="androidx.core.content.FileProvider"

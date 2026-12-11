@@ -156,4 +156,6 @@
     <string name="settings_translation_subtitle">Перевести приложение на свой язык</string>
     <string name="settings_contribute_title">Внести вклад в разработку</string>
     <string name="settings_contribute_subtitle">Вы можете создать Issue на GitHub или перевести приложение на свой родной язык.\n\nСпасибо!</string>
+    <string name="settings_crash_logs_title">Журналы сбоев</string>
+    <string name="settings_crash_logs_subtitle">Просмотр журналов, сохранённых при сбое или неожиданном завершении приложения</string>
 </resources>

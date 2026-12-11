@@ -20,6 +20,8 @@ import android.app.Application
 import com.blacksquircle.ui.core.internal.CoreApi
 import com.blacksquircle.ui.core.internal.CoreApiProvider
 import com.blacksquircle.ui.core.logger.AndroidTree
+import com.blacksquircle.ui.core.logger.CrashLogger
+import com.blacksquircle.ui.core.logger.LogBufferTree
 import com.blacksquircle.ui.feature.editor.api.internal.EditorApi
 import com.blacksquircle.ui.feature.editor.api.internal.EditorApiProvider
 import com.blacksquircle.ui.feature.explorer.api.internal.ExplorerApi
@@ -58,8 +60,13 @@ internal class SquircleApp : Application(),
 
     override fun onCreate() {
         super.onCreate()
-        AppComponent.buildOrGet(this)
         Timber.plant(AndroidTree())
+        Timber.plant(LogBufferTree())
+        CrashLogger.install(this)
+        if (CrashLogger.isMainProcess(this)) {
+            CrashLogger.recordPreviousExits(this)
+        }
+        AppComponent.buildOrGet(this)
     }
 
     // region DAGGER

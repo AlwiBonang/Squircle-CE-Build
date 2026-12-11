@@ -20,4 +20,12 @@
     <string name="app_update_dialog_message">A new version of the app is available. You can install it now, or update later through the app store.</string>
     <string name="app_update_dialog_button_install">Install</string>
     <string name="app_update_dialog_button_later">Later</string>
+    <string name="crash_title">Crash logs</string>
+    <string name="crash_title_crashed">The app has crashed</string>
+    <string name="crash_empty">No crash logs yet</string>
+    <string name="crash_action_copy">Copy</string>
+    <string name="crash_action_share">Share</string>
+    <string name="crash_action_delete">Delete</string>
+    <string name="crash_action_restart">Restart</string>
+    <string name="crash_copied">Copied to clipboard</string>
 </resources>
