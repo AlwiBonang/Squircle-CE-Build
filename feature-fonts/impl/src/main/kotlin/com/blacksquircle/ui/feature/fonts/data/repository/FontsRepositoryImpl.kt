@@ -24,6 +24,7 @@ import com.blacksquircle.ui.core.database.entity.font.FontEntity
 import com.blacksquircle.ui.core.files.Directories
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.data.mapper.FontMapper
 import com.blacksquircle.ui.feature.fonts.data.model.AssetsFont
 import com.blacksquircle.ui.feature.fonts.data.utils.createTypefaceFromPath
@@ -38,6 +39,7 @@ internal class FontsRepositoryImpl(
     private val settingsManager: SettingsManager,
     private val fontDao: FontDao,
     private val context: Context,
+    private val target: FontTarget = FontTarget.EDITOR,
 ) : FontsRepository {
 
     private val fontsDir: File
@@ -84,7 +86,10 @@ internal class FontsRepositoryImpl(
 
     override suspend fun selectFont(fontModel: FontModel) {
         withContext(dispatcherProvider.io()) {
-            settingsManager.fontType = fontModel.uuid
+            when (target) {
+                FontTarget.EDITOR -> settingsManager.fontType = fontModel.uuid
+                FontTarget.TERMINAL -> settingsManager.terminalFontType = fontModel.uuid
+            }
         }
     }
 
@@ -97,6 +102,9 @@ internal class FontsRepositoryImpl(
             fontDao.delete(fontModel.uuid)
             if (settingsManager.fontType == fontModel.uuid) {
                 settingsManager.remove(SettingsManager.KEY_FONT_TYPE)
+            }
+            if (settingsManager.terminalFontType == fontModel.uuid) {
+                settingsManager.remove(SettingsManager.KEY_TERMINAL_FONT_TYPE)
             }
         }
     }

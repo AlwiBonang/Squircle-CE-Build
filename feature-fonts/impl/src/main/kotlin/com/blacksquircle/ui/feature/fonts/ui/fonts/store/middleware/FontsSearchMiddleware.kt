@@ -17,6 +17,8 @@
 package com.blacksquircle.ui.feature.fonts.ui.fonts.store.middleware
 
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
+import com.blacksquircle.ui.feature.fonts.data.utils.selectedFontId
 import com.blacksquircle.ui.feature.fonts.domain.model.FontModel
 import com.blacksquircle.ui.feature.fonts.domain.repository.FontsRepository
 import com.blacksquircle.ui.feature.fonts.ui.fonts.store.FontsAction
@@ -35,6 +37,7 @@ import kotlinx.coroutines.flow.flowOf
 internal class FontsSearchMiddleware @Inject constructor(
     private val fontsRepository: FontsRepository,
     private val settingsManager: SettingsManager,
+    private val target: FontTarget = FontTarget.EDITOR,
 ) : Middleware<FontsState, FontsAction> {
 
     override fun bind(state: Flow<FontsState>, actions: Flow<FontsAction>): Flow<FontsAction> {
@@ -44,7 +47,7 @@ internal class FontsSearchMiddleware @Inject constructor(
                     is FontsAction.UiAction.OnQueryChanged -> {
                         val action = FontsAction.CommandAction.FontsLoaded(
                             fonts = loadFonts(query = action.query),
-                            selectedUuid = settingsManager.fontType,
+                            selectedUuid = settingsManager.selectedFontId(target),
                         )
                         flowOf(action)
                     }
@@ -52,7 +55,7 @@ internal class FontsSearchMiddleware @Inject constructor(
                     is FontsAction.UiAction.OnClearQueryClicked -> {
                         val action = FontsAction.CommandAction.FontsLoaded(
                             fonts = loadFonts(query = ""),
-                            selectedUuid = settingsManager.fontType,
+                            selectedUuid = settingsManager.selectedFontId(target),
                         )
                         flowOf(action)
                     }

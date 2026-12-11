@@ -22,6 +22,7 @@ import com.blacksquircle.ui.core.database.dao.font.FontDao
 import com.blacksquircle.ui.core.files.Directories
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_FONT_TYPE
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.createFontEntity
 import com.blacksquircle.ui.feature.fonts.createFontModel
 import com.blacksquircle.ui.feature.fonts.data.repository.FontsRepositoryImpl
@@ -108,6 +109,26 @@ class FontsRepositoryImplTest {
 
         // Then
         verify(exactly = 1) { settingsManager.fontType = fontModel.uuid }
+    }
+
+    @Test
+    fun `When select font for terminal Then update terminal font only`() = runTest {
+        // Given
+        val fontModel = createFontModel()
+        val terminalRepository = FontsRepositoryImpl(
+            dispatcherProvider = dispatcherProvider,
+            settingsManager = settingsManager,
+            fontDao = fontDao,
+            context = context,
+            target = FontTarget.TERMINAL,
+        )
+
+        // When
+        terminalRepository.selectFont(fontModel)
+
+        // Then
+        verify(exactly = 1) { settingsManager.terminalFontType = fontModel.uuid }
+        verify(exactly = 0) { settingsManager.fontType = any() }
     }
 
     @Test

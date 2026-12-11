@@ -29,6 +29,8 @@ internal data class TerminalHeaderViewState(
     val termuxPropsCopied: Boolean = false,
     val cursorBlinking: Boolean = true,
     val keepScreenOn: Boolean = false,
+    val fontSize: Int = 12,
+    val customFont: Boolean = false,
 ) : ViewState {
 
     val isTermux: Boolean

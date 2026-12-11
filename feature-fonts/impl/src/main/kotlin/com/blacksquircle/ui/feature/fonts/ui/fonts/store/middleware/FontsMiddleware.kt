@@ -17,6 +17,8 @@
 package com.blacksquircle.ui.feature.fonts.ui.fonts.store.middleware
 
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
+import com.blacksquircle.ui.feature.fonts.data.utils.selectedFontId
 import com.blacksquircle.ui.feature.fonts.domain.repository.FontsRepository
 import com.blacksquircle.ui.feature.fonts.ui.fonts.store.FontsAction
 import com.blacksquircle.ui.feature.fonts.ui.fonts.store.FontsState
@@ -37,6 +39,7 @@ import kotlinx.coroutines.flow.merge
 internal class FontsMiddleware @Inject constructor(
     private val fontsRepository: FontsRepository,
     private val settingsManager: SettingsManager,
+    private val target: FontTarget = FontTarget.EDITOR,
     private val navigator: Navigator,
 ) : Middleware<FontsState, FontsAction> {
 
@@ -55,7 +58,7 @@ internal class FontsMiddleware @Inject constructor(
             .map {
                 FontsAction.CommandAction.FontsLoaded(
                     fonts = fontsRepository.loadFonts(query = ""),
-                    selectedUuid = settingsManager.fontType
+                    selectedUuid = settingsManager.selectedFontId(target)
                 )
             }.catch<FontsAction> {
                 emit(FontsAction.Error(it))
@@ -86,7 +89,7 @@ internal class FontsMiddleware @Inject constructor(
                 fontsRepository.removeFont(action.font)
                 FontsAction.CommandAction.FontRemoved(
                     font = action.font,
-                    selectedUuid = settingsManager.fontType
+                    selectedUuid = settingsManager.selectedFontId(target)
                 )
             }.catch<FontsAction> {
                 emit(FontsAction.Error(it))

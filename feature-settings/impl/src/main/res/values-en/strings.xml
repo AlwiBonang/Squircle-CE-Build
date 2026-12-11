@@ -136,6 +136,12 @@
     <string name="settings_terminal_cursor_blinking_subtitle">Controls whether the terminal cursor blinks</string>
     <string name="settings_terminal_keep_screen_on_title">Keep Screen On</string>
     <string name="settings_terminal_keep_screen_on_subtitle">Prevent the device from sleeping while the terminal is open</string>
+    <string name="settings_terminal_font_size_title">Terminal font size</string>
+    <string name="settings_terminal_font_size_subtitle">Specify the font size of the terminal</string>
+    <string name="settings_terminal_font_type_title">Terminal font type</string>
+    <string name="settings_terminal_font_type_subtitle">Choose a font or import your own (.ttf, .otf)</string>
+    <string name="settings_terminal_font_reset_title">Reset terminal font</string>
+    <string name="settings_terminal_font_reset_subtitle">Go back to the system monospace font</string>
     <string name="settings_category_account">Account</string>
     <string name="settings_git_credentials_title">Git Credentials</string>
     <string name="settings_git_credentials_subtitle">Credentials for accessing remote repositories</string>

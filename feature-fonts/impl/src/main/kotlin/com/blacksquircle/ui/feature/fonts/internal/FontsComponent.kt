@@ -19,9 +19,11 @@ package com.blacksquircle.ui.feature.fonts.internal
 import android.content.Context
 import com.blacksquircle.ui.core.internal.CoreApi
 import com.blacksquircle.ui.core.internal.provideCoreApi
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.ui.fonts.FontsViewModel
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
 import com.blacksquircle.ui.navigation.api.internal.provideNavigationApi
+import dagger.BindsInstance
 import dagger.Component
 
 @FontsScope
@@ -43,24 +45,33 @@ internal interface FontsComponent {
         fun create(
             coreApi: CoreApi,
             navigationApi: NavigationApi,
+            @BindsInstance target: FontTarget,
         ): FontsComponent
     }
 
     companion object {
 
         private var component: FontsComponent? = null
+        private var componentTarget: FontTarget? = null
 
-        fun buildOrGet(context: Context): FontsComponent {
+        fun buildOrGet(context: Context, target: FontTarget): FontsComponent {
+            // The component is bound to a target, so a different target needs a new one.
+            if (componentTarget != target) {
+                component = null
+            }
             return component ?: DaggerFontsComponent.factory().create(
                 coreApi = context.provideCoreApi(),
                 navigationApi = context.provideNavigationApi(),
+                target = target,
             ).also {
                 component = it
+                componentTarget = target
             }
         }
 
         fun release() {
             component = null
+            componentTarget = null
         }
     }
 }

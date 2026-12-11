@@ -36,6 +36,10 @@ internal class TerminalViewClientImpl(
     private val backgroundColor: Int,
     private val foregroundColor: Int,
     private val cursorBlinking: Boolean,
+    /** Current font size in px. */
+    var textSize: Int,
+    private val minTextSize: Int,
+    private val maxTextSize: Int,
 ) : TerminalViewClient {
 
     init {
@@ -45,10 +49,18 @@ internal class TerminalViewClientImpl(
         extraKeysView.extraKeysViewClient = TerminalExtraKeys(terminalView)
     }
 
+    /**
+     * [scale] is the accumulated pinch factor (1.0 means no change). Change the font size by one
+     * step once the gesture is big enough and reset the factor, so the size follows the settings.
+     */
     override fun onScale(scale: Float): Float {
-        val fontSize = scale.coerceIn(MIN_TEXT_SIZE, MAX_TEXT_SIZE)
-        terminalView.setTextSize(fontSize.toInt())
-        return fontSize
+        if (scale < 0.9f || scale > 1.1f) {
+            val step = if (scale > 1f) 1 else -1
+            textSize = (textSize + step).coerceIn(minTextSize, maxTextSize)
+            terminalView.setTextSize(textSize)
+            return 1.0f
+        }
+        return scale
     }
 
     override fun onSingleTapUp(e: MotionEvent) {
@@ -150,10 +162,5 @@ internal class TerminalViewClientImpl(
 
     override fun logStackTrace(tag: String?, e: Exception?) {
         e?.printStackTrace()
-    }
-
-    companion object {
-        private const val MIN_TEXT_SIZE = 16f
-        private const val MAX_TEXT_SIZE = 48f
     }
 }

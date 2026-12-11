@@ -72,6 +72,7 @@ import com.blacksquircle.ui.ds.scaffold.ScaffoldSuite
 import com.blacksquircle.ui.ds.textfield.TextField
 import com.blacksquircle.ui.ds.toolbar.Toolbar
 import com.blacksquircle.ui.feature.fonts.R
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.domain.model.FontModel
 import com.blacksquircle.ui.feature.fonts.internal.FontsComponent
 import com.blacksquircle.ui.feature.fonts.ui.fonts.compose.FontOverview
@@ -81,8 +82,9 @@ import com.blacksquircle.ui.ds.R as UiR
 
 @Composable
 internal fun FontsScreen(
+    target: FontTarget = FontTarget.EDITOR,
     viewModel: FontsViewModel = daggerViewModel { context ->
-        val component = FontsComponent.buildOrGet(context)
+        val component = FontsComponent.buildOrGet(context, target)
         FontsViewModel.Factory().also(component::inject)
     }
 ) {

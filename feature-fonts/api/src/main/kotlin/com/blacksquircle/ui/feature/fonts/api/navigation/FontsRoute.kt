@@ -19,5 +19,14 @@ package com.blacksquircle.ui.feature.fonts.api.navigation
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
+/** Which setting the font picker applies the selected font to. */
 @Serializable
-data object FontsRoute : NavKey
+enum class FontTarget {
+    EDITOR,
+    TERMINAL,
+}
+
+@Serializable
+data class FontsRoute(
+    val target: FontTarget = FontTarget.EDITOR,
+) : NavKey

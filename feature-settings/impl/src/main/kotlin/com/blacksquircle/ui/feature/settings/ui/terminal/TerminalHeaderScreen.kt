@@ -50,6 +50,7 @@ import com.blacksquircle.ui.ds.divider.HorizontalDivider
 import com.blacksquircle.ui.ds.preference.ListPreference
 import com.blacksquircle.ui.ds.preference.Preference
 import com.blacksquircle.ui.ds.preference.PreferenceGroup
+import com.blacksquircle.ui.ds.preference.SliderPreference
 import com.blacksquircle.ui.ds.preference.SwitchPreference
 import com.blacksquircle.ui.ds.scaffold.ScaffoldSuite
 import com.blacksquircle.ui.ds.textfield.TextField
@@ -80,6 +81,9 @@ internal fun TerminalHeaderScreen(
             context.copyText(TERMUX_PROPERTIES)
             viewModel.onTermuxCopyPropsClicked()
         },
+        onFontSizeChanged = viewModel::onFontSizeChanged,
+        onFontTypeClicked = viewModel::onFontTypeClicked,
+        onResetFontTypeClicked = viewModel::onResetFontTypeClicked,
         onCursorBlinkingChanged = viewModel::onCursorBlinkingChanged,
         onKeepScreenOnChanged = viewModel::onKeepScreenOnChanged,
     )
@@ -99,6 +103,9 @@ private fun TerminalHeaderScreen(
     onTerminalRuntimeChanged: (String) -> Unit = {},
     onTermuxPermissionClicked: () -> Unit = {},
     onTermuxCopyPropsClicked: () -> Unit = {},
+    onFontSizeChanged: (Int) -> Unit = {},
+    onFontTypeClicked: () -> Unit = {},
+    onResetFontTypeClicked: () -> Unit = {},
     onCursorBlinkingChanged: (Boolean) -> Unit = {},
     onKeepScreenOnChanged: (Boolean) -> Unit = {},
 ) {
@@ -189,6 +196,37 @@ private fun TerminalHeaderScreen(
                         }
                     )
                 }
+            )
+
+            HorizontalDivider()
+
+            PreferenceGroup(
+                title = stringResource(R.string.settings_category_font),
+                enabled = !viewState.isExternalTermux,
+            )
+            SliderPreference(
+                title = stringResource(R.string.settings_terminal_font_size_title),
+                subtitle = stringResource(R.string.settings_terminal_font_size_subtitle),
+                enabled = !viewState.isExternalTermux,
+                minValue = 8f,
+                maxValue = 24f,
+                stepCount = 15,
+                currentValue = viewState.fontSize.toFloat(),
+                onValueChanged = { fontSize ->
+                    onFontSizeChanged(fontSize.toInt())
+                }
+            )
+            Preference(
+                title = stringResource(R.string.settings_terminal_font_type_title),
+                subtitle = stringResource(R.string.settings_terminal_font_type_subtitle),
+                enabled = !viewState.isExternalTermux,
+                onClick = onFontTypeClicked,
+            )
+            Preference(
+                title = stringResource(R.string.settings_terminal_font_reset_title),
+                subtitle = stringResource(R.string.settings_terminal_font_reset_subtitle),
+                enabled = !viewState.isExternalTermux && viewState.customFont,
+                onClick = onResetFontTypeClicked,
             )
 
             HorizontalDivider()

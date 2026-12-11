@@ -25,8 +25,8 @@ import com.blacksquircle.ui.navigation.api.provider.EntryProvider
 internal class FontsEntryProvider : EntryProvider {
 
     override fun EntryProviderScope<NavKey>.builder() {
-        entry<FontsRoute> {
-            FontsScreen()
+        entry<FontsRoute> { route ->
+            FontsScreen(target = route.target)
         }
     }
 }

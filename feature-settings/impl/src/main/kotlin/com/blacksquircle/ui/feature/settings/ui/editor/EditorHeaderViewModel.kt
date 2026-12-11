@@ -21,6 +21,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.api.navigation.FontsRoute
 import com.blacksquircle.ui.navigation.api.Navigator
 import kotlinx.coroutines.channels.Channel
@@ -56,7 +57,7 @@ internal class EditorHeaderViewModel @Inject constructor(
     }
 
     fun onFontTypeClicked() {
-        navigator.navigate(FontsRoute)
+        navigator.navigate(FontsRoute(FontTarget.EDITOR))
     }
 
     fun onFontItalicChanged(fontItalic: Boolean) {

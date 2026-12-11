@@ -16,12 +16,14 @@
 
 package com.blacksquircle.ui.feature.terminal.ui.terminal
 
+import android.graphics.Typeface
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.extensions.indexOf
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
 import com.blacksquircle.ui.feature.terminal.api.model.ShellArgs
 import com.blacksquircle.ui.feature.terminal.domain.manager.RuntimeManager
 import com.blacksquircle.ui.feature.terminal.domain.manager.SessionManager
@@ -44,6 +46,7 @@ import javax.inject.Inject
 
 internal class TerminalViewModel @AssistedInject constructor(
     private val settingsManager: SettingsManager,
+    private val fontsInteractor: FontsInteractor,
     private val sessionManager: SessionManager,
     private val runtimeManager: RuntimeManager,
     private val navigator: Navigator,
@@ -61,10 +64,25 @@ internal class TerminalViewModel @AssistedInject constructor(
 
     init {
         loadSessions()
+        onResume()
     }
 
     fun onBackClicked() {
         navigator.goBack()
+    }
+
+    /** Re-reads the font settings, they might have been changed while the screen was in the background. */
+    fun onResume() {
+        viewModelScope.launch {
+            val fontSize = settingsManager.terminalFontSize
+            val fontType = loadFontType()
+            _viewState.update {
+                it.copy(
+                    fontSize = fontSize,
+                    fontType = fontType,
+                )
+            }
+        }
     }
 
     fun onSessionClicked(sessionModel: SessionModel) {
@@ -161,6 +179,15 @@ internal class TerminalViewModel @AssistedInject constructor(
         }
     }
 
+    private suspend fun loadFontType(): Typeface {
+        val fontId = settingsManager.terminalFontType
+        return if (fontId.isEmpty()) {
+            Typeface.MONOSPACE
+        } else {
+            fontsInteractor.loadFont(fontId)
+        }
+    }
+
     private fun loadSessions() {
         viewModelScope.launch {
             sessions = sessionManager.sessions()
@@ -195,6 +222,7 @@ internal class TerminalViewModel @AssistedInject constructor(
         return TerminalViewState(
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
+            fontSize = settingsManager.terminalFontSize,
         )
     }
 

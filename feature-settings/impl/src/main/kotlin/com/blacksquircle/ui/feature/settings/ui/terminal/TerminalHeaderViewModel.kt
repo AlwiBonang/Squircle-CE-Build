@@ -21,6 +21,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontsRoute
 import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
 import com.blacksquircle.ui.feature.terminal.api.model.RuntimeType
 import com.blacksquircle.ui.navigation.api.Navigator
@@ -58,6 +60,7 @@ internal class TerminalHeaderViewModel @Inject constructor(
                 termuxInstalled = terminalInteractor.isTermuxInstalled(),
                 termuxCompatible = terminalInteractor.isTermuxCompatible(),
                 termuxPermission = terminalInteractor.isTermuxPermissionGranted(),
+                customFont = settingsManager.terminalFontType.isNotEmpty(),
             )
         }
     }
@@ -90,6 +93,20 @@ internal class TerminalHeaderViewModel @Inject constructor(
         _viewState.value = updateViewState()
     }
 
+    fun onFontSizeChanged(fontSize: Int) {
+        settingsManager.terminalFontSize = fontSize
+        _viewState.value = updateViewState()
+    }
+
+    fun onFontTypeClicked() {
+        navigator.navigate(FontsRoute(FontTarget.TERMINAL))
+    }
+
+    fun onResetFontTypeClicked() {
+        settingsManager.terminalFontType = ""
+        _viewState.value = updateViewState()
+    }
+
     fun onKeepScreenOnChanged(keepScreenOn: Boolean) {
         settingsManager.keepScreenOn = keepScreenOn
         _viewState.value = updateViewState()
@@ -104,6 +121,8 @@ internal class TerminalHeaderViewModel @Inject constructor(
             termuxPropsCopied = false,
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
+            fontSize = settingsManager.terminalFontSize,
+            customFont = settingsManager.terminalFontType.isNotEmpty(),
         )
     }
 

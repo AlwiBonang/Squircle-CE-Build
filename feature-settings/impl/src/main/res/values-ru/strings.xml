@@ -128,6 +128,12 @@
     <string name="settings_terminal_cursor_blinking_subtitle">Переключатель мигания курсора в терминале</string>
     <string name="settings_terminal_keep_screen_on_title">Не выключать экран</string>
     <string name="settings_terminal_keep_screen_on_subtitle">Предотвращать переход устройства в спящий режим</string>
+    <string name="settings_terminal_font_size_title">Размер шрифта терминала</string>
+    <string name="settings_terminal_font_size_subtitle">Укажите размер шрифта терминала</string>
+    <string name="settings_terminal_font_type_title">Шрифт терминала</string>
+    <string name="settings_terminal_font_type_subtitle">Выберите шрифт или импортируйте свой (.ttf, .otf)</string>
+    <string name="settings_terminal_font_reset_title">Сбросить шрифт терминала</string>
+    <string name="settings_terminal_font_reset_subtitle">Вернуться к системному моноширинному шрифту</string>
     <string name="settings_category_account">Аккаунт</string>
     <string name="settings_git_credentials_title">Учетные данные</string>
     <string name="settings_git_credentials_subtitle">Учетные данные для доступа к удалённым репозиториям</string>

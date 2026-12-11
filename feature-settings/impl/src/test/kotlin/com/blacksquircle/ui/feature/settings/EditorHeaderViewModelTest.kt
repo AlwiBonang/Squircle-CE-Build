@@ -17,6 +17,7 @@
 package com.blacksquircle.ui.feature.settings
 
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.api.navigation.FontsRoute
 import com.blacksquircle.ui.feature.settings.ui.editor.EditorHeaderViewModel
 import com.blacksquircle.ui.feature.settings.ui.editor.EditorHeaderViewState
@@ -109,7 +110,7 @@ class EditorHeaderViewModelTest {
         viewModel.onFontTypeClicked()
 
         // Then
-        verify(exactly = 1) { navigator.navigate(FontsRoute) }
+        verify(exactly = 1) { navigator.navigate(FontsRoute(FontTarget.EDITOR)) }
     }
 
     @Test

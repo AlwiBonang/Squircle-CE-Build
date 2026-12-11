@@ -18,6 +18,8 @@ package com.blacksquircle.ui.feature.fonts.data.utils
 
 import android.content.Context
 import android.graphics.Typeface
+import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import timber.log.Timber
 
 private const val ASSET_PATH = "file:///android_asset/"
@@ -32,5 +34,13 @@ internal fun Context.createTypefaceFromPath(fontPath: String): Typeface {
     } catch (e: Exception) {
         Timber.e(e, e.message)
         Typeface.MONOSPACE
+    }
+}
+
+/** Id of the font currently selected for the given [target]. */
+internal fun SettingsManager.selectedFontId(target: FontTarget): String {
+    return when (target) {
+        FontTarget.EDITOR -> fontType
+        FontTarget.TERMINAL -> terminalFontType
     }
 }

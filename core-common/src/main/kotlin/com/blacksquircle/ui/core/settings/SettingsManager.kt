@@ -90,6 +90,8 @@ class SettingsManager(private val context: Context) {
         const val KEY_TERMINAL_RUNTIME = "terminal_runtime"
         const val KEY_TERMINAL_CURSOR_BLINKING = "terminal_cursor_blinking"
         const val KEY_TERMINAL_KEEP_SCREEN_ON = "terminal_keep_screen_on"
+        const val KEY_TERMINAL_FONT_SIZE = "terminal_font_size"
+        const val KEY_TERMINAL_FONT_TYPE = "terminal_font_type"
 
         // Git
         const val KEY_GIT_CREDENTIALS_USERNAME = "git_credentials_username"
@@ -247,6 +249,14 @@ class SettingsManager(private val context: Context) {
     var keepScreenOn: Boolean
         get() = sharedPreferences.getBoolean(KEY_TERMINAL_KEEP_SCREEN_ON, false)
         set(value) = sharedPreferences.edit().putBoolean(KEY_TERMINAL_KEEP_SCREEN_ON, value).apply()
+    /** Terminal font size in sp. */
+    var terminalFontSize: Int
+        get() = sharedPreferences.getInt(KEY_TERMINAL_FONT_SIZE, 12)
+        set(value) = sharedPreferences.edit().putInt(KEY_TERMINAL_FONT_SIZE, value).apply()
+    /** Id of the terminal font (same ids as [fontType]). Empty string means the system monospace font. */
+    var terminalFontType: String
+        get() = sharedPreferences.getString(KEY_TERMINAL_FONT_TYPE, "") ?: ""
+        set(value) = sharedPreferences.edit().putString(KEY_TERMINAL_FONT_TYPE, value).apply()
 
     var gitCredentialsUsername: String
         get() = sharedPreferences.getString(KEY_GIT_CREDENTIALS_USERNAME, "") ?: ""

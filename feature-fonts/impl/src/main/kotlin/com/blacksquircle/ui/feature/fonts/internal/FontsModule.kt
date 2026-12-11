@@ -21,6 +21,7 @@ import com.blacksquircle.ui.core.database.AppDatabase
 import com.blacksquircle.ui.core.database.dao.font.FontDao
 import com.blacksquircle.ui.core.provider.coroutine.DispatcherProvider
 import com.blacksquircle.ui.core.settings.SettingsManager
+import com.blacksquircle.ui.feature.fonts.api.navigation.FontTarget
 import com.blacksquircle.ui.feature.fonts.data.repository.FontsRepositoryImpl
 import com.blacksquircle.ui.feature.fonts.domain.repository.FontsRepository
 import dagger.Module
@@ -36,12 +37,14 @@ internal object FontsModule {
         settingsManager: SettingsManager,
         fontDao: FontDao,
         context: Context,
+        target: FontTarget,
     ): FontsRepository {
         return FontsRepositoryImpl(
             dispatcherProvider = dispatcherProvider,
             settingsManager = settingsManager,
             fontDao = fontDao,
             context = context,
+            target = target,
         )
     }
 

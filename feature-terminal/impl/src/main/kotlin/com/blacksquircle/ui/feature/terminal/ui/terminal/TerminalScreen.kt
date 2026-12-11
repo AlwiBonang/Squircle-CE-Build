@@ -16,7 +16,6 @@
 
 package com.blacksquircle.ui.feature.terminal.ui.terminal
 
-import android.graphics.Typeface
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
@@ -44,6 +43,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blacksquircle.ui.core.extensions.copyText
 import com.blacksquircle.ui.core.extensions.daggerViewModel
@@ -75,6 +75,10 @@ import com.blacksquircle.ui.ds.R as UiR
 /** Height of Termux's single row multiplied by 2 */
 private val EXTRA_KEYS_HEIGHT = 75.dp
 private const val EXTRA_KEYS_STYLE = "default"
+
+/** Bounds (in sp) for the pinch to zoom gesture. */
+private const val MIN_FONT_SIZE = 6
+private const val MAX_FONT_SIZE = 48
 private const val EXTRA_KEYS_PROPERTIES = "[" +
     "['ESC','/',{key: '-', popup: '|'},'HOME','UP','END','PGUP'], " +
     "['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN']" +
@@ -99,6 +103,11 @@ internal fun TerminalScreen(
         onCloseSessionClicked = viewModel::onCloseSessionClicked,
         onBackClicked = viewModel::onBackClicked,
     )
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.onResume()
+        onPauseOrDispose { }
+    }
 
     val activity = LocalActivity.current
     DisposableEffect(viewState.keepScreenOn) {
@@ -135,7 +144,10 @@ private fun TerminalScreen(
     onBackClicked: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val textSize = with(LocalDensity.current) { 12.sp.toPx() }
+    val density = LocalDensity.current
+    val textSize = with(density) { viewState.fontSize.sp.toPx() }
+    val minTextSize = with(density) { MIN_FONT_SIZE.sp.toPx() }
+    val maxTextSize = with(density) { MAX_FONT_SIZE.sp.toPx() }
     val backgroundColor = SquircleTheme.colors.colorBackgroundPrimary.toArgb()
     val foregroundColor = SquircleTheme.colors.colorTextAndIconPrimary.toArgb()
     val activeBackgroundColor = SquircleTheme.colors.colorBackgroundTertiary.toArgb()
@@ -155,6 +167,7 @@ private fun TerminalScreen(
             reload(extraKeysInfo, EXTRA_KEYS_HEIGHT.value)
         }
     }
+    val viewClientHolder = remember { arrayOfNulls<TerminalViewClientImpl>(1) }
     val terminalView = remember {
         TerminalView(context, null).apply {
             isFocusable = true
@@ -162,7 +175,7 @@ private fun TerminalScreen(
             requestFocus()
 
             setTextSize(textSize.toInt())
-            setTypeface(Typeface.MONOSPACE)
+            setTypeface(viewState.fontType)
 
             val viewClient = TerminalViewClientImpl(
                 terminalView = this,
@@ -170,9 +183,20 @@ private fun TerminalScreen(
                 backgroundColor = backgroundColor,
                 foregroundColor = foregroundColor,
                 cursorBlinking = viewState.cursorBlinking,
+                textSize = textSize.toInt(),
+                minTextSize = minTextSize.toInt(),
+                maxTextSize = maxTextSize.toInt(),
             )
+            viewClientHolder[0] = viewClient
             setTerminalViewClient(viewClient)
         }
+    }
+
+    // Apply font settings that arrive after the view was created (async font loading, returning from settings)
+    LaunchedEffect(terminalView, textSize, viewState.fontType) {
+        terminalView.setTypeface(viewState.fontType)
+        terminalView.setTextSize(textSize.toInt())
+        viewClientHolder[0]?.textSize = textSize.toInt()
     }
 
     ScaffoldSuite(

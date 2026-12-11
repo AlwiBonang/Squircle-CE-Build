@@ -19,6 +19,8 @@ package com.blacksquircle.ui.feature.terminal.internal
 import android.content.Context
 import com.blacksquircle.ui.core.internal.CoreApi
 import com.blacksquircle.ui.core.internal.provideCoreApi
+import com.blacksquircle.ui.feature.fonts.api.internal.FontsApi
+import com.blacksquircle.ui.feature.fonts.api.internal.provideFontsApi
 import com.blacksquircle.ui.feature.terminal.ui.terminal.TerminalViewModel
 import com.blacksquircle.ui.navigation.api.internal.NavigationApi
 import com.blacksquircle.ui.navigation.api.internal.provideNavigationApi
@@ -32,6 +34,7 @@ import dagger.Component
     dependencies = [
         CoreApi::class,
         NavigationApi::class,
+        FontsApi::class,
     ]
 )
 internal interface TerminalComponent {
@@ -43,6 +46,7 @@ internal interface TerminalComponent {
         fun create(
             coreApi: CoreApi,
             navigationApi: NavigationApi,
+            fontsApi: FontsApi,
         ): TerminalComponent
     }
 
@@ -54,6 +58,7 @@ internal interface TerminalComponent {
             return component ?: DaggerTerminalComponent.factory().create(
                 coreApi = context.provideCoreApi(),
                 navigationApi = context.provideNavigationApi(),
+                fontsApi = context.provideFontsApi(),
             ).also {
                 component = it
             }

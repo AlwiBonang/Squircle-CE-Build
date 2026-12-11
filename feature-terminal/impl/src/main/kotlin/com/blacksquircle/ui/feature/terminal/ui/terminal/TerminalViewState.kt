@@ -16,6 +16,7 @@
 
 package com.blacksquircle.ui.feature.terminal.ui.terminal
 
+import android.graphics.Typeface
 import androidx.compose.runtime.Immutable
 import com.blacksquircle.ui.core.mvi.ViewState
 import com.blacksquircle.ui.feature.terminal.domain.model.SessionModel
@@ -29,6 +30,9 @@ internal data class TerminalViewState(
     val selectedSession: String? = null,
     val cursorBlinking: Boolean = false,
     val keepScreenOn: Boolean = false,
+    /** Terminal font size in sp. */
+    val fontSize: Int = 12,
+    val fontType: Typeface = Typeface.MONOSPACE,
 ) : ViewState {
 
     val currentSession: SessionModel?
