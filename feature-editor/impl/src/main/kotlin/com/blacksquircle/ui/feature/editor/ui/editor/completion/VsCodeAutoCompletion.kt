@@ -37,7 +37,7 @@ import timber.log.Timber
  *    when there is more room there;
  *  - the focused row shows its detail and an (i) button that toggles the documentation pane;
  *  - deleting characters (Backspace) keeps the list open and re-filters it, and brings it back when the caret
- *    is inside a word again, instead of closing it.
+ *    is inside a word again or right after `.`, `->` or `::`, instead of closing it.
  */
 internal class VsCodeAutoCompletion(
     private val codeEditor: CodeEditor,
@@ -105,10 +105,26 @@ internal class VsCodeAutoCompletion(
         if (cursor.isSelected) return
         val column = cursor.leftColumn
         val line = codeEditor.text.getLineString(cursor.leftLine)
-        if (column in 1..line.length && isWordChar(line[column - 1])) {
+        if (column !in 1..line.length) {
+            hide()
+            return
+        }
+        // Inside a word, or right after a member operator (`.`, `->`, `::`) like when it was just typed.
+        // The language providers decide what (if anything) to suggest there.
+        if (isWordChar(line[column - 1]) || endsWithMemberOperator(line, column)) {
             requireCompletion()
         } else {
             hide()
+        }
+    }
+
+    private fun endsWithMemberOperator(line: String, column: Int): Boolean {
+        val before = line.substring(0, column)
+        return when {
+            before.endsWith("->") || before.endsWith("::") -> true // PHP: $obj->, Foo::
+            before.endsWith("..") -> false // ranges, spread
+            before.endsWith(".") -> true // obj.
+            else -> false
         }
     }
 
