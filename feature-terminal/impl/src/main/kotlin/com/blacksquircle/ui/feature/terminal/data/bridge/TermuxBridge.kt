@@ -78,6 +78,7 @@ internal class TermuxBridge(
     @Volatile private var closed = false
     @Volatile private var started = false
     @Volatile private var ssh: Session? = null
+    @Volatile private var wakeLockHeld = false
 
     override val shellArgs: Array<String> = arrayOf(
         "sh",
@@ -119,6 +120,7 @@ internal class TermuxBridge(
 
             say("Menghubungkan ke Termux...")
             val connection = connect() ?: return
+            acquireWakeLock()
 
             val emulator = session.emulator
             val channel = connection.openChannel("shell") as ChannelShell
@@ -152,7 +154,24 @@ internal class TermuxBridge(
             if (!closed) say("\r\n[Bridge error: ${e.message}]")
         } finally {
             runCatching { ssh?.disconnect() }
+            releaseWakeLock()
             closeFds()
+        }
+    }
+
+    private fun acquireWakeLock() {
+        if (wakeLockHeld) return
+        wakeLockHeld = true
+        if (activeBridges.incrementAndGet() == 1) {
+            setWakeLock(true)
+        }
+    }
+
+    private fun releaseWakeLock() {
+        if (!wakeLockHeld) return
+        wakeLockHeld = false
+        if (activeBridges.decrementAndGet() == 0) {
+            setWakeLock(false)
         }
     }
 
@@ -294,10 +313,22 @@ internal class TermuxBridge(
             "touch \"\$HOME/.ssh/authorized_keys\" && chmod 600 \"\$HOME/.ssh/authorized_keys\"",
             "grep -qxF \"\$PUB\" \"\$HOME/.ssh/authorized_keys\" || printf '%s\\n' \"\$PUB\" >> \"\$HOME/.ssh/authorized_keys\"",
             "(echo > /dev/tcp/$SSH_HOST/$SSH_PORT) 2>/dev/null || sshd",
-            "command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock",
             "true",
         ).joinToString("\n")
+        sendToTermux(script)
+    }
 
+    /**
+     * Wake lock Termux dipegang hanya selama ada sesi Termux di Squircle, supaya sshd tidak mati
+     * saat layar padam. Lock dilepas otomatis ketika sesi terakhir ditutup, sehingga notifikasi
+     * Termux ikut hilang (kalau tidak ada sesi Termux lain).
+     */
+    private fun setWakeLock(enabled: Boolean) {
+        val command = if (enabled) "termux-wake-lock" else "termux-wake-unlock"
+        sendToTermux("command -v $command >/dev/null 2>&1 && $command\ntrue")
+    }
+
+    private fun sendToTermux(script: String) {
         runCatching {
             val intent = Intent(ACTION_RUN_COMMAND).apply {
                 setClassName(TERMUX_PACKAGE_NAME, RUN_COMMAND_SERVICE_NAME)
@@ -352,6 +383,9 @@ internal class TermuxBridge(
     // endregion
 
     companion object {
+        /** Jumlah bridge yang sedang tersambung; wake lock dilepas saat kembali ke 0. */
+        private val activeBridges = java.util.concurrent.atomic.AtomicInteger(0)
+
         private const val SSH_USER = "termux" // sshd Termux mengabaikan nama user
         private const val SSH_HOST = "127.0.0.1"
         private const val SSH_PORT = 8022
