@@ -159,6 +159,7 @@ internal class TermuxBridge(
         }
     }
 
+    @Synchronized
     private fun acquireWakeLock() {
         if (wakeLockHeld) return
         wakeLockHeld = true
@@ -167,6 +168,7 @@ internal class TermuxBridge(
         }
     }
 
+    @Synchronized
     private fun releaseWakeLock() {
         if (!wakeLockHeld) return
         wakeLockHeld = false
