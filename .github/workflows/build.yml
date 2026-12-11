@@ -241,7 +241,7 @@ jobs:
           name: SquircleCE-foss-release-signed
           path: signed-apk/SquircleCE-foss-release-signed.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
 
       # 11. Upload diagnostics
       - name: Upload build diagnostics
@@ -257,7 +257,7 @@ jobs:
             app/build/outputs/mapping/fossRelease/
             app/build/outputs/logs/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 1
 
       # 12. Cleanup
       - name: Clean up signing key
