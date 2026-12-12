@@ -28,22 +28,12 @@ internal object SnippetCompletionFactory {
     fun enrich(source: Suggestion): Suggestion {
         if (source.isSnippet || source.kind !in CALLABLE_KINDS) return source
         val signature = source.detail ?: source.labelDetail ?: return source
-        val parameters = extractParameters(signature) ?: return source
+        // Entries whose signature has no parameter list are not callable; they are inserted as plain text.
+        if (!hasParameterList(signature)) return source
 
-        val body = buildString {
-            append(source.insertText)
-            append('(')
-            parameters.forEachIndexed { index, parameter ->
-                if (index > 0) append(", ")
-                append("\${")
-                append(index + 1)
-                append(':')
-                append(escapePlaceholder(parameter))
-                append('}')
-            }
-            append(')')
-            append("\${0}")
-        }
+        // Only the delimiters are inserted, with the caret between them. The parameter names stay in the
+        // signature shown by the suggest widget (parameter hints) instead of being typed into the document.
+        val body = escapePlaceholder(source.insertText) + "(\${0})"
 
         return Suggestion(
             label = source.label,
@@ -57,6 +47,15 @@ internal object SnippetCompletionFactory {
             filterText = source.filterText,
             deprecated = source.deprecated,
         )
+    }
+
+    private fun hasParameterList(signature: String): Boolean {
+        val open = signature.indices.firstOrNull { index ->
+            if (signature[index] != '(') return@firstOrNull false
+            val previous = signature.substring(0, index).trimEnd().lastOrNull()
+            previous != null && (previous.isLetterOrDigit() || previous == '_' || previous == '$' || previous == ']' || previous == '>')
+        } ?: return false
+        return matchingParen(signature, open) != null
     }
 
     /**

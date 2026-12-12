@@ -72,8 +72,8 @@ class ScriptCompletionTest {
         )
         check("function is snippet", function.isSnippet)
         check(
-            "function has ordered placeholders",
-            function.insertText == "str_replace(\${1:search}, \${2:replace}, \${3:subject})\${0}",
+            "function inserts only empty parentheses",
+            function.insertText == "str_replace(\${0})",
             function.insertText,
         )
 
@@ -87,14 +87,14 @@ class ScriptCompletionTest {
         check("method is snippet", method.isSnippet)
         check(
             "method has callable delimiters",
-            method.insertText.startsWith("map(") && method.insertText.endsWith(")\${0}"),
+            method.insertText == "map(\${0})",
             method.insertText,
         )
 
         val zeroArgument = SnippetCompletionFactory.enrich(
             Suggestion(label = "toString", kind = SuggestKind.METHOD, detail = "(method) Object.toString()"),
         )
-        check("zero argument callable", zeroArgument.insertText == "toString()\${0}", zeroArgument.insertText)
+        check("zero argument callable", zeroArgument.insertText == "toString(\${0})", zeroArgument.insertText)
         assertNoFailures()
     }
 
