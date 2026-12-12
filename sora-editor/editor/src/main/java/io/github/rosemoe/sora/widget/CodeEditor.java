@@ -2222,6 +2222,10 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
                 text.delete(from.line, from.column, to.line, to.column);
                 return;
             }
+            // Deleting an opening bracket/quote also removes its closing partner (completion-inserted ones included)
+            if (props.symbolPairAutoCompletion && deleteMatchingCloser(line, col)) {
+                return;
+            }
             if (props.deleteEmptyLineFast || (props.deleteMultiSpaces != 1 && col > 0 && text.charAt(line, col - 1) == ' ')) {
                 // Check whether selection is in leading spaces
                 var text = this.text.getLine(cur.getLeftLine());
@@ -2283,6 +2287,83 @@ public class CodeEditor extends View implements ContentListener, Formatter.Forma
                 text.delete(cur.getLeftLine(), begin, cur.getLeftLine(), end);
             }
         }
+    }
+
+    private static char closerOf(char open) {
+        switch (open) {
+            case '(':
+                return ')';
+            case '[':
+                return ']';
+            case '{':
+                return '}';
+            case '"':
+            case '\'':
+            case '`':
+                return open;
+            default:
+                return 0;
+        }
+    }
+
+    /**
+     * Backspace right after an opening symbol: also removes the closing symbol that belongs to it, so the pair
+     * disappears together while the text in between stays. Brackets are matched with a balanced scan on the
+     * same line; quotes only when they are an empty adjacent pair.
+     *
+     * @return true if both symbols were removed
+     */
+    private boolean deleteMatchingCloser(int line, int col) {
+        if (col <= 0) {
+            return false;
+        }
+        var lineText = text.getLine(line);
+        int len = lineText.length();
+        if (col > len) {
+            return false;
+        }
+        char open = lineText.charAt(col - 1);
+        char close = closerOf(open);
+        if (close == 0) {
+            return false;
+        }
+        int closeAt = -1;
+        if (open == close) {
+            if (col >= len || lineText.charAt(col) != close) {
+                return false;
+            }
+            // `don't`, `a"` or a triple quote are not an empty pair of quotes
+            if (col >= 2 && (Character.isLetterOrDigit(lineText.charAt(col - 2)) || lineText.charAt(col - 2) == open)) {
+                return false;
+            }
+            closeAt = col;
+        } else {
+            int depth = 0;
+            for (int i = col; i < len; i++) {
+                char ch = lineText.charAt(i);
+                if (ch == open) {
+                    depth++;
+                } else if (ch == close) {
+                    if (depth == 0) {
+                        closeAt = i;
+                        break;
+                    }
+                    depth--;
+                }
+            }
+            if (closeAt < 0) {
+                return false;
+            }
+        }
+        text.beginBatchEdit();
+        try {
+            // Closer first: it is the later index, so the opener's position stays valid
+            text.delete(line, closeAt, line, closeAt + 1);
+            text.delete(line, col - 1, line, col);
+        } finally {
+            text.endBatchEdit();
+        }
+        return true;
     }
 
     private static boolean isSurroundOpener(char c) {
