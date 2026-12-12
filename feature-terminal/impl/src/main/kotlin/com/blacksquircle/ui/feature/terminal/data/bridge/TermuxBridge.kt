@@ -185,6 +185,9 @@ internal class TermuxBridge(
                 Os.read(inFd, buffer, 0, buffer.size)
             } catch (e: ErrnoException) {
                 if (e.errno == OsConstants.EINTR) continue else break
+            } catch (e: IOException) {
+                // close() on another thread interrupts the blocking read (InterruptedIOException): normal shutdown.
+                break
             }
             if (read <= 0 || closed) break
             try {
@@ -369,6 +372,8 @@ internal class TermuxBridge(
                 offset += Os.write(outFd, data, offset, length - offset)
             } catch (e: ErrnoException) {
                 if (e.errno != OsConstants.EINTR) return
+            } catch (e: IOException) {
+                return
             }
         }
     }

@@ -46,6 +46,8 @@ internal class VsCodeCompletionContributor(
         identifiers: IdentifierAutoComplete.Identifiers?,
     ) {
         try {
+            // The text can shrink while the request is queued; the caret is then past the end of its line.
+            if (position.line !in 0 until content.lineCount || position.column > content.getLine(position.line).length) return
             val doc = object : DocView {
                 override val lineCount: Int get() = content.lineCount
                 override fun line(index: Int): String = content.getLine(index)

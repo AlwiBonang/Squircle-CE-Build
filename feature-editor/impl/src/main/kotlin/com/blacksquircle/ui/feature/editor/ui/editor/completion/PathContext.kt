@@ -104,7 +104,7 @@ internal object PathContextDetector {
     private val PY_FROM = safeRegex("""^\s*from\s+([.\w]*)$""")
     private val PY_FROM_IMPORT = safeRegex("""^\s*from\s+([.\w]+)\s+import\s+(?:[\w\s]*,\s*)?(\w*)$""")
     private val PY_IMPORT = safeRegex("""^\s*import\s+(?:[\w.]+\s*,\s*)*([\w.]*)$""")
-    private val KV_BARE = safeRegex("""^\s*(?:-\s+)?["']?([\w.@/-]+)["']?\s*[:=]\s*([^\s"'<>|*?#\\:]*)$""")
+    private val KV_BARE = safeRegex("""^\s*(?:-\s+)?["']?([\w.@/-]+)["']?\s*[=:]\s*([^\s"'<>|*?#\\:]*)$""")
     private val LATEX_COMMAND = safeRegex(
         """\\(?:input|include|includegraphics|includepdf|bibliography|addbibresource|lstinputlisting|subfile|import)$""",
     )
