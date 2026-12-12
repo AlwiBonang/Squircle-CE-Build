@@ -122,6 +122,7 @@ internal fun CodeEditor.createFromRegistry(
     project: (() -> ProjectRoot?)? = null,
 ): Language {
     return try {
+        (this as? com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor)?.parameterHints?.resolver = null
         if (language == LanguageScope.TEXT) {
             return EmptyLanguage()
         }
@@ -135,8 +136,18 @@ internal fun CodeEditor.createFromRegistry(
             val manualTrigger = {
                 (editor.getComponent<EditorAutoCompletion>() as? VsCodeAutoCompletion)?.manualTrigger == true
             }
-            val languageCompletion = ScriptProviders.create(editor.context, language, project)
+            val scriptProvider = ScriptProviders.create(editor.context, language, project)
+            val languageCompletion = scriptProvider
                 ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
+
+            // Parameter hints for a `(` typed by hand use the same data; Blade borrows PHP's.
+            val hintProvider = scriptProvider ?: if (language == LanguageScope.BLADE) {
+                ScriptProviders.create(editor.context, LanguageScope.PHP, project)
+            } else {
+                null
+            }
+            (editor as? com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor)
+                ?.parameterHints?.resolver = if (codeCompletion) hintProvider else null
 
             // Tags, attributes and their values inside markup; elsewhere the language completes as before.
             var completion: CompletionContributor? = languageCompletion

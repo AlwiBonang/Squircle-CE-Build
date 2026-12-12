@@ -34,6 +34,7 @@ import io.github.rosemoe.sora.event.SelectionChangeEvent
 import io.github.rosemoe.sora.widget.CodeEditor
 import io.github.rosemoe.sora.widget.schemes.EditorColorScheme
 import timber.log.Timber
+import java.util.concurrent.Executors
 
 /**
  * Parameter hints (VS Code's "signature help"): after a function or method suggestion was accepted, a small
@@ -62,6 +63,14 @@ internal class ParameterHints(private val editor: CodeEditor) {
         }
     }
 
+    /** Looks signatures up by name when `(` is typed by hand; `null` for languages without completion data. */
+    var resolver: ScriptProvider? = null
+
+    private val executor by lazy {
+        Executors.newSingleThreadExecutor { task -> Thread(task, "parameter-hints").apply { isDaemon = true } }
+    }
+    private var generation = 0
+
     private var signature: SnippetCompletionFactory.ParsedSignature? = null
     private var openLine = -1
     private var openColumn = -1
@@ -69,7 +78,10 @@ internal class ParameterHints(private val editor: CodeEditor) {
 
     init {
         editor.subscribeEvent(SelectionChangeEvent::class.java, EventReceiver { _, _ -> refresh() })
-        editor.subscribeEvent(ContentChangeEvent::class.java, EventReceiver { _, _ -> refresh() })
+        editor.subscribeEvent(ContentChangeEvent::class.java, EventReceiver { event, _ ->
+            onContentChange(event)
+            refresh()
+        })
         editor.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) = Unit
             override fun onViewDetachedFromWindow(v: View) = dismiss()
@@ -94,7 +106,61 @@ internal class ParameterHints(private val editor: CodeEditor) {
         refresh()
     }
 
+    /** `(` typed (or auto-closed to `()`) right after a name: find that function's signature and show it. */
+    private fun onContentChange(event: ContentChangeEvent) {
+        val provider = resolver ?: return
+        if (event.action != ContentChangeEvent.ACTION_INSERT) return
+        val inserted = event.changedText.toString()
+        if (inserted != "(" && inserted != "()") return
+
+        val line = event.changeStart.line
+        val column = event.changeStart.column
+        val content = editor.text
+        if (line !in 0 until content.lineCount || content.length > MAX_DOCUMENT) return
+        val lineText = content.getLineString(line)
+        if (column > lineText.length) return
+        var start = column
+        while (start > 0 && (lineText[start - 1].isLetterOrDigit() || lineText[start - 1] == '_' || lineText[start - 1] == '$')) {
+            start--
+        }
+        if (start == column) return // `(` does not follow a name: grouping or a keyword-less expression
+        val name = lineText.substring(start, column)
+
+        // The provider reads the whole document, so it works on a snapshot taken here, off the UI thread.
+        val doc = ListDocView(content.toString())
+        val request = ++generation
+        executor.execute {
+            val detail = try {
+                provider.suggest(doc, line, column, true, null).items
+                    .firstOrNull { item ->
+                        item.label == name && item.kind in HINT_KINDS &&
+                            SnippetCompletionFactory.parseSignature(item.detail.orEmpty())?.parameters?.isNotEmpty() == true
+                    }?.detail
+            } catch (e: Throwable) {
+                Timber.e(e, "Couldn't resolve the signature of $name")
+                null
+            }
+            if (detail != null) {
+                editor.post { if (request == generation) activate(detail, line, column) }
+            }
+        }
+    }
+
+    private fun activate(detail: String, line: Int, column: Int) {
+        val parsed = SnippetCompletionFactory.parseSignature(detail) ?: return
+        val content = editor.text
+        if (line !in 0 until content.lineCount) return
+        val lineText = content.getLineString(line)
+        if (column !in lineText.indices || lineText[column] != '(') return
+        signature = parsed
+        openLine = line
+        openColumn = column
+        activeIndex = -2
+        refresh()
+    }
+
     fun dismiss() {
+        generation++
         signature = null
         activeIndex = -1
         if (window.isShowing) {
@@ -199,6 +265,8 @@ internal class ParameterHints(private val editor: CodeEditor) {
     companion object {
         private const val NONE = -1
         private const val MAX_SCAN = 4000
+        private const val MAX_DOCUMENT = 500_000
+        private val HINT_KINDS = setOf(SuggestKind.FUNCTION, SuggestKind.METHOD, SuggestKind.CONSTRUCTOR)
 
         /**
          * Number of top-level commas in [text] (the text between a call's `(` and the caret), which is the index of
