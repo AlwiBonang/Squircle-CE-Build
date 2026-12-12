@@ -99,6 +99,22 @@ class ScriptCompletionTest {
     }
 
     @Test
+    fun `parameter hints follow the argument being typed`() {
+        check("first argument", ParameterHints.countArgument("") == 0)
+        check("second argument", ParameterHints.countArgument("a, ") == 1)
+        check("nested call commas are skipped", ParameterHints.countArgument("f(a, b), ") == 1)
+        check("commas in strings are skipped", ParameterHints.countArgument("\"a,b\", ") == 1)
+        check("closed call ends the hint", ParameterHints.countArgument("a)") == -1)
+
+        val parsed = SnippetCompletionFactory.parseSignature("function str_replace(search, replace, subject)")
+        check("parsed signature", parsed != null && parsed.parameters.size == 3)
+        val second = parsed!!.parameters[1]
+        check("second range", parsed.text.substring(second.first, second.last + 1) == "replace", parsed.text)
+        check("no parameter list", SnippetCompletionFactory.parseSignature("string") == null)
+        assertNoFailures()
+    }
+
+    @Test
     fun `javascript suggestions`() {
         val js = JsProvider(data("javascript"))
         val d = data("javascript")

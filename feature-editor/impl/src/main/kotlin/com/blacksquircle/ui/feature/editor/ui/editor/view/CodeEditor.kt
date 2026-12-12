@@ -19,6 +19,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.view
 import android.content.Context
 import android.util.AttributeSet
 import com.blacksquircle.ui.feature.editor.R
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.ParameterHints
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.widget.component.EditorAutoCompletion
@@ -41,12 +42,16 @@ import io.github.rosemoe.sora.widget.CodeEditor as SoraEditor
  * - Disabled horizontal scrollbar
  * - Enabled sticky text selection
  * - Replaced the completion window with [VsCodeAutoCompletion]
+ * - Added [parameterHints] (signature tooltip for the function that was just completed)
  */
 internal class CodeEditor @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = SoraR.attr.codeEditorStyle,
 ) : SoraEditor(context, attrs, defStyleAttr) {
+
+    /** Created on first use: [initialize] runs inside the super constructor, before this property exists. */
+    val parameterHints: ParameterHints by lazy { ParameterHints(this) }
 
     override fun initialize(attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) {
         super.initialize(attrs, defStyleAttr, defStyleRes)

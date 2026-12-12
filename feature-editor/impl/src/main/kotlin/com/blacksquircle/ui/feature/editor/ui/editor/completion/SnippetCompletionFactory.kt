@@ -50,31 +50,38 @@ internal object SnippetCompletionFactory {
     }
 
     private fun hasParameterList(signature: String): Boolean {
-        val open = signature.indices.firstOrNull { index ->
-            if (signature[index] != '(') return@firstOrNull false
-            val previous = signature.substring(0, index).trimEnd().lastOrNull()
-            previous != null && (previous.isLetterOrDigit() || previous == '_' || previous == '$' || previous == ']' || previous == '>')
-        } ?: return false
+        val open = findOpen(signature) ?: return false
         return matchingParen(signature, open) != null
     }
 
-    /**
-     * Reads the first balanced parameter list from a completion signature. Parameter
-     * splitting respects nested generics, function types, arrays and default expressions.
-     */
-    private fun extractParameters(signature: String): List<String>? {
-        val open = signature.indices.firstOrNull { index ->
+    /** Index of the `(` that starts the parameter list: the first one that follows an identifier. */
+    private fun findOpen(signature: String): Int? {
+        return signature.indices.firstOrNull { index ->
             if (signature[index] != '(') return@firstOrNull false
             val previous = signature.substring(0, index).trimEnd().lastOrNull()
             previous != null && (previous.isLetterOrDigit() || previous == '_' || previous == '$' || previous == ']' || previous == '>')
-        } ?: return null
-        val close = matchingParen(signature, open) ?: return null
-        val raw = signature.substring(open + 1, close).trim()
-        if (raw.isEmpty() || raw == "void") return emptyList()
+        }
+    }
 
-        return splitParameters(raw).mapNotNull { rawParameter ->
-            normalizeParameter(rawParameter)
-        }.takeIf { it.isNotEmpty() }
+    /** A signature together with the character range of each of its parameters (for parameter hints). */
+    class ParsedSignature(val text: String, val parameters: List<IntRange>)
+
+    fun parseSignature(signature: String): ParsedSignature? {
+        val text = signature.trim()
+        val open = findOpen(text) ?: return null
+        val close = matchingParen(text, open) ?: return null
+        val raw = text.substring(open + 1, close).trim()
+        val ranges = ArrayList<IntRange>()
+        if (raw.isNotEmpty() && raw != "void") {
+            var from = open + 1
+            for (piece in splitParameters(raw)) {
+                val at = text.indexOf(piece, from)
+                if (at < 0 || at + piece.length > close) break
+                ranges += at until at + piece.length
+                from = at + piece.length
+            }
+        }
+        return ParsedSignature(text, ranges)
     }
 
     private fun matchingParen(value: String, open: Int): Int? {
@@ -101,6 +108,7 @@ internal object SnippetCompletionFactory {
         return null
     }
 
+    /** Splits a parameter list on top-level commas (respects nested generics, function types, arrays, defaults). */
     private fun splitParameters(value: String): List<String> {
         val result = ArrayList<String>()
         var start = 0
@@ -138,33 +146,8 @@ internal object SnippetCompletionFactory {
         return result.filter { it.isNotEmpty() }
     }
 
-    private fun normalizeParameter(parameter: String): String? {
-        val clean = parameter.trim()
-            .removePrefix("...")
-            .removePrefix("... ")
-            .removePrefix("this.")
-        if (clean.isEmpty()) return null
-
-        // Prefer the parameter identifier, not its type or default value.
-        val beforeDefault = clean.substringBefore('=').trim()
-        val candidate = beforeDefault.substringBefore(':').trim()
-            .substringAfterLast(' ')
-            .trim()
-            .trimStart('&')
-        val identifier = candidate.takeWhileIndexed { index, char ->
-            char.isLetterOrDigit() || char == '_' || (index == 0 && char == '$')
-        }
-        return identifier.trimEnd('?').takeIf { it.isNotBlank() && it != "?" }
-    }
-
     private fun escapePlaceholder(value: String): String =
         value.replace("\\", "\\\\").replace("$", "\\$").replace("}", "\\}")
-
-    private inline fun String.takeWhileIndexed(predicate: (Int, Char) -> Boolean): String {
-        var end = 0
-        while (end < length && predicate(end, this[end])) end++
-        return substring(0, end)
-    }
 
     private val CALLABLE_KINDS = setOf(
         SuggestKind.FUNCTION,

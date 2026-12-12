@@ -71,6 +71,15 @@ internal class VsCodeCompletionItem(
         val selected = text.subSequence(startIndex, index).toString()
         text.delete(startIndex, index)
         editor.snippetController.startSnippet(startIndex, snippet, selected)
+        showParameterHints(editor)
+    }
+
+    /** Callable suggestions end up with the caret between `(` and `)`: show their parameters there. */
+    private fun showParameterHints(editor: CodeEditor) {
+        if (suggestion.kind !in HINT_KINDS) return
+        val hints = (editor as? com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor)?.parameterHints ?: return
+        // Let the snippet controller finish placing the caret first.
+        editor.post { hints.show(suggestion.detail ?: suggestion.labelDetail) }
     }
 
     /**
@@ -104,6 +113,8 @@ internal class VsCodeCompletionItem(
     private companion object {
         /** Longer than Sora's `cancelCompletionNs` (70 ms), or the request would be dropped as a duplicate. */
         const val RETRIGGER_DELAY_MS = 100L
+
+        val HINT_KINDS = setOf(SuggestKind.FUNCTION, SuggestKind.METHOD, SuggestKind.CONSTRUCTOR)
     }
 }
 
