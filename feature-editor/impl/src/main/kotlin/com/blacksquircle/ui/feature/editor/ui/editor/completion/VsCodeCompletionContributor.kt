@@ -63,10 +63,7 @@ internal class VsCodeCompletionContributor(
             if (result.items.isEmpty()) return
 
             val items = result.items.map { suggestion ->
-                VsCodeCompletionItem(
-                    SnippetCompletionFactory.enrich(suggestion),
-                    result.prefixLength,
-                )
+                VsCodeCompletionItem(suggestion, result.prefixLength, enrichOnDemand = true)
             }
             val filtered = filterCompletionItems(content, position, items)
             if (filtered.isEmpty()) return

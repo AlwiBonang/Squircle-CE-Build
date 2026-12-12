@@ -61,7 +61,7 @@ internal class BladeCompletionContributor(
             if (result != null) {
                 if (result.items.isNotEmpty()) {
                     val items = result.items.map { suggestion ->
-                        VsCodeCompletionItem(SnippetCompletionFactory.enrich(suggestion), result.prefixLength)
+                        VsCodeCompletionItem(suggestion, result.prefixLength, enrichOnDemand = true)
                     }
                     val filtered = filterCompletionItems(content, position, items)
                     if (filtered.isNotEmpty()) {

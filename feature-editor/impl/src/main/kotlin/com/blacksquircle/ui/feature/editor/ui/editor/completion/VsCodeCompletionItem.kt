@@ -31,17 +31,27 @@ import io.github.rosemoe.sora.widget.getComponent
  * text or - for snippets - through Sora's snippet controller (tab stops, placeholders, `$0`).
  */
 internal class VsCodeCompletionItem(
-    val suggestion: Suggestion,
+    source: Suggestion,
     prefixLength: Int,
-) : CompletionItem(suggestion.label) {
+    private val enrichOnDemand: Boolean = false,
+) : CompletionItem(source.label) {
+
+    /**
+     * The suggestion as it is inserted. With [enrichOnDemand] the snippet form of callables is built the first
+     * time it is needed (row rendering, docs pane, accepting), not for every candidate of every request.
+     * Enriching only changes how the text is inserted, never label, sort/filter text, kind or detail.
+     */
+    val suggestion: Suggestion by lazy(LazyThreadSafetyMode.NONE) {
+        if (enrichOnDemand) SnippetCompletionFactory.enrich(source) else source
+    }
 
     init {
         this.prefixLength = prefixLength
-        this.sortText = suggestion.sortText
-        this.filterText = suggestion.filterText
-        this.deprecated = suggestion.deprecated
-        this.kind = suggestion.kind.toSora()
-        this.desc = suggestion.detail
+        this.sortText = source.sortText
+        this.filterText = source.filterText
+        this.deprecated = source.deprecated
+        this.kind = source.kind.toSora()
+        this.desc = source.detail
     }
 
     override fun performCompletion(editor: CodeEditor, text: Content, line: Int, column: Int) {

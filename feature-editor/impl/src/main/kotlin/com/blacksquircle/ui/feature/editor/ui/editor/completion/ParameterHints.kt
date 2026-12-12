@@ -34,7 +34,9 @@ import io.github.rosemoe.sora.event.SelectionChangeEvent
 import io.github.rosemoe.sora.widget.CodeEditor
 import io.github.rosemoe.sora.widget.schemes.EditorColorScheme
 import timber.log.Timber
-import java.util.concurrent.Executors
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 /**
  * Parameter hints (VS Code's "signature help"): after a function or method suggestion was accepted, a small
@@ -66,9 +68,6 @@ internal class ParameterHints(private val editor: CodeEditor) {
     /** Looks signatures up by name when `(` is typed by hand; `null` for languages without completion data. */
     var resolver: ScriptProvider? = null
 
-    private val executor by lazy {
-        Executors.newSingleThreadExecutor { task -> Thread(task, "parameter-hints").apply { isDaemon = true } }
-    }
     private var generation = 0
 
     private var signature: SnippetCompletionFactory.ParsedSignature? = null
@@ -129,7 +128,7 @@ internal class ParameterHints(private val editor: CodeEditor) {
         // The provider reads the whole document, so it works on a snapshot taken here, off the UI thread.
         val doc = ListDocView(content.toString())
         val request = ++generation
-        executor.execute {
+        EXECUTOR.execute {
             val detail = try {
                 provider.suggest(doc, line, column, true, null).items
                     .firstOrNull { item ->
@@ -263,6 +262,11 @@ internal class ParameterHints(private val editor: CodeEditor) {
     private fun dp(value: Int): Int = (value * density).toInt()
 
     companion object {
+        /** One worker for all editors; it exits after 10 idle seconds, so nothing lingers (or pins an editor). */
+        private val EXECUTOR = ThreadPoolExecutor(
+            0, 1, 10L, TimeUnit.SECONDS, LinkedBlockingQueue(),
+        ) { task -> Thread(task, "parameter-hints").apply { isDaemon = true } }
+
         private const val NONE = -1
         private const val MAX_SCAN = 4000
         private const val MAX_DOCUMENT = 500_000
