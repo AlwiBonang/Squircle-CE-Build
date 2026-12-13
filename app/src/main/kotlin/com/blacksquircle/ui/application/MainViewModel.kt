@@ -30,6 +30,7 @@ import com.blacksquircle.ui.feature.editor.api.interactor.EditorInteractor
 import com.blacksquircle.ui.feature.themes.api.interactor.ThemeInteractor
 import com.blacksquircle.ui.navigation.api.Navigator
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -55,6 +56,8 @@ internal class MainViewModel @Inject constructor(
 
     private val _viewEvent = Channel<ViewEvent>(Channel.BUFFERED)
     val viewEvent: Flow<ViewEvent> = _viewEvent.receiveAsFlow()
+
+    private var themeJob: Job? = null
 
     private val onThemeChanged: OnChangedListener = { loadTheme(announce = true) }
 
@@ -92,7 +95,9 @@ internal class MainViewModel @Inject constructor(
 
     // TODO: DEBUG toasts (announce) – remove once the live theme switch is understood.
     private fun loadTheme(announce: Boolean = false) {
-        viewModelScope.launch {
+        // Two triggers can fire for one change (preference callback and direct notification): the last one wins.
+        themeJob?.cancel()
+        themeJob = viewModelScope.launch {
             try {
                 if (announce) {
                     _viewEvent.send(ViewEvent.Toast("[debug] 1/2 pengaturan tema berubah: ${settingsManager.editorTheme}"))

@@ -65,6 +65,9 @@ internal class ThemeRepositoryImpl(
         withContext(dispatcherProvider.io()) {
             themeInteractor.loadTheme(themeModel.uuid)
             settingsManager.editorTheme = themeModel.uuid
+            // The app colors follow the saved theme; tell them right away instead of waiting for the preference
+            // callback (the app UI otherwise only changed after restarting the app).
+            settingsManager.notifyChanged(SettingsManager.KEY_EDITOR_THEME)
         }
     }
 

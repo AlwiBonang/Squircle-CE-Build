@@ -309,6 +309,14 @@ class SettingsManager(private val context: Context) {
     }
 
     /**
+     * Calls the listener registered for [key] right now. For a change that was just written, as a second path next
+     * to the preference callback (which Android delivers later, and only while it stays registered).
+     */
+    fun notifyChanged(key: String) {
+        listeners[key]?.invoke()
+    }
+
+    /**
      * Removes [listener] only while it is still the one registered for [key]. A screen that is replaced by a newer
      * instance (activity re-created, view model cleared late) must not remove the newer instance's listener.
      */
