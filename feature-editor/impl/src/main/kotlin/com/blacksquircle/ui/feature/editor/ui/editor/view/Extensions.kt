@@ -22,6 +22,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.BladeCompletionC
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.HtmlCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.LaravelCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathContextDetector
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
@@ -179,15 +180,25 @@ internal fun CodeEditor.createFromRegistry(
 
             // File paths are offered on top of whatever the language already completes.
             if (pathCompletion != null && codeCompletion && PathContextDetector.supports(language)) {
-                setCompletionContributor(
-                    PathCompletionContributor(
-                        scope = language,
-                        paths = pathCompletion,
-                        manualTrigger = manualTrigger,
-                        next = completion ?: IdentifierCompletionContributor(this),
-                    ),
+                completion = PathCompletionContributor(
+                    scope = language,
+                    paths = pathCompletion,
+                    manualTrigger = manualTrigger,
+                    next = completion ?: IdentifierCompletionContributor(this),
                 )
-            } else if (completion != null) {
+            }
+
+            // Laravel projects: route names, views, config keys and env variables inside `route('`, `view('`...
+            if (project != null && codeCompletion &&
+                (language == LanguageScope.PHP || language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE)
+            ) {
+                completion = LaravelCompletionContributor(
+                    project = project,
+                    next = completion ?: IdentifierCompletionContributor(this),
+                )
+            }
+
+            if (completion != null) {
                 setCompletionContributor(completion)
             }
         }
