@@ -76,12 +76,19 @@ internal class MainViewModel @Inject constructor(
         }
     }
 
-    private fun loadTheme() {
+    // TODO: DEBUG toasts (announce) – remove once the live theme switch is understood.
+    private fun loadTheme(announce: Boolean = false) {
         viewModelScope.launch {
             try {
+                if (announce) {
+                    _viewEvent.send(ViewEvent.Toast("[debug] 1/2 pengaturan tema berubah: ${settingsManager.editorTheme}"))
+                }
                 val colorScheme = themeInteractor.loadTheme(settingsManager.editorTheme)
                 _viewState.update {
                     it.copy(colorScheme = colorScheme)
+                }
+                if (announce) {
+                    _viewEvent.send(ViewEvent.Toast("[debug] 2/2 warna aplikasi diterapkan (${colorScheme.type})"))
                 }
 
                 /**
@@ -111,7 +118,7 @@ internal class MainViewModel @Inject constructor(
 
     private fun registerOnPreferenceChangeListeners() {
         settingsManager.registerListener(KEY_EDITOR_THEME) {
-            loadTheme()
+            loadTheme(announce = true)
         }
         settingsManager.registerListener(KEY_FONT_ITALIC) {
             // Italic is baked into the TextMate theme, so reload it.
