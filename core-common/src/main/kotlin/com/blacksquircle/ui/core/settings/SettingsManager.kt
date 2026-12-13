@@ -307,4 +307,14 @@ class SettingsManager(private val context: Context) {
     fun unregisterListener(key: String) {
         listeners.remove(key)
     }
+
+    /**
+     * Removes [listener] only while it is still the one registered for [key]. A screen that is replaced by a newer
+     * instance (activity re-created, view model cleared late) must not remove the newer instance's listener.
+     */
+    fun unregisterListener(key: String, listener: OnChangedListener) {
+        if (listeners[key] === listener) {
+            listeners.remove(key)
+        }
+    }
 }

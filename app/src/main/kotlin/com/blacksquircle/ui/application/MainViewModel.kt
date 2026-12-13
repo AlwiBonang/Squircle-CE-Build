@@ -21,6 +21,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.blacksquircle.ui.core.mvi.ViewEvent
+import com.blacksquircle.ui.core.settings.OnChangedListener
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_EDITOR_THEME
 import com.blacksquircle.ui.core.settings.SettingsManager.Companion.KEY_FONT_ITALIC
@@ -54,6 +55,19 @@ internal class MainViewModel @Inject constructor(
 
     private val _viewEvent = Channel<ViewEvent>(Channel.BUFFERED)
     val viewEvent: Flow<ViewEvent> = _viewEvent.receiveAsFlow()
+
+    private val onThemeChanged: OnChangedListener = { loadTheme(announce = true) }
+
+    // Italic is baked into the TextMate theme, so reload it.
+    private val onItalicChanged: OnChangedListener = { loadTheme() }
+
+    private val onFullscreenChanged: OnChangedListener = {
+        viewModelScope.launch {
+            _viewState.update {
+                it.copy(fullscreenMode = settingsManager.fullScreenMode)
+            }
+        }
+    }
 
     init {
         loadTheme()
@@ -117,26 +131,20 @@ internal class MainViewModel @Inject constructor(
     }
 
     private fun registerOnPreferenceChangeListeners() {
-        settingsManager.registerListener(KEY_EDITOR_THEME) {
-            loadTheme(announce = true)
-        }
-        settingsManager.registerListener(KEY_FONT_ITALIC) {
-            // Italic is baked into the TextMate theme, so reload it.
-            loadTheme()
-        }
-        settingsManager.registerListener(KEY_FULLSCREEN_MODE) {
-            viewModelScope.launch {
-                _viewState.update {
-                    it.copy(fullscreenMode = settingsManager.fullScreenMode)
-                }
-            }
-        }
+        settingsManager.registerListener(KEY_EDITOR_THEME, onThemeChanged)
+        settingsManager.registerListener(KEY_FONT_ITALIC, onItalicChanged)
+        settingsManager.registerListener(KEY_FULLSCREEN_MODE, onFullscreenChanged)
     }
 
+    /**
+     * Only removes this instance's own listeners: when the activity is re-created, the new view model registers
+     * its listeners before the old one is cleared, and removing by key alone would silence the new one
+     * (the theme then only changed after restarting the app).
+     */
     private fun unregisterOnPreferenceChangeListeners() {
-        settingsManager.unregisterListener(KEY_EDITOR_THEME)
-        settingsManager.unregisterListener(KEY_FONT_ITALIC)
-        settingsManager.unregisterListener(KEY_FULLSCREEN_MODE)
+        settingsManager.unregisterListener(KEY_EDITOR_THEME, onThemeChanged)
+        settingsManager.unregisterListener(KEY_FONT_ITALIC, onItalicChanged)
+        settingsManager.unregisterListener(KEY_FULLSCREEN_MODE, onFullscreenChanged)
     }
 
     private fun initialViewState(): MainViewState {
