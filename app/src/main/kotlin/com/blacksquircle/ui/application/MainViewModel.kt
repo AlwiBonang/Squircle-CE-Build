@@ -59,7 +59,7 @@ internal class MainViewModel @Inject constructor(
 
     private var themeJob: Job? = null
 
-    private val onThemeChanged: OnChangedListener = { loadTheme(announce = true) }
+    private val onThemeChanged: OnChangedListener = { loadTheme() }
 
     // Italic is baked into the TextMate theme, so reload it.
     private val onItalicChanged: OnChangedListener = { loadTheme() }
@@ -93,21 +93,14 @@ internal class MainViewModel @Inject constructor(
         }
     }
 
-    // TODO: DEBUG toasts (announce) – remove once the live theme switch is understood.
-    private fun loadTheme(announce: Boolean = false) {
+    private fun loadTheme() {
         // Two triggers can fire for one change (preference callback and direct notification): the last one wins.
         themeJob?.cancel()
         themeJob = viewModelScope.launch {
             try {
-                if (announce) {
-                    _viewEvent.send(ViewEvent.Toast("[debug] 1/2 pengaturan tema berubah: ${settingsManager.editorTheme}"))
-                }
                 val colorScheme = themeInteractor.loadTheme(settingsManager.editorTheme)
                 _viewState.update {
                     it.copy(colorScheme = colorScheme)
-                }
-                if (announce) {
-                    _viewEvent.send(ViewEvent.Toast("[debug] 2/2 warna aplikasi diterapkan (${colorScheme.type})"))
                 }
 
                 /**
