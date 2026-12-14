@@ -63,6 +63,12 @@ internal class VsCodeCompletionItem(
         }
         if (!suggestion.isSnippet) {
             text.replace(line, start, line, column, suggestion.insertText)
+            if (suggestion.retrigger) {
+                // `App\` of a PHP namespace: Sora hides the popup after this call, so ask again for the next level.
+                editor.postDelayedInLifecycle({
+                    editor.getComponent<EditorAutoCompletion>().requireCompletion()
+                }, RETRIGGER_DELAY_MS)
+            }
             return
         }
 

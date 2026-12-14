@@ -64,6 +64,7 @@ internal object PhpNamespaces {
                     label = name,
                     kind = SuggestKind.MODULE,
                     insertText = "$head$name\\",
+                    filterText = "$head$name",
                     detail = "namespace $head$name",
                     sortText = SuggestFactory.sortKey("10", name),
                     retrigger = true,
@@ -73,6 +74,7 @@ internal object PhpNamespaces {
                     label = name,
                     kind = SuggestKind.CLASS,
                     insertText = "$head$name",
+                    filterText = "$head$name",
                     detail = "class $head$name",
                     sortText = SuggestFactory.sortKey("11", name),
                 )
@@ -86,6 +88,7 @@ internal object PhpNamespaces {
                     label = own,
                     kind = SuggestKind.MODULE,
                     insertText = own,
+                    filterText = own,
                     detail = "namespace of this folder",
                     sortText = SuggestFactory.sortKey("00", own),
                 )
