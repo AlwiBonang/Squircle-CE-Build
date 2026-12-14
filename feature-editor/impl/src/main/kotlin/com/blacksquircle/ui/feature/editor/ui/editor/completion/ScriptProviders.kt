@@ -41,7 +41,7 @@ internal object ScriptProviders {
         return when (scope) {
             LanguageScope.JAVASCRIPT -> LazyProvider { JsProvider(load(appContext, "javascript")) }
             LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(loadPhp(appContext), project) }
-            LanguageScope.PYTHON -> LazyProvider { PythonProvider(load(appContext, "python")) }
+            LanguageScope.PYTHON -> LazyProvider { PythonProvider(load(appContext, "python"), project) }
             else -> null
         }
     }

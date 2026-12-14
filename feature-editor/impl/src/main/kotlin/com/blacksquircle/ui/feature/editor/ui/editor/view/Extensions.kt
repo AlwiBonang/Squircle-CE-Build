@@ -212,6 +212,8 @@ internal fun CodeEditor.createFromRegistry(
 }
 
 private val EMMET_TRIGGER_CHARS = charArrayOf('!', ']', '}', ')')
+/** `from pkg import ` and `from pkg import a, `: the names of the module are offered right away. */
+private val PY_IMPORT_LINE = Regex("""^[ \t]*from[ \t]+[.\w]+[ \t]+import[ \t]+(?:[\w, \t]*,[ \t]*)?$""")
 private val NAMESPACE_LINE = Regex("""(?:^|[\s;{}])(?:namespace|use)\s+(?:(?:function|const)\s+)?[\\\w]*\\$""")
 
 /**
@@ -224,11 +226,13 @@ private fun completionTriggers(language: String): ((String) -> Boolean)? {
     val php = language == LanguageScope.PHP || language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE
     // In files that mix HTML and PHP, `)`, `}` and `]` are almost always PHP; only a lone `!` is Emmet there.
     val mixed = language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE
-    if (!emmet && !php) return null
+    val python = language == LanguageScope.PYTHON
+    if (!emmet && !php && !python) return null
     return { line ->
         val last = line.lastOrNull()
         val emmetTrigger = emmet && last != null && last in EMMET_TRIGGER_CHARS &&
             (if (mixed) line.trim() == "!" else EmmetContext.extract(line)?.let { EmmetContext.hasSyntax(it) } == true)
-        emmetTrigger || (php && last == '\\' && NAMESPACE_LINE.containsMatchIn(line))
+        emmetTrigger || (php && last == '\\' && NAMESPACE_LINE.containsMatchIn(line)) ||
+            (python && last == ' ' && PY_IMPORT_LINE.containsMatchIn(line))
     }
 }

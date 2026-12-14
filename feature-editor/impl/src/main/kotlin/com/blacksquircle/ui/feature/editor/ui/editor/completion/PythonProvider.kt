@@ -25,7 +25,13 @@ import java.util.IdentityHashMap
  *
  * Comments and strings are ignored.
  */
-internal class PythonProvider(private val data: CompletionData) : ScriptProvider {
+internal class PythonProvider(
+    private val data: CompletionData,
+    project: (() -> ProjectRoot?)? = null,
+) : ScriptProvider {
+
+    /** Files of the project that `from module import ...` can name. */
+    private val modules = PythonModules(project)
 
     override fun suggest(
         doc: DocView,
@@ -36,7 +42,7 @@ internal class PythonProvider(private val data: CompletionData) : ScriptProvider
     ): SuggestResult {
         val text = DocText.build(doc, line, column, Syntax.PYTHON)
         if (text.state != LexState.CODE) return SuggestResult.NONE
-        return PySession(data, text, words).run(manual)
+        return PySession(data, text, words, modules).run(manual)
     }
 }
 
@@ -78,6 +84,7 @@ private class PySession(
     private val data: CompletionData,
     private val t: DocText,
     private val words: WordSource?,
+    private val modules: PythonModules? = null,
 ) {
 
     private val code = t.code
@@ -121,8 +128,18 @@ private class PySession(
         RE_FROM_IMPORT.matchEntire(before)?.let { m ->
             val module = m.groupValues[1]
             val typed = m.groupValues[2]
-            val owner = resolveModuleKey(module) ?: return SuggestResult.NONE
             val out = ArrayList<Suggestion>()
+            // A file of the project comes before a standard library module of the same name, like at run time.
+            val local = modules?.lookup(module)
+            if (local != null) {
+                for (e in local.entries) {
+                    if (e.name.startsWith("_") && !typed.startsWith("_")) continue
+                    if (typed.isNotEmpty() && !Scan.isSubsequence(typed, e.name)) continue
+                    out.add(fromEntry(e, "10", " from ${local.fileName}"))
+                }
+                return SuggestResult(typed.length, out)
+            }
+            val owner = resolveModuleKey(module) ?: return SuggestResult.NONE
             for (e in data.statics[owner]?.members?.values.orEmpty()) {
                 if (typed.isNotEmpty() && !Scan.isSubsequence(typed, e.name)) continue
                 out.add(fromEntry(e, "15"))
@@ -214,7 +231,7 @@ private class PySession(
         out[e.name] = fromEntry(e, "11")
     }
 
-    private fun fromEntry(e: Entry, order: String): Suggestion {
+    private fun fromEntry(e: Entry, order: String, labelDetail: String? = null): Suggestion {
         val detail = when (e.kind) {
             SuggestKind.METHOD, SuggestKind.FUNCTION -> "def ${e.name}${e.sig ?: "()"}"
             SuggestKind.CLASS -> "class ${e.name}"
@@ -226,6 +243,7 @@ private class PySession(
         return Suggestion(
             label = e.name,
             kind = e.kind,
+            labelDetail = labelDetail,
             detail = detail,
             documentation = e.doc,
             sortText = SuggestFactory.sortKey(sortOrder, e.name),
