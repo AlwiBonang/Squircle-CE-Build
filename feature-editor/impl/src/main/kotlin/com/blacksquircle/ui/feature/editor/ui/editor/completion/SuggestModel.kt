@@ -87,6 +87,8 @@ internal class Suggestion(
     val pathSeparator: Char? = null,
     /** Reopen the suggest widget after the item was accepted (directories: keep navigating). */
     val retrigger: Boolean = false,
+    /** Insert the label as it is, never as a call: names in an `import` line are not called. */
+    val plainInsert: Boolean = false,
 )
 
 /** A raw entry of the bundled completion data (or a symbol found in the edited document). */

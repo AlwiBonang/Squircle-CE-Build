@@ -135,14 +135,14 @@ private class PySession(
                 for (e in local.entries) {
                     if (e.name.startsWith("_") && !typed.startsWith("_")) continue
                     if (typed.isNotEmpty() && !Scan.isSubsequence(typed, e.name)) continue
-                    out.add(fromEntry(e, "10", " from ${local.fileName}"))
+                    out.add(fromEntry(e, "10", " from ${local.fileName}", plain = true))
                 }
                 return SuggestResult(typed.length, out)
             }
             val owner = resolveModuleKey(module) ?: return SuggestResult.NONE
             for (e in data.statics[owner]?.members?.values.orEmpty()) {
                 if (typed.isNotEmpty() && !Scan.isSubsequence(typed, e.name)) continue
-                out.add(fromEntry(e, "15"))
+                out.add(fromEntry(e, "15", plain = true))
             }
             return SuggestResult(typed.length, out)
         }
@@ -231,7 +231,7 @@ private class PySession(
         out[e.name] = fromEntry(e, "11")
     }
 
-    private fun fromEntry(e: Entry, order: String, labelDetail: String? = null): Suggestion {
+    private fun fromEntry(e: Entry, order: String, labelDetail: String? = null, plain: Boolean = false): Suggestion {
         val detail = when (e.kind) {
             SuggestKind.METHOD, SuggestKind.FUNCTION -> "def ${e.name}${e.sig ?: "()"}"
             SuggestKind.CLASS -> "class ${e.name}"
@@ -248,6 +248,7 @@ private class PySession(
             documentation = e.doc,
             sortText = SuggestFactory.sortKey(sortOrder, e.name),
             deprecated = e.deprecated,
+            plainInsert = plain,
         )
     }
 

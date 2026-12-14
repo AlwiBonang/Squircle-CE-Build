@@ -99,6 +99,24 @@ class PythonLocalImportTest {
     }
 
     @Test
+    fun `functions are inserted by name, without a call`() {
+        write("rumah/orang.py", orang)
+        write("import.py", "")
+        val edited = File(folder.root, "import.py")
+        val provider = PythonProvider(data) { ProjectRoot(edited.path, folder.root.path) }
+        for (src in listOf("from rumah.orang import kelu", "from os import getcw")) {
+            val items = provider.suggest(ListDocView(src), 0, src.length, false, null).items
+            val function = items.first { it.kind == SuggestKind.FUNCTION }
+            val inserted = SnippetCompletionFactory.enrich(function)
+            assertEquals(function.label, inserted.insertText)
+            assertTrue(!inserted.isSnippet)
+        }
+        // elsewhere a function still gets its parentheses
+        val call = Suggestion(label = "keluarga", kind = SuggestKind.FUNCTION, detail = "def keluarga()")
+        assertEquals("keluarga(" + "$" + "{0})", SnippetCompletionFactory.enrich(call).insertText)
+    }
+
+    @Test
     fun `second name of a list and other forms`() {
         write("rumah/orang.py", orang)
         write("import.py", "")

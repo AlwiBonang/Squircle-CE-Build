@@ -26,7 +26,7 @@ package com.blacksquircle.ui.feature.editor.ui.editor.completion
 internal object SnippetCompletionFactory {
 
     fun enrich(source: Suggestion): Suggestion {
-        if (source.isSnippet || source.kind !in CALLABLE_KINDS) return source
+        if (source.isSnippet || source.plainInsert || source.kind !in CALLABLE_KINDS) return source
         val signature = source.detail ?: source.labelDetail ?: return source
         // Entries whose signature has no parameter list are not callable; they are inserted as plain text.
         if (!hasParameterList(signature)) return source
