@@ -216,17 +216,19 @@ private val NAMESPACE_LINE = Regex("""(?:^|[\s;{}])(?:namespace|use)\s+(?:(?:fun
 
 /**
  * Characters Sora wouldn't request completion for (it only reacts to identifier characters) that still end
- * something worth completing: the `!` of Emmet's doctype, the end of `a[href]`, `{text}` or `(div>p)`, and the `\`
+ * something worth completing: the `!` of Emmet's doctype, the end of `a[href]`, `{text}` or `(div>p)` (in plain HTML), and the `\`
  * inside a PHP `namespace` / `use` statement.
  */
 private fun completionTriggers(language: String): ((String) -> Boolean)? {
     val emmet = EmmetCompletionContributor.supports(language)
     val php = language == LanguageScope.PHP || language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE
+    // In files that mix HTML and PHP, `)`, `}` and `]` are almost always PHP; only a lone `!` is Emmet there.
+    val mixed = language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE
     if (!emmet && !php) return null
     return { line ->
         val last = line.lastOrNull()
-        (emmet && last != null && last in EMMET_TRIGGER_CHARS &&
-            EmmetContext.extract(line)?.let { EmmetContext.hasSyntax(it) } == true) ||
-            (php && last == '\\' && NAMESPACE_LINE.containsMatchIn(line))
+        val emmetTrigger = emmet && last != null && last in EMMET_TRIGGER_CHARS &&
+            (if (mixed) line.trim() == "!" else EmmetContext.extract(line)?.let { EmmetContext.hasSyntax(it) } == true)
+        emmetTrigger || (php && last == '\\' && NAMESPACE_LINE.containsMatchIn(line))
     }
 }
