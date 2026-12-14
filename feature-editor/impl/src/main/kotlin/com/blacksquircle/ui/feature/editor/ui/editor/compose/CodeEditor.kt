@@ -50,6 +50,7 @@ import io.github.rosemoe.sora.event.KeyBindingEvent
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.util.regex.RegexBackrefGrammar
 import io.github.rosemoe.sora.widget.EditorSearcher.SearchOptions
+import io.github.rosemoe.sora.widget.component.EditorAutoCompletion
 import io.github.rosemoe.sora.widget.subscribeAlways
 
 @Composable
@@ -62,6 +63,7 @@ internal fun CodeEditor(
     scrollY: Int = 0,
     documentLocation: DocumentLocation? = null,
     pathCompletion: PathCompletionService? = null,
+    suggestionsBlocked: Boolean = false,
     modifier: Modifier = Modifier,
     onContentChanged: () -> Unit = {},
     onShortcutPressed: (Boolean, Boolean, Boolean, Int) -> Unit = { _, _, _, _ -> },
@@ -178,6 +180,13 @@ internal fun CodeEditor(
         onRelease = CodeEditor::release,
         modifier = modifier,
     )
+    // The suggest list is a separate PopupWindow floating above the whole app, so it must be closed by hand
+    // when something else (the Explorer drawer) takes over the screen.
+    LaunchedEffect(suggestionsBlocked) {
+        if (suggestionsBlocked) {
+            view.getComponent(EditorAutoCompletion::class.java).hide()
+        }
+    }
     LaunchedEffect(Unit) {
         controller.commands.collect { command ->
             when (command) {

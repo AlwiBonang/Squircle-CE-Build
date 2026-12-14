@@ -431,6 +431,7 @@ private fun EditorScreen(
                             gitRepository = currentDocument.document.gitRepository,
                         ),
                         pathCompletion = pathCompletion,
+                        suggestionsBlocked = drawerState.targetValue != DrawerValue.Closed,
                         onContentChanged = onContentChanged,
                         onShortcutPressed = onShortcutPressed,
                         modifier = Modifier.fillMaxSize(),
