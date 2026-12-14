@@ -22,7 +22,6 @@ import io.github.rosemoe.sora.lang.completion.CompletionCancelledException
 import io.github.rosemoe.sora.lang.completion.CompletionPublisher
 import io.github.rosemoe.sora.lang.completion.IdentifierAutoComplete
 import io.github.rosemoe.sora.lang.completion.createCompletionItemComparator
-import io.github.rosemoe.sora.lang.completion.filterCompletionItems
 import io.github.rosemoe.sora.langs.textmate.CompletionContributor
 import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.ContentReference
@@ -116,11 +115,10 @@ internal class EmmetCompletionContributor(
             val result = provider.suggest(doc, position.line, position.column, manualTrigger(), null)
             if (result.items.isNotEmpty()) {
                 val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
-                val filtered = filterCompletionItems(content, position, items)
-                if (filtered.isNotEmpty()) {
-                    publisher.setComparator(createCompletionItemComparator(filtered))
-                    publisher.addItems(filtered)
-                }
+                // Not filtered by the word in front of the cursor: the label is the whole abbreviation
+                // (`ul>li*3`), which that word (`3`) doesn't describe.
+                publisher.setComparator(createCompletionItemComparator(items))
+                publisher.addItems(items)
             }
         } catch (e: CompletionCancelledException) {
             throw e

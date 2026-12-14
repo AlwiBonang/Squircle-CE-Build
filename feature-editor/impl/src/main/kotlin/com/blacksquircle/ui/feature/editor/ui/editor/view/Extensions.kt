@@ -20,6 +20,7 @@ import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.feature.editor.data.model.LanguageScope
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.BladeCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetCompletionContributor
+import com.blacksquircle.ui.feature.editor.ui.editor.completion.EmmetContext
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.HtmlCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.IdentifierCompletionContributor
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.LaravelCompletionContributor
@@ -124,6 +125,8 @@ internal fun CodeEditor.createFromRegistry(
 ): Language {
     return try {
         (this as? com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor)?.parameterHints?.resolver = null
+        (getComponent<EditorAutoCompletion>() as? VsCodeAutoCompletion)?.extraTrigger =
+            if (codeCompletion) completionTriggers(language) else null
         if (language == LanguageScope.TEXT) {
             return EmptyLanguage()
         }
@@ -205,5 +208,25 @@ internal fun CodeEditor.createFromRegistry(
     } catch (e: Exception) {
         context.showToast(text = "Couldn't load grammar from registry: ${e.message}")
         EmptyLanguage()
+    }
+}
+
+private val EMMET_TRIGGER_CHARS = charArrayOf('!', ']', '}', ')')
+private val NAMESPACE_LINE = Regex("""(?:^|[\s;{}])(?:namespace|use)\s+(?:(?:function|const)\s+)?[\\\w]*\\$""")
+
+/**
+ * Characters Sora wouldn't request completion for (it only reacts to identifier characters) that still end
+ * something worth completing: the `!` of Emmet's doctype, the end of `a[href]`, `{text}` or `(div>p)`, and the `\`
+ * inside a PHP `namespace` / `use` statement.
+ */
+private fun completionTriggers(language: String): ((String) -> Boolean)? {
+    val emmet = EmmetCompletionContributor.supports(language)
+    val php = language == LanguageScope.PHP || language == LanguageScope.PHP_HTML || language == LanguageScope.BLADE
+    if (!emmet && !php) return null
+    return { line ->
+        val last = line.lastOrNull()
+        (emmet && last != null && last in EMMET_TRIGGER_CHARS &&
+            EmmetContext.extract(line)?.let { EmmetContext.hasSyntax(it) } == true) ||
+            (php && last == '\\' && NAMESPACE_LINE.containsMatchIn(line))
     }
 }

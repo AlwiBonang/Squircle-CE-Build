@@ -48,6 +48,13 @@ internal class VsCodeAutoCompletion(
     var manualTrigger: Boolean = false
         private set
 
+    /**
+     * Sora only requests completion after identifier characters. This says for the text of the line up to the caret
+     * whether a just typed character that isn't one should request it anyway (`!` of Emmet, the `\` of a PHP namespace).
+     */
+    @Volatile
+    var extraTrigger: ((String) -> Boolean)? = null
+
     private val suggestAdapter = VsCodeSuggestAdapter(codeEditor.context)
     private var docsPopup: SuggestDocsPopup? = null
     private var docsExpanded = false
@@ -86,6 +93,22 @@ internal class VsCodeAutoCompletion(
             }
         }
         super.onContentChange(event, unsubscribe)
+        if (event.action == ContentChangeEvent.ACTION_INSERT && isEnabled && !event.isCausedByUndoManager) {
+            requestForExtraTrigger(event)
+        }
+    }
+
+    private fun requestForExtraTrigger(event: ContentChangeEvent) {
+        val trigger = extraTrigger ?: return
+        val start = event.changeStart
+        val end = event.changeEnd
+        if (start.line != end.line || end.column - start.column != 1) return
+        if (codeEditor.cursor.isSelected) return
+        val line = codeEditor.text.getLineString(end.line)
+        if (end.column !in 1..line.length) return
+        if (trigger(line.substring(0, end.column))) {
+            requireCompletion()
+        }
     }
 
     override fun onSelectionChange(event: SelectionChangeEvent, unsubscribe: Unsubscribe) {

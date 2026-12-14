@@ -47,7 +47,27 @@ internal class PhpProvider(
     ): SuggestResult {
         val text = DocText.build(doc, line, column, Syntax.PHP)
         if (text.state != LexState.CODE) return SuggestResult.NONE
-        return PhpSession(data, text, words, externals(text)).run(manual)
+
+        // `namespace App\Exceptions;` and `use App\Models\User;` are completed from the project's folders.
+        val namespaces = try {
+            PhpNamespaces.suggest(text.codeLineBefore, projectRoot())
+        } catch (e: CompletionCancelledException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
+        if (namespaces != null && namespaces.exclusive) return namespaces.result
+
+        val base = PhpSession(data, text, words, externals(text)).run(manual)
+        val extra = namespaces?.result
+        if (extra == null || extra.items.isEmpty() || extra.prefixLength != base.prefixLength) return base
+        return SuggestResult(base.prefixLength, base.items + extra.items)
+    }
+
+    private fun projectRoot(): ProjectRoot? = try {
+        project?.invoke()
+    } catch (e: Exception) {
+        null
     }
 
     /** Sessions of the files included by (or autoloaded for) the edited file. */
