@@ -60,6 +60,7 @@ import com.blacksquircle.ui.feature.shortcuts.api.extensions.forAction
 import com.blacksquircle.ui.feature.shortcuts.api.interactor.ShortcutsInteractor
 import com.blacksquircle.ui.feature.shortcuts.api.model.Shortcut
 import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
+import com.blacksquircle.ui.feature.terminal.api.model.ShellArgs
 import com.blacksquircle.ui.feature.terminal.api.navigation.TerminalRoute
 import com.blacksquircle.ui.filesystem.base.model.FileModel
 import com.blacksquircle.ui.navigation.api.Navigator
@@ -858,10 +859,12 @@ internal class EditorViewModel @Inject constructor(
 
     fun onTerminalClicked() {
         viewModelScope.launch {
+            // Opens in the folder of the file being edited; the home folder when there is none to go by.
+            val workingDir = documents.getOrNull(selectedPosition)?.document?.localDirectory
             if (terminalInteractor.isTermux()) {
-                terminalInteractor.openTermux()
+                terminalInteractor.openTermux(workingDir?.let { ShellArgs(workingDir = it) })
             } else {
-                val screen = TerminalRoute()
+                val screen = TerminalRoute(workingDir = workingDir)
                 navigator.navigate(screen)
             }
         }

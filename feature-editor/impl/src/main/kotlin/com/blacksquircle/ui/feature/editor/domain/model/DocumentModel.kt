@@ -38,4 +38,8 @@ internal data class DocumentModel(
         get() = fileUri.substringAfterLast("://").ifEmpty(File::separator)
     val extension: String
         get() = "." + displayName.substringAfterLast('.')
+
+    /** The folder holding the file, when it is a local one that a shell can `cd` into. */
+    val localDirectory: String?
+        get() = if (fileUri.startsWith("file://")) File(path).parent else null
 }
