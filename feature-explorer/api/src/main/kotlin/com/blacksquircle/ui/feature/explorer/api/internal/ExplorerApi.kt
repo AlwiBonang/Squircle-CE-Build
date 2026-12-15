@@ -17,7 +17,9 @@
 package com.blacksquircle.ui.feature.explorer.api.internal
 
 import com.blacksquircle.ui.feature.explorer.api.factory.FilesystemFactory
+import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 
 interface ExplorerApi {
     fun provideFilesystemFactory(): FilesystemFactory
+    fun provideExplorerInteractor(): ExplorerInteractor
 }

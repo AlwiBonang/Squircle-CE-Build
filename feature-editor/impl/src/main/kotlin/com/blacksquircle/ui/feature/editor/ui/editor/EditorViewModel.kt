@@ -48,6 +48,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.model.SearchState
 import com.blacksquircle.ui.feature.editor.ui.editor.view.selectionEnd
 import com.blacksquircle.ui.feature.editor.ui.editor.view.selectionStart
 import com.blacksquircle.ui.feature.explorer.api.navigation.StorageDeniedRoute
+import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
 import com.blacksquircle.ui.feature.git.api.interactor.GitInteractor
 import com.blacksquircle.ui.feature.git.api.navigation.CheckoutRoute
@@ -86,6 +87,7 @@ internal class EditorViewModel @Inject constructor(
     private val settingsManager: SettingsManager,
     private val documentRepository: DocumentRepository,
     private val editorInteractor: EditorInteractor,
+    private val explorerInteractor: ExplorerInteractor,
     private val fontsInteractor: FontsInteractor,
     private val gitInteractor: GitInteractor,
     private val shortcutsInteractor: ShortcutsInteractor,
@@ -859,8 +861,8 @@ internal class EditorViewModel @Inject constructor(
 
     fun onTerminalClicked() {
         viewModelScope.launch {
-            // Opens in the folder of the file being edited; the home folder when there is none to go by.
-            val workingDir = documents.getOrNull(selectedPosition)?.document?.localDirectory
+            // Opens in the folder of the project; the home folder when it isn't a local one.
+            val workingDir = explorerInteractor.currentProjectDir()
             if (terminalInteractor.isTermux()) {
                 terminalInteractor.openTermux(workingDir?.let { ShellArgs(workingDir = it) })
             } else {

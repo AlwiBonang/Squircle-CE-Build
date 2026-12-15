@@ -29,6 +29,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorCommand
 import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
 import com.blacksquircle.ui.feature.git.api.interactor.GitInteractor
 import com.blacksquircle.ui.feature.shortcuts.api.interactor.ShortcutsInteractor
+import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 import com.blacksquircle.ui.feature.terminal.api.interactor.TerminalInteractor
 import com.blacksquircle.ui.navigation.api.Navigator
 import com.blacksquircle.ui.test.rule.MainDispatcherRule
@@ -60,6 +61,7 @@ class CommandsTest {
     private val fontsInteractor = mockk<FontsInteractor>(relaxed = true)
     private val gitInteractor = mockk<GitInteractor>(relaxed = true)
     private val shortcutsInteractor = mockk<ShortcutsInteractor>(relaxed = true)
+    private val explorerInteractor = mockk<ExplorerInteractor>(relaxed = true)
     private val terminalInteractor = mockk<TerminalInteractor>(relaxed = true)
     private val languageInteractor = mockk<LanguageInteractor>(relaxed = true)
     private val navigator = mockk<Navigator>(relaxed = true)
@@ -205,6 +207,7 @@ class CommandsTest {
             fontsInteractor = fontsInteractor,
             gitInteractor = gitInteractor,
             shortcutsInteractor = shortcutsInteractor,
+            explorerInteractor = explorerInteractor,
             terminalInteractor = terminalInteractor,
             languageInteractor = languageInteractor,
             navigator = navigator

@@ -17,8 +17,12 @@
 package com.blacksquircle.ui.feature.explorer.internal.api
 
 import android.content.Context
+import com.blacksquircle.ui.core.database.AppDatabase
+import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.explorer.api.factory.FilesystemFactory
+import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 import com.blacksquircle.ui.feature.explorer.data.factory.FilesystemFactoryImpl
+import com.blacksquircle.ui.feature.explorer.data.interactor.ExplorerInteractorImpl
 import com.blacksquircle.ui.feature.explorer.ui.ExplorerEntryProvider
 import com.blacksquircle.ui.feature.servers.api.factory.ServerFactory
 import com.blacksquircle.ui.feature.servers.api.interactor.ServerInteractor
@@ -41,6 +45,20 @@ object ExplorerApiModule {
         return FilesystemFactoryImpl(
             serverFactory = serverFactory,
             serverInteractor = serverInteractor,
+            context = context,
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideExplorerInteractor(
+        settingsManager: SettingsManager,
+        appDatabase: AppDatabase,
+        context: Context,
+    ): ExplorerInteractor {
+        return ExplorerInteractorImpl(
+            settingsManager = settingsManager,
+            workspaceDao = appDatabase.workspaceDao(),
             context = context,
         )
     }
