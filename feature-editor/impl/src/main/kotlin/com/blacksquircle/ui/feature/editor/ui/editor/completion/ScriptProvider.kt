@@ -23,8 +23,10 @@ internal fun interface WordSource {
 
 /**
  * @property prefixLength number of characters before the cursor that the chosen item replaces.
+ * @property enrich insert callables as calls (`name(|)`), see [SnippetCompletionFactory]. Providers that are asked
+ * through [VsCodeCompletionContributor] get this anyway; it is for the ones that are embedded in other languages.
  */
-internal class SuggestResult(val prefixLength: Int, val items: List<Suggestion>) {
+internal class SuggestResult(val prefixLength: Int, val items: List<Suggestion>, val enrich: Boolean = false) {
     companion object {
         val NONE = SuggestResult(0, emptyList())
     }

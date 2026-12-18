@@ -197,7 +197,7 @@ internal fun CodeEditor.createFromRegistry(
                 ?.let { provider -> VsCodeCompletionContributor(provider, manualTrigger) }
 
             // Parameter hints for a `(` typed by hand use the same data; Blade borrows PHP's.
-            val hintProvider = scriptProvider ?: if (language == LanguageScope.BLADE) {
+            val hintProvider = scriptProvider?.takeIf { language != LanguageScope.CSS } ?: if (language == LanguageScope.BLADE) {
                 ScriptProviders.create(editor.context, LanguageScope.PHP, project)
             } else {
                 null
@@ -212,6 +212,9 @@ internal fun CodeEditor.createFromRegistry(
                     scope = language,
                     next = completion ?: IdentifierCompletionContributor(this),
                     styles = ProjectStyles(project) { TailwindData.load(editor.context) },
+                    // JavaScript inside `<script>` and event attributes of plain HTML files (CSS is built in).
+                    js = if (language == LanguageScope.HTML) ScriptProviders.create(editor.context, LanguageScope.JAVASCRIPT, project) else null,
+                    manualTrigger = manualTrigger,
                 )
             }
 

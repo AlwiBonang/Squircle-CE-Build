@@ -32,11 +32,19 @@ import timber.log.Timber
  * Tag, closing tag, attribute and attribute value suggestions, like the ones of VS Code.
  *
  * Pure Kotlin. [php] marks files that mix HTML with `<?php ... ?>`: nothing is offered inside PHP code.
+ *
+ * JavaScript is completed (through [js]) in `<script>`, in event attributes (`onclick="..."`) and in `javascript:`
+ * links, CSS (through [css]) in `<style>` and in `style="..."`. Nowhere else: the rest of the markup, comments and
+ * other `<script>` types (JSON, templates) are left alone. Files with PHP get neither of them.
  */
 internal class HtmlProvider(
     private val php: Boolean,
     /** Class names from linked stylesheets and Tailwind; `null` completes classes from the file only. */
     private val styles: ProjectStyles? = null,
+    /** JavaScript completion; `null` leaves scripts and event attributes alone. */
+    private val js: ScriptProvider? = null,
+    /** CSS completion; `null` leaves `<style>` and the `style` attribute alone. */
+    private val css: CssProvider? = CssProvider(),
 ) : ScriptProvider {
 
     override fun suggest(
@@ -45,17 +53,36 @@ internal class HtmlProvider(
         column: Int,
         manual: Boolean,
         words: WordSource?,
-    ): SuggestResult = suggestInTag(doc, line, column) ?: SuggestResult.NONE
+    ): SuggestResult = suggestInTag(doc, line, column, manual, words) ?: SuggestResult.NONE
 
-    /** `null` when the cursor isn't inside a tag. Otherwise the result may still be empty. */
-    fun suggestInTag(doc: DocView, line: Int, column: Int): SuggestResult? {
+    /**
+     * `null` when the cursor isn't inside a tag, a script or a style. Otherwise the result may still be empty.
+     *
+     * @param words words of the document, offered in scripts when the type of an object is unknown
+     */
+    fun suggestInTag(
+        doc: DocView,
+        line: Int,
+        column: Int,
+        manual: Boolean = false,
+        words: WordSource? = null,
+    ): SuggestResult? {
         val current = doc.line(line)
         val col = column.coerceIn(0, current.length)
-        val cursor = HtmlContext.analyze(textBefore(doc, line, col), php) ?: return null
+        var region: RawRegion? = null
+        val cursor = HtmlContext.analyze(textBefore(doc, line, col), php) { region = it }
+        if (cursor == null) {
+            val raw = region ?: return null
+            return if (php) null else inRawText(raw, doc, line, col, manual, words)
+        }
         val after = current.substring(col)
         // Inside a word nothing is completed, the rest of it would be left behind.
         if (cursor.slot != HtmlSlot.ATTR_VALUE && after.firstOrNull()?.let { it.isLetterOrDigit() || it == '-' } == true) {
             return SuggestResult.NONE
+        }
+        if (cursor.slot == HtmlSlot.ATTR_VALUE && cursor.quoted && !php) {
+            val embedded = inAttribute(cursor, doc, line, col, after, manual, words)
+            if (embedded != null) return embedded
         }
         return when (cursor.slot) {
             HtmlSlot.TAG_NAME -> tagNames(cursor)
@@ -63,6 +90,65 @@ internal class HtmlProvider(
             HtmlSlot.ATTR_NAME -> attributeNames(cursor, after)
             HtmlSlot.ATTR_VALUE -> attributeValues(cursor, doc)
         }
+    }
+
+    /** Inside `<script>` and `<style>`; `null` for the other elements with raw text, which are left alone. */
+    private fun inRawText(
+        region: RawRegion,
+        doc: DocView,
+        line: Int,
+        col: Int,
+        manual: Boolean,
+        words: WordSource?,
+    ): SuggestResult? {
+        when (region.name) {
+            "script" -> {
+                val provider = js ?: return null
+                if (!HtmlEmbedded.isJavaScript(region.openTag)) return null
+                val text = HtmlEmbedded.textOf(doc)
+                val offset = HtmlEmbedded.offsetOf(doc, line, col)
+                return javascript(provider, HtmlEmbedded.scriptView(text, offset, region.content), manual, words)
+            }
+            "style" -> {
+                val provider = css ?: return null
+                if (!HtmlEmbedded.isCss(region.openTag)) return null
+                return provider.suggestIn(region.content, doc.line(line).substring(col), doc, declarations = false, html = true, manual = manual)
+            }
+        }
+        return null
+    }
+
+    /** `onclick="..."`, `href="javascript:..."` and `style="..."`; `null` for the attributes that hold something else. */
+    private fun inAttribute(
+        cursor: HtmlCursor,
+        doc: DocView,
+        line: Int,
+        col: Int,
+        after: String,
+        manual: Boolean,
+        words: WordSource?,
+    ): SuggestResult? {
+        val provider = js
+        if (provider != null) {
+            if (HtmlEmbedded.isEventAttribute(cursor.attribute)) {
+                val view = HtmlEmbedded.handlerView(HtmlEmbedded.textOf(doc), cursor.prefix)
+                return javascript(provider, view, manual, words)
+            }
+            val url = HtmlEmbedded.javascriptUrl(cursor.attribute, cursor.prefix)
+            if (url != null) {
+                val view = HtmlEmbedded.handlerView(HtmlEmbedded.textOf(doc), url)
+                return javascript(provider, view, manual, words)
+            }
+        }
+        if (cursor.attribute == "style" && css != null) {
+            return css.suggestIn(cursor.prefix, after, doc, declarations = true, html = true, manual = manual)
+        }
+        return null
+    }
+
+    private fun javascript(provider: ScriptProvider, view: JsView, manual: Boolean, words: WordSource?): SuggestResult {
+        val result = provider.suggest(view.doc(), view.line, view.column, manual, words)
+        return SuggestResult(result.prefixLength, result.items, enrich = true)
     }
 
     private fun tagNames(cursor: HtmlCursor): SuggestResult {
@@ -269,6 +355,7 @@ internal class HtmlProvider(
 internal class HtmlCompletionContributor(
     private val provider: HtmlProvider,
     private val next: CompletionContributor,
+    private val manualTrigger: () -> Boolean = { false },
 ) : CompletionContributor {
 
     override fun requireAutoComplete(
@@ -284,10 +371,17 @@ internal class HtmlCompletionContributor(
                 override val lineCount: Int get() = content.lineCount
                 override fun line(index: Int): String = content.getLine(index)
             }
-            val result = provider.suggestInTag(doc, position.line, position.column)
+            val words = identifiers?.let { source ->
+                WordSource { prefix ->
+                    val found = ArrayList<String>()
+                    source.filterIdentifiers(prefix, found)
+                    found
+                }
+            }
+            val result = provider.suggestInTag(doc, position.line, position.column, manualTrigger(), words)
             if (result != null) {
                 if (result.items.isNotEmpty()) {
-                    val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength) }
+                    val items = result.items.map { VsCodeCompletionItem(it, result.prefixLength, enrichOnDemand = result.enrich) }
                     val filtered = filterCompletionItems(content, position, items)
                     if (filtered.isNotEmpty()) {
                         publisher.setComparator(createCompletionItemComparator(filtered))
@@ -310,9 +404,19 @@ internal class HtmlCompletionContributor(
         fun supports(scope: String): Boolean =
             scope == LanguageScope.HTML || scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
 
-        fun create(scope: String, next: CompletionContributor, styles: ProjectStyles? = null): CompletionContributor {
+        /**
+         * @param js JavaScript completion for `<script>` and event attributes, `null` to leave them alone
+         * @param manualTrigger tells whether the user explicitly asked for suggestions (Ctrl+Space)
+         */
+        fun create(
+            scope: String,
+            next: CompletionContributor,
+            styles: ProjectStyles? = null,
+            js: ScriptProvider? = null,
+            manualTrigger: () -> Boolean = { false },
+        ): CompletionContributor {
             val php = scope == LanguageScope.PHP_HTML || scope == LanguageScope.BLADE
-            return HtmlCompletionContributor(HtmlProvider(php = php, styles = styles), next)
+            return HtmlCompletionContributor(HtmlProvider(php = php, styles = styles, js = js), next, manualTrigger)
         }
     }
 }

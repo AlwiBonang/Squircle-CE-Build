@@ -33,13 +33,14 @@ internal object ScriptProviders {
         regexErrorSink = { pattern, error -> Timber.e(error, "Regex rejected by this device: $pattern") }
     }
 
-    fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.PHP || scope == LanguageScope.PHP_HTML || scope == LanguageScope.PYTHON || scope == LanguageScope.BLADE
+    fun supports(scope: String): Boolean = scope == LanguageScope.JAVASCRIPT || scope == LanguageScope.CSS || scope == LanguageScope.PHP || scope == LanguageScope.PHP_HTML || scope == LanguageScope.PYTHON || scope == LanguageScope.BLADE
 
     /** @return `null` when [scope] has no dedicated provider. */
     fun create(context: Context, scope: String, project: (() -> ProjectRoot?)? = null): ScriptProvider? {
         val appContext = context.applicationContext ?: context
         return when (scope) {
             LanguageScope.JAVASCRIPT -> LazyProvider { JsProvider(load(appContext, "javascript")) }
+            LanguageScope.CSS -> LazyProvider { CssProvider() }
             LanguageScope.PHP, LanguageScope.PHP_HTML -> LazyProvider { PhpProvider(loadPhp(appContext), project) }
             LanguageScope.PYTHON -> LazyProvider { PythonProvider(load(appContext, "python"), project) }
             else -> null

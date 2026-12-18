@@ -50,6 +50,15 @@ internal class HtmlCursor(
     val quoted: Boolean = false,
 )
 
+/**
+ * The content of a `<script>`, `<style>`, `<textarea>` or `<title>` element that the cursor is in.
+ *
+ * @property name lower case name of the element
+ * @property openTag the opening tag, with its attributes (`<script type="module">`)
+ * @property content what is in front of the cursor, from the end of [openTag]
+ */
+internal class RawRegion(val name: String, val openTag: String, val content: String)
+
 /** Finds out whether the cursor is inside a tag, and in which part of it. */
 internal object HtmlContext {
 
@@ -64,23 +73,28 @@ internal object HtmlContext {
      * @param text everything in front of the cursor
      * @param php `true` for files that mix HTML with `<?php ... ?>`: PHP blocks are skipped, and `null` is returned
      * when the cursor is inside one
+     * @param raw is told about the element when the cursor is inside the content of a raw text element (`<script>`...)
      * @return `null` when the cursor is not inside a tag (text content, comments, scripts, PHP code)
      */
-    fun analyze(text: String, php: Boolean): HtmlCursor? {
+    fun analyze(text: String, php: Boolean, raw: ((RawRegion) -> Unit)? = null): HtmlCursor? {
         var i = 0
         val n = text.length
         var state = TEXT
         var tagStart = 0
         var closing = false
         var quote = NONE
-        var raw = false
+        var inRaw = false
         var rawName = ""
+        var rawOpen = ""
         val open = ArrayList<String>()
         while (i < n) {
-            if (raw) {
+            if (inRaw) {
                 val end = text.indexOf("</$rawName", i, ignoreCase = true)
-                if (end < 0) return null
-                raw = false
+                if (end < 0) {
+                    raw?.invoke(RawRegion(rawName, rawOpen, text.substring(i)))
+                    return null
+                }
+                inRaw = false
                 tagStart = end
                 closing = true
                 quote = NONE
@@ -124,8 +138,9 @@ internal object HtmlContext {
                         if (open.size >= MAX_OPEN) open.removeAt(0)
                         open.add(name)
                         if (name in RAW_TAGS) {
-                            raw = true
+                            inRaw = true
                             rawName = name
+                            rawOpen = text.substring(tagStart, i + 1)
                         }
                     }
                     state = TEXT
@@ -133,7 +148,11 @@ internal object HtmlContext {
                 i++
             }
         }
-        if (raw) return null
+        if (inRaw) {
+            // The cursor is right behind the `>` of the opening tag.
+            raw?.invoke(RawRegion(rawName, rawOpen, ""))
+            return null
+        }
         if (state == TEXT) {
             return if (text.endsWith("<")) HtmlCursor(HtmlSlot.TAG_NAME, open = open) else null
         }
