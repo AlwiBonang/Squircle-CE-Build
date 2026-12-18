@@ -65,6 +65,7 @@ class SettingsManager(private val context: Context) {
         const val KEY_AUTO_INDENTATION = "auto_indentation"
         const val KEY_AUTO_CLOSE_PAIRS = "auto_close_pairs"
         const val KEY_AUTO_CLOSE_TAGS = "auto_close_tags"
+        const val KEY_FORMAT_ON_SAVE = "format_on_save"
 
         // Tab Options
         const val KEY_USE_SPACES_NOT_TABS = "use_spaces_not_tabs"
@@ -198,6 +199,9 @@ class SettingsManager(private val context: Context) {
     var autoCloseTags: Boolean
         get() = sharedPreferences.getBoolean(KEY_AUTO_CLOSE_TAGS, false)
         set(value) = sharedPreferences.edit().putBoolean(KEY_AUTO_CLOSE_TAGS, value).apply()
+    var formatOnSave: Boolean
+        get() = sharedPreferences.getBoolean(KEY_FORMAT_ON_SAVE, true)
+        set(value) = sharedPreferences.edit().putBoolean(KEY_FORMAT_ON_SAVE, value).apply()
 
     var useSpacesInsteadOfTabs: Boolean
         get() = sharedPreferences.getBoolean(KEY_USE_SPACES_NOT_TABS, true)

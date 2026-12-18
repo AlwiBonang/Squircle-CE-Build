@@ -82,11 +82,11 @@ internal enum class FormatResult { FORMATTED, UNCHANGED, UNSUPPORTED }
  * Tidies the whole document (indentation, trailing spaces, blank lines) as one undoable
  * edit and keeps the caret next to the same code.
  */
-internal fun CodeEditor.formatCode(language: String, useTabs: Boolean, tabSize: Int): FormatResult {
+internal fun Content.formatInPlace(language: String, useTabs: Boolean, tabSize: Int): FormatResult {
     if (!CodeFormatter.isSupported(language)) {
         return FormatResult.UNSUPPORTED
     }
-    val oldText = text.toString()
+    val oldText = toString()
     val indentUnit = if (useTabs) "\t" else " ".repeat(tabSize.coerceIn(1, 16))
     val newText = CodeFormatter.format(oldText, language, indentUnit)
         ?: return FormatResult.UNSUPPORTED
@@ -113,10 +113,18 @@ internal fun CodeEditor.formatCode(language: String, useTabs: Boolean, tabSize: 
         }
     }
 
-    text.replace(0, text.length, newText)
-    val position = text.indexer.getCharPosition(newCaret.coerceIn(0, text.length))
-    setSelection(position.line, position.column)
+    replace(0, length, newText)
+    val position = indexer.getCharPosition(newCaret.coerceIn(0, length))
+    cursor.set(position.line, position.column)
     return FormatResult.FORMATTED
+}
+
+internal fun CodeEditor.formatCode(language: String, useTabs: Boolean, tabSize: Int): FormatResult {
+    val result = text.formatInPlace(language, useTabs, tabSize)
+    if (result == FormatResult.FORMATTED) {
+        setSelection(cursor.leftLine, cursor.leftColumn)
+    }
+    return result
 }
 
 internal fun CodeEditor.previousWord() {

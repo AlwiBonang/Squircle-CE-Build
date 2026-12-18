@@ -45,8 +45,11 @@ import com.blacksquircle.ui.feature.editor.ui.editor.model.EditorSettings
 import com.blacksquircle.ui.feature.editor.ui.editor.model.ErrorAction
 import com.blacksquircle.ui.feature.editor.ui.editor.model.ErrorState
 import com.blacksquircle.ui.feature.editor.ui.editor.model.SearchState
+import com.blacksquircle.ui.feature.editor.ui.editor.view.FormatResult
+import com.blacksquircle.ui.feature.editor.ui.editor.view.formatInPlace
 import com.blacksquircle.ui.feature.editor.ui.editor.view.selectionEnd
 import com.blacksquircle.ui.feature.editor.ui.editor.view.selectionStart
+import io.github.rosemoe.sora.text.Content
 import com.blacksquircle.ui.feature.explorer.api.navigation.StorageDeniedRoute
 import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 import com.blacksquircle.ui.feature.fonts.api.interactor.FontsInteractor
@@ -112,6 +115,9 @@ internal class EditorViewModel @Inject constructor(
     private val contentChangeSignals = Channel<Unit>(Channel.CONFLATED)
     private val pendingContentDocumentUuids = LinkedHashSet<String>()
 
+    /** True while Format on Save rewrites the text, so that it does not mark the file as modified. */
+    private var suppressContentChanges = false
+
     init {
         loadDocuments()
         viewModelScope.launch {
@@ -167,6 +173,8 @@ internal class EditorViewModel @Inject constructor(
                 val document = documents[selectedPosition].document
                 val content = documents[selectedPosition].content ?: return@launch
 
+                formatBeforeSave(document, content)
+
                 val updatedDocument = document.copy(
                     modified = false,
                     scrollX = document.scrollX,
@@ -195,6 +203,30 @@ internal class EditorViewModel @Inject constructor(
         }
     }
 
+    /** Format on Save: only for explicit saves, never for auto-save on pause. */
+    private fun formatBeforeSave(document: DocumentModel, content: Content) {
+        if (!settingsManager.formatOnSave || settings.readOnly) return
+        suppressContentChanges = true
+        try {
+            val result = content.formatInPlace(
+                language = document.language,
+                useTabs = !settings.useSpacesInsteadOfTabs,
+                tabSize = settings.tabWidth,
+            )
+            if (result == FormatResult.FORMATTED) {
+                editorInteractor.updateOutline(extractOutline(document.language, content.toString()))
+                documents = documents.mapSelected { state ->
+                    state.copy(canUndo = content.canUndo(), canRedo = content.canRedo())
+                }
+                _viewState.update { it.copy(documents = documents) }
+            }
+        } catch (e: Exception) {
+            Timber.e(e, e.message)
+        } finally {
+            suppressContentChanges = false
+        }
+    }
+
     fun onSaveFileAsClicked() {
         viewModelScope.launch {
             if (selectedPosition !in documents.indices) {
@@ -215,6 +247,7 @@ internal class EditorViewModel @Inject constructor(
                 val document = documents[selectedPosition].document
                 val content = documents[selectedPosition].content ?: return@launch
 
+                formatBeforeSave(document, content)
                 documentRepository.saveExternal(document, content, fileUri)
 
                 val message = stringProvider.getString(R.string.editor_toast_file_saved)
@@ -268,6 +301,7 @@ internal class EditorViewModel @Inject constructor(
     }
 
     fun onContentChanged() {
+        if (suppressContentChanges) return
         // Non-blocking and allocation-light: the consumer coalesces bursts of edits.
         // Capture the document identity so a queued event cannot update a newly selected tab.
         val documentUuid = documents.getOrNull(selectedPosition)?.document?.uuid ?: return
