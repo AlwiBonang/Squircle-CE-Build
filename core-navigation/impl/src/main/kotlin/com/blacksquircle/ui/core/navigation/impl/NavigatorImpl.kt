@@ -18,6 +18,10 @@ class NavigatorImpl(startRoute: NavKey) : Navigator {
     }
 
     override fun goBack() {
-        backStack.removeLastOrNull()
+        // NavDisplay crashes on an empty back stack, so the last screen is never removed
+        // (a double tap on a dialog button would otherwise pop the main screen too).
+        if (backStack.size > 1) {
+            backStack.removeLastOrNull()
+        }
     }
 }
