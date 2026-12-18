@@ -60,6 +60,7 @@ internal fun EditorToolbar(
     onFindClicked: () -> Unit = {},
     onForceSyntaxClicked: () -> Unit = {},
     onInsertColorClicked: () -> Unit = {},
+    onFormatCodeClicked: () -> Unit = {},
     onFetchClicked: () -> Unit = {},
     onPullClicked: () -> Unit = {},
     onCommitClicked: () -> Unit = {},
@@ -155,6 +156,7 @@ internal fun EditorToolbar(
                         onDismiss = { menuType = null },
                         onForceSyntaxClicked = { menuType = null; onForceSyntaxClicked() },
                         onInsertColorClicked = { menuType = null; onInsertColorClicked() },
+                        onFormatCodeClicked = { menuType = null; onFormatCodeClicked() },
                     )
                     GitMenu(
                         expanded = menuType == MenuType.GIT,

@@ -409,6 +409,14 @@ internal class EditorViewModel @Inject constructor(
         }
     }
 
+    fun onFormatCodeClicked() {
+        viewModelScope.launch {
+            if (settings.readOnly) return@launch
+            val command = EditorCommand.FormatCode
+            _viewEvent.send(EditorViewEvent.Command(command))
+        }
+    }
+
     private fun onToggleCaseClicked() {
         viewModelScope.launch {
             if (settings.readOnly) return@launch

@@ -31,6 +31,7 @@ import com.blacksquircle.ui.feature.editor.ui.editor.completion.ProjectRoot
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ProjectStyles
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.ScriptProviders
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.TailwindData
+import com.blacksquircle.ui.feature.editor.ui.editor.format.CodeFormatter
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeAutoCompletion
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.VsCodeCompletionContributor
 import io.github.rosemoe.sora.lang.EmptyLanguage
@@ -73,6 +74,49 @@ internal fun CodeEditor.toggleCase() {
         }
         setSelectionRegion(left.line, left.column, right.line, right.column)
     }
+}
+
+internal enum class FormatResult { FORMATTED, UNCHANGED, UNSUPPORTED }
+
+/**
+ * Tidies the whole document (indentation, trailing spaces, blank lines) as one undoable
+ * edit and keeps the caret next to the same code.
+ */
+internal fun CodeEditor.formatCode(language: String, useTabs: Boolean, tabSize: Int): FormatResult {
+    if (!CodeFormatter.isSupported(language)) {
+        return FormatResult.UNSUPPORTED
+    }
+    val oldText = text.toString()
+    val indentUnit = if (useTabs) "\t" else " ".repeat(tabSize.coerceIn(1, 16))
+    val newText = CodeFormatter.format(oldText, language, indentUnit)
+        ?: return FormatResult.UNSUPPORTED
+    if (newText == oldText) {
+        return FormatResult.UNCHANGED
+    }
+
+    // Caret = "n-th non-whitespace character", which survives re-indentation.
+    val caret = cursor.left.coerceIn(0, oldText.length)
+    var significant = 0
+    for (index in 0 until caret) {
+        if (!oldText[index].isWhitespace()) significant++
+    }
+    var newCaret = 0
+    if (significant > 0) {
+        var seen = 0
+        newCaret = newText.length
+        for (index in newText.indices) {
+            if (!newText[index].isWhitespace()) seen++
+            if (seen == significant) {
+                newCaret = index + 1
+                break
+            }
+        }
+    }
+
+    text.replace(0, text.length, newText)
+    val position = text.indexer.getCharPosition(newCaret.coerceIn(0, text.length))
+    setSelection(position.line, position.column)
+    return FormatResult.FORMATTED
 }
 
 internal fun CodeEditor.previousWord() {

@@ -32,6 +32,7 @@ internal fun ToolsMenu(
     modifier: Modifier = Modifier,
     onForceSyntaxClicked: () -> Unit = {},
     onInsertColorClicked: () -> Unit = {},
+    onFormatCodeClicked: () -> Unit = {},
 ) {
     PopupMenu(
         expanded = expanded,
@@ -48,6 +49,11 @@ internal fun ToolsMenu(
             title = stringResource(R.string.editor_menu_tools_insert_color),
             iconResId = UiR.drawable.ic_palette,
             onClick = onInsertColorClicked,
+        )
+        PopupMenuItem(
+            title = stringResource(R.string.editor_menu_tools_format_code),
+            iconResId = UiR.drawable.ic_file_code,
+            onClick = onFormatCodeClicked,
         )
     }
 }

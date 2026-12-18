@@ -25,6 +25,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.blacksquircle.ui.core.extensions.showToast
+import com.blacksquircle.ui.feature.editor.R
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.DocumentLocation
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathSuggestSource
@@ -36,8 +38,10 @@ import com.blacksquircle.ui.feature.editor.ui.editor.view.CodeEditor
 import com.blacksquircle.ui.feature.editor.ui.editor.view.SquircleScheme
 import com.blacksquircle.ui.feature.editor.ui.editor.view.autoCloseTag
 import com.blacksquircle.ui.feature.editor.ui.editor.view.createFromRegistry
+import com.blacksquircle.ui.feature.editor.ui.editor.view.FormatResult
 import com.blacksquircle.ui.feature.editor.ui.editor.view.deleteLine
 import com.blacksquircle.ui.feature.editor.ui.editor.view.endOfLine
+import com.blacksquircle.ui.feature.editor.ui.editor.view.formatCode
 import com.blacksquircle.ui.feature.editor.ui.editor.view.moveDown
 import com.blacksquircle.ui.feature.editor.ui.editor.view.moveUp
 import com.blacksquircle.ui.feature.editor.ui.editor.view.nextWord
@@ -74,6 +78,7 @@ internal fun CodeEditor(
     val locationState = rememberUpdatedState(documentLocation)
     val autoCloseTagsState = rememberUpdatedState(settings.autoCloseTags)
     val languageState = rememberUpdatedState(language)
+    val settingsState = rememberUpdatedState(settings)
     // Called from Sora's completion thread; the location may change (rename, save as) while the editor lives.
     val pathSource = remember(pathCompletion) {
         pathCompletion?.let { service ->
@@ -199,6 +204,19 @@ internal fun CodeEditor(
                 is EditorCommand.DeleteLine -> view.deleteLine()
                 is EditorCommand.DuplicateLine -> view.duplicateLine()
                 is EditorCommand.ToggleCase -> view.toggleCase()
+                is EditorCommand.FormatCode -> {
+                    val current = settingsState.value
+                    val result = view.formatCode(
+                        language = languageState.value,
+                        useTabs = !current.useSpacesInsteadOfTabs,
+                        tabSize = current.tabWidth,
+                    )
+                    when (result) {
+                        FormatResult.FORMATTED -> context.showToast(textRes = R.string.editor_format_done)
+                        FormatResult.UNCHANGED -> context.showToast(textRes = R.string.editor_format_unchanged)
+                        FormatResult.UNSUPPORTED -> context.showToast(textRes = R.string.editor_format_unsupported)
+                    }
+                }
 
                 is EditorCommand.PreviousWord -> view.previousWord()
                 is EditorCommand.NextWord -> view.nextWord()

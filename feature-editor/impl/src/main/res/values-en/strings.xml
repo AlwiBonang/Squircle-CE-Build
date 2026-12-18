@@ -42,6 +42,10 @@
     <string name="editor_menu_tools">Tools</string>
     <string name="editor_menu_tools_force_syntax">Force Syntax</string>
     <string name="editor_menu_tools_insert_color">Insert Color</string>
+    <string name="editor_menu_tools_format_code">Format Code</string>
+    <string name="editor_format_done">Code formatted</string>
+    <string name="editor_format_unchanged">Code is already tidy</string>
+    <string name="editor_format_unsupported">Formatting is not supported for this language</string>
     <string name="editor_menu_git_fetch">Fetch</string>
     <string name="editor_menu_git_pull">Pull</string>
     <string name="editor_menu_git_commit">Commit</string>

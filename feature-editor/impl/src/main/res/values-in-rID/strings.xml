@@ -42,6 +42,10 @@
     <string name="editor_menu_tools">Alat</string>
     <string name="editor_menu_tools_force_syntax">Paksa Sintaks</string>
     <string name="editor_menu_tools_insert_color">Pilih Warna</string>
+    <string name="editor_menu_tools_format_code">Rapikan Kode</string>
+    <string name="editor_format_done">Kode dirapikan</string>
+    <string name="editor_format_unchanged">Kode sudah rapi</string>
+    <string name="editor_format_unsupported">Merapikan belum didukung untuk bahasa ini</string>
     <string name="editor_menu_git_fetch">Mengambil</string>
     <string name="editor_menu_git_pull">Menarik</string>
     <string name="editor_menu_git_commit">Commit</string>
