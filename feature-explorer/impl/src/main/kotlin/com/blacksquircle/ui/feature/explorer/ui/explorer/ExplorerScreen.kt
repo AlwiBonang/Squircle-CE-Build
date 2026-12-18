@@ -48,6 +48,7 @@ import com.blacksquircle.ui.ds.SquircleTheme
 import com.blacksquircle.ui.ds.emptyview.EmptyView
 import com.blacksquircle.ui.ds.progress.CircularProgress
 import com.blacksquircle.ui.ds.scaffold.ScaffoldSuite
+import com.blacksquircle.ui.feature.explorer.R
 import com.blacksquircle.ui.feature.explorer.data.utils.openFileWith
 import com.blacksquircle.ui.feature.explorer.domain.model.ErrorAction
 import com.blacksquircle.ui.feature.explorer.domain.model.SortMode
@@ -307,7 +308,16 @@ private fun ExplorerScreen(
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
-                if (viewState.isEmpty && !viewState.isError && !viewState.isLoading) {
+                if (!viewState.hasProject) {
+                    EmptyView(
+                        iconResId = UiR.drawable.ic_folder,
+                        title = stringResource(R.string.explorer_no_project_title),
+                        subtitle = stringResource(R.string.explorer_no_project_subtitle),
+                        action = stringResource(R.string.explorer_no_project_action),
+                        onClick = onAddWorkspaceClicked,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                } else if (viewState.isEmpty && !viewState.isError && !viewState.isLoading) {
                     EmptyView(
                         iconResId = UiR.drawable.ic_file_find,
                         title = stringResource(UiR.string.common_no_result),

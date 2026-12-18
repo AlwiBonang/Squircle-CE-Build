@@ -41,8 +41,11 @@ internal data class ExplorerViewState(
     val outline: List<EditorOutlineItem> = emptyList(),
 ) : ViewState {
 
+    val hasProject: Boolean
+        get() = selectedWorkspace != null
+
     val showFiles: Boolean
-        get() = !isLoading && !isError
+        get() = hasProject && !isLoading && !isError
 
     val showActionBar: Boolean
         get() = selectedNodes.size == 1 && selectedNodes[0].isDirectory

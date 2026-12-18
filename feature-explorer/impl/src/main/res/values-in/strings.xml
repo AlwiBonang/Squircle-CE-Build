@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explorer_no_project_label">Belum ada project</string>
+    <string name="explorer_no_project_title">Belum ada project yang dibuka</string>
+    <string name="explorer_no_project_subtitle">Buka folder untuk mulai menjelajahi file-nya.</string>
+    <string name="explorer_no_project_action">Buka Folder</string>
+</resources>

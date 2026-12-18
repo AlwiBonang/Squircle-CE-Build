@@ -21,8 +21,6 @@ import com.blacksquircle.ui.core.database.dao.workspace.WorkspaceDao
 import com.blacksquircle.ui.core.settings.SettingsManager
 import com.blacksquircle.ui.feature.explorer.api.interactor.ExplorerInteractor
 import com.blacksquircle.ui.feature.explorer.data.mapper.WorkspaceMapper
-import com.blacksquircle.ui.feature.explorer.data.workspace.LOCAL_WORKSPACE_ID
-import com.blacksquircle.ui.feature.explorer.data.workspace.createLocalWorkspace
 
 internal class ExplorerInteractorImpl(
     private val settingsManager: SettingsManager,
@@ -32,11 +30,7 @@ internal class ExplorerInteractorImpl(
 
     override suspend fun currentProjectDir(): String? {
         val uuid = settingsManager.workspace
-        val workspace = if (uuid == LOCAL_WORKSPACE_ID) {
-            context.createLocalWorkspace()
-        } else {
-            workspaceDao.load(uuid)?.let { WorkspaceMapper.toModel(it) }
-        }
+        val workspace = workspaceDao.load(uuid)?.let { WorkspaceMapper.toModel(it) }
         val location = workspace
             ?.takeIf { it.type.isLocal() }
             ?.defaultLocation

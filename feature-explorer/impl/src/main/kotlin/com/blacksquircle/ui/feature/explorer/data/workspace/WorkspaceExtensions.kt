@@ -17,30 +17,13 @@
 package com.blacksquircle.ui.feature.explorer.data.workspace
 
 import android.content.Context
-import android.os.Environment
 import com.blacksquircle.ui.feature.explorer.R
 import com.blacksquircle.ui.feature.explorer.domain.model.WorkspaceModel
 import com.blacksquircle.ui.feature.explorer.domain.model.WorkspaceType
 import com.blacksquircle.ui.filesystem.base.model.FileModel
-import com.blacksquircle.ui.filesystem.local.LocalFilesystem
 import com.blacksquircle.ui.filesystem.root.RootFilesystem
 
-internal const val LOCAL_WORKSPACE_ID = "local_workspace"
 internal const val ROOT_WORKSPACE_ID = "root_workspace"
-
-internal fun Context.createLocalWorkspace(): WorkspaceModel {
-    return WorkspaceModel(
-        uuid = LOCAL_WORKSPACE_ID,
-        name = getString(R.string.explorer_workspace_button_files),
-        type = WorkspaceType.LOCAL,
-        defaultLocation = FileModel(
-            fileUri = LocalFilesystem.LOCAL_SCHEME +
-                Environment.getExternalStorageDirectory().absolutePath,
-            filesystemUuid = LocalFilesystem.LOCAL_UUID,
-            isDirectory = true,
-        ),
-    )
-}
 
 internal fun Context.createRootWorkspace(): WorkspaceModel {
     return WorkspaceModel(

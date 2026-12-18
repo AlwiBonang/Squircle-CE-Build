@@ -33,7 +33,6 @@ internal class DefaultWorkspaceSource(
 
     private fun initialValue(): List<WorkspaceModel> {
         return buildList {
-            add(context.createLocalWorkspace())
             if (rootBeer.isRooted) {
                 add(context.createRootWorkspace())
             }

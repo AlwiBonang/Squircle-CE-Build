@@ -30,7 +30,6 @@ import com.blacksquircle.ui.feature.explorer.data.mapper.WorkspaceMapper
 import com.blacksquircle.ui.feature.explorer.data.workspace.DefaultWorkspaceSource
 import com.blacksquircle.ui.feature.explorer.data.workspace.ServerWorkspaceSource
 import com.blacksquircle.ui.feature.explorer.data.workspace.UserWorkspaceSource
-import com.blacksquircle.ui.feature.explorer.data.workspace.createLocalWorkspace
 import com.blacksquircle.ui.feature.explorer.domain.model.TaskStatus
 import com.blacksquircle.ui.feature.explorer.domain.model.TaskType
 import com.blacksquircle.ui.feature.explorer.domain.model.WorkspaceModel
@@ -46,6 +45,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectIndexed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
@@ -66,8 +66,8 @@ internal class ExplorerRepositoryImpl(
 ) : ExplorerRepository {
 
     private var _currentWorkspace: WorkspaceModel? = null
-    override val currentWorkspace: WorkspaceModel
-        get() = _currentWorkspace ?: context.createLocalWorkspace()
+    override val currentWorkspace: WorkspaceModel?
+        get() = _currentWorkspace
 
     override suspend fun loadWorkspaces(): Flow<List<WorkspaceModel>> {
         return combine(
@@ -77,9 +77,9 @@ internal class ExplorerRepositoryImpl(
         ) { default, user, servers ->
             default + user + servers
         }.onEach { workspaces ->
-            _currentWorkspace = workspaces
-                .find { it.uuid == settingsManager.workspace }
-                ?: workspaces.first()
+            // No fallback: when nothing is selected (or the selected one was removed),
+            // no project is open and Explorer shows an empty state.
+            _currentWorkspace = workspaces.find { it.uuid == settingsManager.workspace }
         }
     }
 
@@ -98,8 +98,19 @@ internal class ExplorerRepositoryImpl(
 
     override suspend fun createWorkspace(filePath: String) {
         withContext(dispatcherProvider.io()) {
+            val fileUri = LocalFilesystem.LOCAL_SCHEME + filePath
+            val existing = userWorkspaceSource.workspaceFlow.firstOrNull()
+                ?.find { it.defaultLocation.fileUri == fileUri }
+            if (existing != null) {
+                // Same folder already registered: just open it again.
+                settingsManager.workspace = existing.uuid
+                _currentWorkspace = existing
+                // REPLACE re-triggers the workspace flow so Explorer picks the selection up.
+                workspaceDao.insert(WorkspaceMapper.toEntity(existing))
+                return@withContext
+            }
             val defaultLocation = FileModel(
-                fileUri = LocalFilesystem.LOCAL_SCHEME + filePath,
+                fileUri = fileUri,
                 filesystemUuid = LocalFilesystem.LOCAL_UUID,
                 isDirectory = true,
             )
@@ -110,6 +121,10 @@ internal class ExplorerRepositoryImpl(
                 defaultLocation = defaultLocation,
             )
             val workspaceEntity = WorkspaceMapper.toEntity(workspace)
+            // Select before inserting: the insert triggers the workspace flow, and
+            // Explorer opens whichever workspace is selected at that moment.
+            settingsManager.workspace = workspace.uuid
+            _currentWorkspace = workspace
             workspaceDao.insert(workspaceEntity)
         }
     }
@@ -122,10 +137,9 @@ internal class ExplorerRepositoryImpl(
 
     override suspend fun closeAllProjects() {
         withContext(dispatcherProvider.io()) {
-            // Closing projects returns to Files but keeps saved workspace registrations.
-            val filesWorkspace = context.createLocalWorkspace()
-            settingsManager.workspace = filesWorkspace.uuid
-            _currentWorkspace = filesWorkspace
+            // Closing projects leaves nothing opened but keeps saved workspace registrations.
+            settingsManager.workspace = ""
+            _currentWorkspace = null
         }
     }
 
@@ -279,7 +293,8 @@ internal class ExplorerRepositoryImpl(
     }
 
     private suspend fun currentFilesystem(): Filesystem {
-        val filesystemUuid = currentWorkspace.defaultLocation.filesystemUuid
+        val workspace = currentWorkspace ?: throw FileNotFoundException("No project opened")
+        val filesystemUuid = workspace.defaultLocation.filesystemUuid
         return filesystemFactory.create(filesystemUuid)
     }
 }

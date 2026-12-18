@@ -203,22 +203,16 @@ internal class ExplorerViewModel @Inject constructor(
     }
 
     fun onCloseAllProjectsClicked() {
-        val filesWorkspace = workspaces.firstOrNull { it.type == WorkspaceType.LOCAL }
-        if (filesWorkspace != null) {
-            onWorkspaceClicked(filesWorkspace)
-        }
+        closeProject()
     }
 
     fun onCloseProjectClicked(workspace: WorkspaceModel) {
-        // Closing a project only switches Explorer back to Files.
+        // Closing a project only clears Explorer.
         // The workspace registration and its directory remain untouched.
         if (workspace.uuid != selectedWorkspace?.uuid) {
             return
         }
-        val filesWorkspace = workspaces.firstOrNull { it.type == WorkspaceType.LOCAL }
-        if (filesWorkspace != null) {
-            onWorkspaceClicked(filesWorkspace)
-        }
+        closeProject()
     }
 
     fun onDeleteWorkspaceClicked(workspace: WorkspaceModel) {
@@ -928,6 +922,34 @@ internal class ExplorerViewModel @Inject constructor(
         }
     }
 
+    private fun closeProject() {
+        viewModelScope.launch {
+            try {
+                explorerRepository.closeAllProjects()
+                clearWorkspace()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.e(e, e.message)
+                _viewEvent.send(ViewEvent.Toast(e.message.orEmpty()))
+            }
+        }
+    }
+
+    private fun clearWorkspace() {
+        selectedWorkspace = null
+        cache.clear()
+        resetBuffer()
+        editorInteractor.updateWorkspaceRoot(null)
+        _viewState.update {
+            it.copy(
+                selectedWorkspace = null,
+                fileNodes = emptyList(),
+                selectedNodes = emptyList(),
+            )
+        }
+    }
+
     private fun loadWorkspaces() {
         viewModelScope.launch {
             try {
@@ -935,7 +957,11 @@ internal class ExplorerViewModel @Inject constructor(
                     this@ExplorerViewModel.workspaces = workspaces
 
                     val workspace = explorerRepository.currentWorkspace
-                    if (workspace.uuid != selectedWorkspace?.uuid) {
+                    if (workspace == null) {
+                        if (selectedWorkspace != null) {
+                            clearWorkspace()
+                        }
+                    } else if (workspace.uuid != selectedWorkspace?.uuid) {
                         explorerRepository.selectWorkspace(workspace)
                         selectedWorkspace = workspace
                         editorInteractor.updateWorkspaceRoot(workspace.defaultLocation)

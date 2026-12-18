@@ -116,6 +116,10 @@
     <string name="explorer_workspace_remote_server_description">Connect to a remote server with address and user credentials</string>
 
     <string name="explorer_workspace_button_files">Files</string>
+    <string name="explorer_no_project_label">No project</string>
+    <string name="explorer_no_project_title">No project opened</string>
+    <string name="explorer_no_project_subtitle">Open a folder to start browsing its files.</string>
+    <string name="explorer_no_project_action">Open Folder</string>
     <string name="explorer_workspace_button_root">Root</string>
     <string name="explorer_workspace_button_add">Add</string>
     <string name="explorer_workspace_close_all_projects">Close All Projects</string>

@@ -19,7 +19,6 @@ package com.blacksquircle.ui.feature.explorer.workspace
 import android.content.Context
 import android.os.Environment
 import com.blacksquircle.ui.feature.explorer.data.workspace.DefaultWorkspaceSource
-import com.blacksquircle.ui.feature.explorer.data.workspace.LOCAL_WORKSPACE_ID
 import com.blacksquircle.ui.feature.explorer.data.workspace.ROOT_WORKSPACE_ID
 import com.scottyab.rootbeer.RootBeer
 import io.mockk.coEvery
@@ -50,7 +49,7 @@ class DefaultWorkspaceSourceTest {
     }
 
     @Test
-    fun `When loading workspaces without root Then return local workspace`() = runTest {
+    fun `When loading workspaces without root Then return no default workspaces`() = runTest {
         // Given
         coEvery { rootBeer.isRooted } returns false
         defaultWorkspaceSource = DefaultWorkspaceSource(
@@ -62,12 +61,11 @@ class DefaultWorkspaceSourceTest {
         val workspaces = defaultWorkspaceSource.workspaceFlow.first()
 
         // Then
-        assertEquals(1, workspaces.size)
-        assertEquals(workspaces[0].uuid, LOCAL_WORKSPACE_ID)
+        assertEquals(0, workspaces.size)
     }
 
     @Test
-    fun `When loading workspaces with root Then return local and root workspaces`() = runTest {
+    fun `When loading workspaces with root Then return only root workspace`() = runTest {
         // Given
         coEvery { rootBeer.isRooted } returns true
         defaultWorkspaceSource = DefaultWorkspaceSource(
@@ -79,8 +77,7 @@ class DefaultWorkspaceSourceTest {
         val workspaces = defaultWorkspaceSource.workspaceFlow.first()
 
         // Then
-        assertEquals(2, workspaces.size)
-        assertEquals(workspaces[0].uuid, LOCAL_WORKSPACE_ID)
-        assertEquals(workspaces[1].uuid, ROOT_WORKSPACE_ID)
+        assertEquals(1, workspaces.size)
+        assertEquals(workspaces[0].uuid, ROOT_WORKSPACE_ID)
     }
 }

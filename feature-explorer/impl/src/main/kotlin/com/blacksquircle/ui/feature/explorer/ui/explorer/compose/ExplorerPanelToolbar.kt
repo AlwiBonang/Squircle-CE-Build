@@ -139,7 +139,8 @@ internal fun ExplorerPanelToolbar(
                 tint = SquircleTheme.colors.colorTextAndIconSecondary,
             )
             Text(
-                text = "Workspace:${selectedWorkspace?.name ?: "Storage"}",
+                text = selectedWorkspace?.name
+                    ?: stringResource(R.string.explorer_no_project_label),
                 color = SquircleTheme.colors.colorTextAndIconPrimary,
                 style = SquircleTheme.typography.text14Medium,
                 modifier = Modifier
@@ -280,14 +281,16 @@ internal fun ExplorerPanelToolbar(
                         color = SquircleTheme.colors.colorTextAndIconPrimary,
                     )
                 }
-                DropdownMenuItem(onClick = {
-                    workspaceExpanded = false
-                    onCloseAllProjectsClicked()
-                }) {
-                    Text(
-                        stringResource(R.string.explorer_workspace_close_all_projects),
-                        color = SquircleTheme.colors.colorTextAndIconPrimary,
-                    )
+                if (selectedWorkspace != null) {
+                    DropdownMenuItem(onClick = {
+                        workspaceExpanded = false
+                        onCloseAllProjectsClicked()
+                    }) {
+                        Text(
+                            stringResource(R.string.explorer_workspace_close_all_projects),
+                            color = SquircleTheme.colors.colorTextAndIconPrimary,
+                        )
+                    }
                 }
             }
         }

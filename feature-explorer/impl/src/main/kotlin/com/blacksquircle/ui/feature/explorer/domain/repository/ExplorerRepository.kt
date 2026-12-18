@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 
 internal interface ExplorerRepository {
 
-    val currentWorkspace: WorkspaceModel
+    val currentWorkspace: WorkspaceModel?
 
     suspend fun loadWorkspaces(): Flow<List<WorkspaceModel>>
     suspend fun selectWorkspace(workspace: WorkspaceModel)
