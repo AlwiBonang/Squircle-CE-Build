@@ -150,7 +150,11 @@ class SFTPFilesystem(
             connect()
 
             tempFile.createNewFile()
-            tempFile.writeText(text, fileParams.charset)
+            val output = text.replace(
+                regex = fileParams.linebreak.regex,
+                replacement = fileParams.linebreak.replacement,
+            )
+            tempFile.writeText(output, fileParams.charset)
             tempFile.inputStream().use {
                 channel?.put(it, fileModel.path)
             }

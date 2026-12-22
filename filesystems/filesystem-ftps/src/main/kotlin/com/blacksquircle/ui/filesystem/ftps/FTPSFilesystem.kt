@@ -21,11 +21,13 @@ import com.blacksquircle.ui.filesystem.base.exception.AuthRequiredException
 import com.blacksquircle.ui.filesystem.base.exception.AuthenticationException
 import com.blacksquircle.ui.filesystem.base.exception.ConnectionException
 import com.blacksquircle.ui.filesystem.base.exception.FileNotFoundException
+import com.blacksquircle.ui.filesystem.base.exception.FileUploadException
 import com.blacksquircle.ui.filesystem.base.model.*
 import com.blacksquircle.ui.filesystem.base.utils.isValidFileName
 import com.blacksquircle.ui.filesystem.base.utils.plusFlag
 import com.ibm.icu.text.CharsetDetector
 import kotlinx.coroutines.flow.Flow
+import org.apache.commons.net.ftp.FTP
 import org.apache.commons.net.ftp.FTPFile
 import org.apache.commons.net.ftp.FTPReply
 import org.apache.commons.net.ftp.FTPSClient
@@ -163,12 +165,16 @@ class FTPSFilesystem(
             connect()
 
             tempFile.createNewFile()
-            tempFile.writeText(text, fileParams.charset)
-            tempFile.inputStream().use {
+            val output = text.replace(
+                regex = fileParams.linebreak.regex,
+                replacement = fileParams.linebreak.replacement,
+            )
+            tempFile.writeText(output, fileParams.charset)
+            val isStored = tempFile.inputStream().use {
                 ftpsClient.storeFile(fileModel.path, it)
             }
-            if (!FTPReply.isPositiveCompletion(ftpsClient.replyCode)) {
-                throw FileNotFoundException(fileModel.path)
+            if (!isStored) {
+                throw FileUploadException(fileModel.path, ftpsClient.replyString.orEmpty().trim())
             }
         } finally {
             tempFile.deleteRecursively()
@@ -183,6 +189,7 @@ class FTPSFilesystem(
         if (ftpsClient.isConnected) {
             return
         }
+        ftpsClient.autodetectUTF8 = true
         ftpsClient.connect(serverConfig.address, serverConfig.port)
         if (!FTPReply.isPositiveCompletion(ftpsClient.replyCode)) {
             throw ConnectionException()
@@ -195,12 +202,16 @@ class FTPSFilesystem(
         if (!FTPReply.isPositiveCompletion(ftpsClient.replyCode)) {
             throw AuthenticationException(AuthMethod.PASSWORD)
         }
+        ftpsClient.execPBSZ(0)
+        ftpsClient.execPROT("P")
+        ftpsClient.setFileType(FTP.BINARY_FILE_TYPE)
     }
 
     private fun disconnect() {
         if (ftpsClient.isConnected) {
-            ftpsClient.logout()
-            ftpsClient.disconnect()
+            // A broken connection must not hide the original error
+            runCatching { ftpsClient.logout() }
+            runCatching { ftpsClient.disconnect() }
         }
     }
 
