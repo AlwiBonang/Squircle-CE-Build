@@ -32,6 +32,8 @@ internal data class TerminalViewState(
     val keepScreenOn: Boolean = false,
     /** Terminal font size in sp. */
     val fontSize: Int = 12,
+    /** Terminal font weight (100-900). */
+    val fontWeight: Int = 400,
     val fontType: Typeface = Typeface.MONOSPACE,
 ) : ViewState {
 

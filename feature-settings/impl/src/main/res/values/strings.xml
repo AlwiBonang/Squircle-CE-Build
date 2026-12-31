@@ -51,6 +51,10 @@
     <string name="settings_category_font">Font</string>
     <string name="settings_font_size_title">Editor font size</string>
     <string name="settings_font_size_subtitle">Specify the default font size of editor</string>
+    <string name="settings_font_weight_title">Font weight</string>
+    <string name="settings_font_weight_subtitle">Specify the font weight (100-900). Default is 400.</string>
+    <string name="settings_font_weight_label">Weight</string>
+    <string name="settings_font_weight_help">Enter a number between 100 (thin) and 900 (bold)</string>
     <string name="settings_font_type_title">Editor font type</string>
     <string name="settings_font_italic_title">Italic text</string>
     <string name="settings_font_italic_subtitle">Show italic style from the theme (e.g. class names, comments)</string>
@@ -171,6 +175,7 @@
     <string name="settings_terminal_keep_screen_on_subtitle">Prevent the device from sleeping while the terminal is open</string>
     <string name="settings_terminal_font_size_title">Terminal font size</string>
     <string name="settings_terminal_font_size_subtitle">Specify the font size of the terminal</string>
+    <string name="settings_terminal_font_weight_subtitle">Specify the font weight (100-900). Default is 400.</string>
     <string name="settings_terminal_font_type_title">Terminal font type</string>
     <string name="settings_terminal_font_type_subtitle">Choose a font or import your own (.ttf, .otf)</string>
     <string name="settings_terminal_font_reset_title">Reset terminal font</string>

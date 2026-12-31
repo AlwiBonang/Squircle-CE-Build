@@ -17,9 +17,25 @@
 package com.blacksquircle.ui.core.provider.typeface
 
 import android.graphics.Typeface
+import android.os.Build
+import com.blacksquircle.ui.core.settings.SettingsManager
 
 object TypefaceProvider {
 
     val DEFAULT: Typeface
         get() = Typeface.MONOSPACE
+}
+
+/**
+ * Returns a typeface with the requested numeric font weight (100 = thin, 400 = normal, 700 = bold).
+ * Arbitrary weights are supported from Android 9; older versions fall back to normal/bold.
+ */
+fun Typeface.withFontWeight(weight: Int): Typeface {
+    val safeWeight = weight.coerceIn(SettingsManager.MIN_FONT_WEIGHT, SettingsManager.MAX_FONT_WEIGHT)
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        Typeface.create(this, safeWeight, false)
+    } else {
+        val style = if (safeWeight >= 600) Typeface.BOLD else Typeface.NORMAL
+        Typeface.create(this, style)
+    }
 }

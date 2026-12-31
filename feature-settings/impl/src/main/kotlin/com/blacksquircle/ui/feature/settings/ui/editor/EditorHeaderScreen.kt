@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,7 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blacksquircle.ui.core.extensions.daggerViewModel
@@ -59,6 +60,7 @@ internal fun EditorHeaderScreen(
         viewState = viewState,
         onBackClicked = viewModel::onBackClicked,
         onFontSizeChanged = viewModel::onFontSizeChanged,
+        onFontWeightChanged = viewModel::onFontWeightChanged,
         onFontTypeClicked = viewModel::onFontTypeClicked,
         onFontItalicChanged = viewModel::onFontItalicChanged,
         onFontLigaturesChanged = viewModel::onFontLigaturesChanged,
@@ -96,6 +98,7 @@ private fun EditorHeaderScreen(
     viewState: EditorHeaderViewState,
     onBackClicked: () -> Unit = {},
     onFontSizeChanged: (Int) -> Unit = {},
+    onFontWeightChanged: (String) -> Unit = {},
     onFontTypeClicked: () -> Unit = {},
     onFontItalicChanged: (Boolean) -> Unit = {},
     onFontLigaturesChanged: (Boolean) -> Unit = {},
@@ -145,6 +148,16 @@ private fun EditorHeaderScreen(
                 onValueChanged = { fontSize ->
                     onFontSizeChanged(fontSize.toInt())
                 }
+            )
+            TextFieldPreference(
+                title = stringResource(R.string.settings_font_weight_title),
+                subtitle = stringResource(R.string.settings_font_weight_subtitle),
+                confirmButton = stringResource(UiR.string.common_save),
+                labelText = stringResource(R.string.settings_font_weight_label),
+                helpText = stringResource(R.string.settings_font_weight_help),
+                inputValue = viewState.fontWeight.toString(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                onConfirmClicked = onFontWeightChanged,
             )
             Preference(
                 title = stringResource(R.string.settings_font_type_title),

@@ -75,10 +75,12 @@ internal class TerminalViewModel @AssistedInject constructor(
     fun onResume() {
         viewModelScope.launch {
             val fontSize = settingsManager.terminalFontSize
+            val fontWeight = settingsManager.terminalFontWeight
             val fontType = loadFontType()
             _viewState.update {
                 it.copy(
                     fontSize = fontSize,
+                    fontWeight = fontWeight,
                     fontType = fontType,
                 )
             }
@@ -223,6 +225,7 @@ internal class TerminalViewModel @AssistedInject constructor(
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
             fontSize = settingsManager.terminalFontSize,
+            fontWeight = settingsManager.terminalFontWeight,
         )
     }
 

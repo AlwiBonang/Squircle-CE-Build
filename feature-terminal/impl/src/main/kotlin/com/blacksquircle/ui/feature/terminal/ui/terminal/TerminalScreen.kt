@@ -51,6 +51,7 @@ import com.blacksquircle.ui.core.extensions.primaryClipText
 import com.blacksquircle.ui.core.extensions.showToast
 import com.blacksquircle.ui.core.mvi.ViewEvent
 import com.blacksquircle.ui.ds.PreviewBackground
+import com.blacksquircle.ui.core.provider.typeface.withFontWeight
 import com.blacksquircle.ui.ds.SquircleTheme
 import com.blacksquircle.ui.ds.button.IconButton
 import com.blacksquircle.ui.ds.button.IconButtonSizeDefaults
@@ -175,7 +176,7 @@ private fun TerminalScreen(
             requestFocus()
 
             setTextSize(textSize.toInt())
-            setTypeface(viewState.fontType)
+            setTypeface(viewState.fontType.withFontWeight(viewState.fontWeight))
 
             val viewClient = TerminalViewClientImpl(
                 terminalView = this,
@@ -193,8 +194,8 @@ private fun TerminalScreen(
     }
 
     // Apply font settings that arrive after the view was created (async font loading, returning from settings)
-    LaunchedEffect(terminalView, textSize, viewState.fontType) {
-        terminalView.setTypeface(viewState.fontType)
+    LaunchedEffect(terminalView, textSize, viewState.fontType, viewState.fontWeight) {
+        terminalView.setTypeface(viewState.fontType.withFontWeight(viewState.fontWeight))
         terminalView.setTextSize(textSize.toInt())
         viewClientHolder[0]?.textSize = textSize.toInt()
     }

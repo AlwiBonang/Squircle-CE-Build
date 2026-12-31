@@ -56,6 +56,19 @@ internal class EditorHeaderViewModel @Inject constructor(
         }
     }
 
+    fun onFontWeightChanged(fontWeight: String) {
+        viewModelScope.launch {
+            val parsed = fontWeight.filter(Char::isDigit).toIntOrNull()
+            if (parsed != null) {
+                settingsManager.fontWeight = parsed.coerceIn(
+                    SettingsManager.MIN_FONT_WEIGHT,
+                    SettingsManager.MAX_FONT_WEIGHT,
+                )
+            }
+            _viewState.value = updateViewState()
+        }
+    }
+
     fun onFontTypeClicked() {
         navigator.navigate(FontsRoute(FontTarget.EDITOR))
     }
@@ -196,6 +209,7 @@ internal class EditorHeaderViewModel @Inject constructor(
     private fun updateViewState(): EditorHeaderViewState {
         return EditorHeaderViewState(
             fontSize = settingsManager.fontSize,
+            fontWeight = settingsManager.fontWeight,
             fontItalic = settingsManager.fontItalic,
             fontLigatures = settingsManager.fontLigatures,
             wordWrap = settingsManager.wordWrap,

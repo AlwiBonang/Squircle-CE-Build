@@ -47,6 +47,7 @@ class EditorHeaderViewModelTest {
     fun `When screen opens Then read settings`() = runTest {
         // Given
         every { settingsManager.fontSize } returns 14
+        every { settingsManager.fontWeight } returns 400
         every { settingsManager.wordWrap } returns true
         every { settingsManager.codeCompletion } returns true
         every { settingsManager.pinchZoom } returns true
@@ -67,6 +68,7 @@ class EditorHeaderViewModelTest {
 
         // Then
         val viewState = EditorHeaderViewState(
+            fontWeight = 400,
             fontSize = 14,
             wordWrap = true,
             stickyScroll = false,
@@ -99,6 +101,20 @@ class EditorHeaderViewModelTest {
         // Then
         assertEquals(16, viewModel.viewState.value.fontSize)
         verify(exactly = 1) { settingsManager.fontSize = 16 }
+    }
+
+    @Test
+    fun `When font weight changed Then update view state`() = runTest {
+        // Given
+        every { settingsManager.fontWeight } returns 400 andThen 600
+
+        // When
+        val viewModel = createViewModel()
+        viewModel.onFontWeightChanged("600")
+
+        // Then
+        assertEquals(600, viewModel.viewState.value.fontWeight)
+        verify(exactly = 1) { settingsManager.fontWeight = 600 }
     }
 
     @Test

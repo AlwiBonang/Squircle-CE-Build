@@ -30,6 +30,7 @@ internal data class TerminalHeaderViewState(
     val cursorBlinking: Boolean = true,
     val keepScreenOn: Boolean = false,
     val fontSize: Int = 12,
+    val fontWeight: Int = 400,
     val customFont: Boolean = false,
 ) : ViewState {
 

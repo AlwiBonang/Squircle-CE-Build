@@ -93,6 +93,17 @@ internal class TerminalHeaderViewModel @Inject constructor(
         _viewState.value = updateViewState()
     }
 
+    fun onFontWeightChanged(fontWeight: String) {
+        val parsed = fontWeight.filter(Char::isDigit).toIntOrNull()
+        if (parsed != null) {
+            settingsManager.terminalFontWeight = parsed.coerceIn(
+                SettingsManager.MIN_FONT_WEIGHT,
+                SettingsManager.MAX_FONT_WEIGHT,
+            )
+        }
+        _viewState.value = updateViewState()
+    }
+
     fun onFontSizeChanged(fontSize: Int) {
         settingsManager.terminalFontSize = fontSize
         _viewState.value = updateViewState()
@@ -122,6 +133,7 @@ internal class TerminalHeaderViewModel @Inject constructor(
             cursorBlinking = settingsManager.cursorBlinking,
             keepScreenOn = settingsManager.keepScreenOn,
             fontSize = settingsManager.terminalFontSize,
+            fontWeight = settingsManager.terminalFontWeight,
             customFont = settingsManager.terminalFontType.isNotEmpty(),
         )
     }

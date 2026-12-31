@@ -34,9 +34,14 @@ class SettingsManager(private val context: Context) {
 
         // Font
         const val KEY_FONT_SIZE = "font_size"
+        const val KEY_FONT_WEIGHT = "font_weight"
         const val KEY_FONT_TYPE = "font_type_internal"
         const val KEY_FONT_ITALIC = "font_italic"
         const val KEY_FONT_LIGATURES = "font_ligatures"
+
+        const val DEFAULT_FONT_WEIGHT = 400
+        const val MIN_FONT_WEIGHT = 100
+        const val MAX_FONT_WEIGHT = 900
 
         // Editor
         const val KEY_WORD_WRAP = "word_wrap"
@@ -92,6 +97,7 @@ class SettingsManager(private val context: Context) {
         const val KEY_TERMINAL_CURSOR_BLINKING = "terminal_cursor_blinking"
         const val KEY_TERMINAL_KEEP_SCREEN_ON = "terminal_keep_screen_on"
         const val KEY_TERMINAL_FONT_SIZE = "terminal_font_size"
+        const val KEY_TERMINAL_FONT_WEIGHT = "terminal_font_weight"
         const val KEY_TERMINAL_FONT_TYPE = "terminal_font_type"
 
         // Git
@@ -125,6 +131,13 @@ class SettingsManager(private val context: Context) {
     var fontSize: Int
         get() = sharedPreferences.getInt(KEY_FONT_SIZE, 14)
         set(value) = sharedPreferences.edit().putInt(KEY_FONT_SIZE, value).apply()
+    /** Editor font weight, from [MIN_FONT_WEIGHT] (thin) to [MAX_FONT_WEIGHT] (bold). */
+    var fontWeight: Int
+        get() = sharedPreferences.getInt(KEY_FONT_WEIGHT, DEFAULT_FONT_WEIGHT)
+            .coerceIn(MIN_FONT_WEIGHT, MAX_FONT_WEIGHT)
+        set(value) = sharedPreferences.edit()
+            .putInt(KEY_FONT_WEIGHT, value.coerceIn(MIN_FONT_WEIGHT, MAX_FONT_WEIGHT))
+            .apply()
     var fontType: String
         get() = sharedPreferences.getString(KEY_FONT_TYPE, "jetbrains_mono") ?: "jetbrains_mono"
         set(value) = sharedPreferences.edit().putString(KEY_FONT_TYPE, value).apply()
@@ -257,6 +270,13 @@ class SettingsManager(private val context: Context) {
     var terminalFontSize: Int
         get() = sharedPreferences.getInt(KEY_TERMINAL_FONT_SIZE, 12)
         set(value) = sharedPreferences.edit().putInt(KEY_TERMINAL_FONT_SIZE, value).apply()
+    /** Terminal font weight, from [MIN_FONT_WEIGHT] (thin) to [MAX_FONT_WEIGHT] (bold). */
+    var terminalFontWeight: Int
+        get() = sharedPreferences.getInt(KEY_TERMINAL_FONT_WEIGHT, DEFAULT_FONT_WEIGHT)
+            .coerceIn(MIN_FONT_WEIGHT, MAX_FONT_WEIGHT)
+        set(value) = sharedPreferences.edit()
+            .putInt(KEY_TERMINAL_FONT_WEIGHT, value.coerceIn(MIN_FONT_WEIGHT, MAX_FONT_WEIGHT))
+            .apply()
     /** Id of the terminal font (same ids as [fontType]). Empty string means the system monospace font. */
     var terminalFontType: String
         get() = sharedPreferences.getString(KEY_TERMINAL_FONT_TYPE, "") ?: ""

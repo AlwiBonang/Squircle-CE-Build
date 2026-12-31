@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.blacksquircle.ui.core.extensions.showToast
+import com.blacksquircle.ui.core.provider.typeface.withFontWeight
 import com.blacksquircle.ui.feature.editor.R
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.DocumentLocation
 import com.blacksquircle.ui.feature.editor.ui.editor.completion.PathCompletionService
@@ -132,6 +133,7 @@ internal fun CodeEditor(
             // AndroidView.update also runs while animated IME insets are changing.
             // Do not repeat expensive native editor mutations on every animation frame.
             if (appliedState.settings != settings) {
+                val typeface = settings.fontType.withFontWeight(settings.fontWeight)
                 editor.setTextSize(settings.fontSize)
                 editor.isWordwrap = settings.wordWrap
                 editor.props.stickyScroll = settings.stickyScroll
@@ -144,8 +146,8 @@ internal fun CodeEditor(
                 editor.setCodeFoldingEnabled(settings.codeFolding)
                 editor.isEditable = !settings.readOnly
                 editor.tabWidth = settings.tabWidth
-                editor.typefaceText = settings.fontType
-                editor.typefaceLineNumber = settings.fontType
+                editor.typefaceText = typeface
+                editor.typefaceLineNumber = typeface
                 editor.isLigatureEnabled = settings.ligatures
                 editor.isDisableSoftKbdIfHardKbdAvailable = !settings.softKeyboard
                 editor.setShowInvisibleChars(settings.showInvisibleChars)
