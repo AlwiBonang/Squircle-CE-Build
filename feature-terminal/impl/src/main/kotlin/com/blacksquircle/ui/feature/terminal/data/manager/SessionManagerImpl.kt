@@ -44,6 +44,9 @@ internal class SessionManagerImpl : SessionManager {
     private val sessions = ConcurrentHashMap<String, SessionModel>()
     private val counter = AtomicInteger(0)
 
+    @Volatile
+    private var selectedSessionId: String? = null
+
     override fun sessions(): List<SessionModel> {
         return sessions.values.sortedBy(SessionModel::ordinal)
     }
@@ -113,9 +116,20 @@ internal class SessionManagerImpl : SessionManager {
             terminalSession.finishIfRunning()
         }
         sessions.remove(sessionId)
+        if (selectedSessionId == sessionId) {
+            selectedSessionId = null
+        }
 
         if (sessions.isEmpty()) {
             counter.set(0)
+        }
+    }
+
+    override fun selectedSessionId(): String? = selectedSessionId
+
+    override fun selectSession(sessionId: String) {
+        if (sessions.containsKey(sessionId)) {
+            selectedSessionId = sessionId
         }
     }
 

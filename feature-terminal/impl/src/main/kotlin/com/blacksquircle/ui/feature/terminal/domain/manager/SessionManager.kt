@@ -26,4 +26,8 @@ internal interface SessionManager {
 
     fun createSession(runtime: TerminalRuntime, args: ShellArgs? = null): String
     fun closeSession(sessionId: String)
+
+    /** Last selected session id, remembered across terminal screen openings. */
+    fun selectedSessionId(): String?
+    fun selectSession(sessionId: String)
 }

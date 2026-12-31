@@ -55,4 +55,31 @@ class SessionManagerImplTest {
         // Then
         assertTrue(sessionManager.sessions().isEmpty())
     }
+
+    @Test
+    fun `When selecting session Then remember selection across reads`() {
+        // Given
+        val first = sessionManager.createSession(FakeRuntime, null)
+        val second = sessionManager.createSession(FakeRuntime, null)
+
+        // When
+        sessionManager.selectSession(first)
+
+        // Then
+        assertEquals(first, sessionManager.selectedSessionId())
+        assertEquals(second, sessionManager.sessions().last().id)
+    }
+
+    @Test
+    fun `When closing selected session Then clear remembered selection`() {
+        // Given
+        val sessionId = sessionManager.createSession(FakeRuntime, null)
+        sessionManager.selectSession(sessionId)
+
+        // When
+        sessionManager.closeSession(sessionId)
+
+        // Then
+        assertEquals(null, sessionManager.selectedSessionId())
+    }
 }

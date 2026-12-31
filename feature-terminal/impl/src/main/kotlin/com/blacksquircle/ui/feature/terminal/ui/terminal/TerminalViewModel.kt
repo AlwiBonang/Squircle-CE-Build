@@ -89,6 +89,7 @@ internal class TerminalViewModel @AssistedInject constructor(
 
     fun onSessionClicked(sessionModel: SessionModel) {
         selectedSession = sessionModel.id
+        sessionManager.selectSession(sessionModel.id)
         _viewState.update {
             it.copy(selectedSession = selectedSession)
         }
@@ -98,6 +99,7 @@ internal class TerminalViewModel @AssistedInject constructor(
         viewModelScope.launch {
             createRuntime { runtime ->
                 selectedSession = sessionManager.createSession(runtime)
+                sessionManager.selectSession(selectedSession.orEmpty())
                 sessions = sessionManager.sessions()
 
                 _viewState.update {
@@ -133,6 +135,7 @@ internal class TerminalViewModel @AssistedInject constructor(
         selectedSession = sessions.getOrNull(currentPosition)?.id
 
         sessionManager.closeSession(sessionModel.id)
+        selectedSession?.let(sessionManager::selectSession)
 
         if (sessions.isEmpty()) {
             navigator.goBack()
@@ -193,14 +196,13 @@ internal class TerminalViewModel @AssistedInject constructor(
     private fun loadSessions() {
         viewModelScope.launch {
             sessions = sessionManager.sessions()
-            selectedSession = sessions.lastOrNull()?.id
 
-            if (sessions.isEmpty() || pendingCommand != null) {
+            if (sessions.isEmpty()) {
                 createRuntime { runtime ->
-                    sessionManager.createSession(runtime, pendingCommand)
-
+                    val sessionId = sessionManager.createSession(runtime, pendingCommand)
                     sessions = sessionManager.sessions()
-                    selectedSession = sessions.lastOrNull()?.id
+                    selectedSession = sessionId
+                    sessionManager.selectSession(sessionId)
 
                     _viewState.update {
                         it.copy(
@@ -210,6 +212,11 @@ internal class TerminalViewModel @AssistedInject constructor(
                     }
                 }
             } else {
+                val remembered = sessionManager.selectedSessionId()
+                selectedSession = sessions.firstOrNull { it.id == remembered }?.id
+                    ?: sessions.lastOrNull()?.id
+                selectedSession?.let(sessionManager::selectSession)
+
                 _viewState.update {
                     it.copy(
                         sessions = sessions,
