@@ -65,6 +65,12 @@ internal fun DocumentTab(
             }
         },
         paddingValues = PaddingValues(start = 12.dp),
+        leadingContent = {
+            TabFileIcon(
+                name = name,
+                modifier = Modifier.padding(end = 6.dp),
+            )
+        },
         trailingContent = {
             IconButton(
                 iconResId = UiR.drawable.ic_close,
